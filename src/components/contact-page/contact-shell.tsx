@@ -20,7 +20,6 @@ export default function ContactShell({ children }: { children: React.ReactNode }
         priority
         className="pointer-events-none absolute -right-[200px] bottom-[-40px] -z-10 w-[420px] opacity-90 md:w-[620px] lg:-right-[120px]"
       />
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(60%_50%_at_50%_45%,rgba(104,12,12,0.45)_0%,rgba(10,7,4,0)_70%)]" />
       {children}
     </section>
   );

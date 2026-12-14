@@ -76,7 +76,7 @@ export default function DesktopHeader({ className }: DesktopHeaderProps) {
         initial="initial"
         whileHover="hover"
         className={cn(
-          "relative w-full lg:max-w-[960px] xl:max-w-[1216px] h-[60px] mx-auto",
+          "relative w-full lg:max-w-[960px] xl:max-w-none h-[60px] mx-auto",
           className,
         )}
       >

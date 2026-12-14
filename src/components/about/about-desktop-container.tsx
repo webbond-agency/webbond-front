@@ -40,44 +40,9 @@ const AboutDesktopContainer = () => {
           className="absolute top-[-550px] md:left-[-1190px] lg:left-[-1060px] origin-top-left scale-[1.18] h-auto max-w-none pointer-events-none contrast-125 saturate-150"
         />
         {/* shadow */}
-        <Image
-          src="/about-desktop-shadow.webp"
-          alt="about-desktop-shadow"
-          width={1000}
-          height={600}
-          sizes="33vw"
-          quality={100}
-          className="absolute top-[-140px] w-[1000px] h-[700px] right-[-270px] origin-top-right max-w-none pointer-events-none blur-3xl"
-        />
       </div>
 
       {/* radial shadow left*/}
-      <Image
-        src="/about-desktop-radial-shadow-left.webp"
-        alt="about-desktop-radial-shadow-left"
-        width={1200}
-        height={1300}
-        sizes="(max-width: 1200px) 100vw, 1200px"
-        quality={100}
-        className="absolute bottom-[-200px] left-[-600px] origin-top-left h-auto max-w-none -z-30 pointer-events-none blur-3xl"
-      />
-
-      <m.div
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7, ease: 'easeOut' }}
-        className="mb-[29px] ml-auto flex items-center justify-center rounded-[37px] w-[100px] lg:w-[121px] py-[9px] px-[14px] backdrop-blur-sm bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] safari-blur-fix will-change-[opacity,transform] transform-gpu"
-      >
-        <Image
-          src="/mobile-title-banner-n.png"
-          alt="mobile-title-banner badge"
-          width={93}
-          height={50}
-          quality={80}
-          className="w-full h-auto"
-        />
-      </m.div>
       <div className="max-w-[951px] ml-auto">
         <m.h2
           initial={{ opacity: 0, x: 20 }}

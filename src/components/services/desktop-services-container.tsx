@@ -57,16 +57,6 @@ const DesktopServicesContainer = () => {
         </div>
       </div>
       <ServiceDesktopSlider />
-      <Image
-        src="/shadow-slider.webp"
-        alt="shadow-slider"
-        width={1050}
-        height={900}
-        sizes="(max-width: 1050px) 100vw, 1050px"
-        quality={100}
-        priority
-        className="absolute left-0 lg:left-[10px] xl:left-[150px] top-[-50px] -z-10 pointer-events-none select-none blur-3xl opacity-80"
-      />
 
       <div className="absolute left-[-11%] right-[-11%] mx-auto w-[105%] max-w-none md:top-[310px] lg:top-[270px] xl:top-[260px] -z-20 pointer-events-none select-none h-auto">
         <Image

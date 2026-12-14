@@ -262,5 +262,10 @@
     "noVoice": "Voice search is not supported in this browser",
     "empty": "Nothing found",
     "close": "Close"
+  },
+  "Cases": {
+    "title": "Cases",
+    "subtitle": "Selected projects we have built for our clients",
+    "alt": "website screenshot"
   }
 }

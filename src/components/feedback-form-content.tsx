@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
 import { cn } from "@/lib/utils";
@@ -182,26 +181,8 @@ const FeedbackFormContent = ({
     <>
       <div className={cn("relative", className)}>
         <div className="absolute -z-10 top-[-1050px] left-[-650px] md:top-[-950px] md:left-[-650px] pointer-events-none select-none transform-gpu">
-          <Image
-            src="/feddback-modal-shadow.webp"
-            alt="Feedback Modal Shadow"
-            width={1200}
-            height={1300}
-            sizes="33vw"
-            quality={60}
-            className="max-w-none"
-          />
         </div>
         <div className="absolute -z-10 bottom-[-1050px] right-[-750px] md:bottom-[-1050px] md:right-[-750px] pointer-events-none select-none transform-gpu">
-          <Image
-            src="/feddback-modal-shadow.webp"
-            alt="Feedback Modal Shadow"
-            width={1200}
-            height={1300}
-            sizes="33vw"
-            quality={60}
-            className="max-w-none rotate-180"
-          />
         </div>
 
         <div

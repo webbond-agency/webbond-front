@@ -51,24 +51,6 @@ const CtaDesktop = ({
             quality={100}
             className="absolute top-[-500px] right-[-900px] 2xl:right-[-1000px] max-w-none pointer-events-none -z-10 contrast-110 saturate-170"
           />
-          <Image
-            src="/desktop-busines-shadow-ellipse-for-decor.webp"
-            alt="business-desktop-shadow"
-            width={1300}
-            height={900}
-            sizes="(max-width: 1300px) 100vw, 1300px"
-            quality={40}
-            className="absolute bottom-[-600px] right-[-800px] max-w-none pointer-events-none -z-10 blur-md"
-          />
-          <Image
-            src="/desktop-busines-radial-light-shadow.webp"
-            alt="business-desktop-radial-light-shadow"
-            width={1380}
-            height={1340}
-            sizes="33vw"
-            quality={80}
-            className="absolute bottom-[-350px] right-[-900px] max-w-none pointer-events-none -z-30 blur-md"
-          />
         </m.div>
         <div className="flex flex-col max-w-[841px] mx-auto">
           <m.h2
@@ -105,15 +87,6 @@ const CtaDesktop = ({
               >
                 {description}
               </m.p>
-            </div>
-            <div className="flex items-center justify-center rounded-[37px] w-[121px] py-[9px] px-[14px] backdrop-blur-md bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] safari-blur-fix">
-              <Image
-                src="/mobile-title-banner-n.png"
-                alt="mobile-title-banner badge"
-                width={93}
-                height={50}
-                quality={80}
-              />
             </div>
             <GooeyWhiteButton
               text={buttonText}

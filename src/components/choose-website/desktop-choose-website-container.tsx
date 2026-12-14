@@ -161,30 +161,12 @@ const DesktopChooseWebsiteContainer = () => {
       </div>
 
       <div className="flex items-center justify-between">
-        <div className="flex items-center justify-center rounded-[37px] w-[121px] py-[9px] px-[14px] backdrop-blur-[32px] bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)]">
-          <Image
-            src="/mobile-title-banner-n.png"
-            alt="mobile-title-banner badge"
-            width={93}
-            height={50}
-            quality={80}
-          />
-        </div>
         <div className="flex-1 h-px bg-linear-to-r from-[#FFFFFF] to-[#0A0704]"></div>
         <OrderButton
           text={t("buttonOrder")}
           height={52}
           width={267}
           className="block mx-auto text-center w-[267px] lg:w-[220px] h-[52px] lg:h-[48px] text-[14px] font-montserrat font-light text-black"
-        />
-      </div>
-      <div className="animate-content absolute bottom-[50px] left-[-80px] -z-20 w-[600px] h-[600px] pointer-events-none select-none will-change-transform transform-gpu">
-        <Image
-          src={activeContent.fonImageDesktop}
-          alt="shadow-decoration"
-          fill
-          quality={60}
-          className="blur-[120px] opacity-20 object-contain brightness-50 contrast-125"
         />
       </div>
 

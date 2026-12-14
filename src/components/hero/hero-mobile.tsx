@@ -39,14 +39,6 @@ const HeroMobile = () => {
           <h1 className="max-w-[261px] sm:max-w-[450px] font-manrope text-[40px] sm:text-[48px] leading-[120%] text-white uppercase font-light">
             {t('title')}
           </h1>
-          <div className="absolute bottom-[10px] right-[12px] flex items-center justify-center rounded-[20px] w-[67px] py-1 px-[7px] backdrop-blur-[17.71900749206543px] bg-white/3 shadow-[inset_2px_-1px_5px_-1px_rgba(255,255,255,0.12)] safari-blur-fix">
-            <Image
-              src="/mobile-title-banner-n.png"
-              alt="mobile-title-banner badge"
-              width={51}
-              height={27}
-            />
-          </div>
         </div>
         <div className="relative mt-[80px] mb-[73px]">
           <p className="absolute top-[-10px] left-[-48px] transform max-w-[112px] -rotate-90 text-[14px] uppercase font-light font-manrope text-[#9a9a9a]">

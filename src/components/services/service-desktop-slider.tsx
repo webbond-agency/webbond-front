@@ -93,15 +93,6 @@ const ServiceDesktopSlider = () => {
         className="relative w-full h-[350px] md:h-[400px] xl:h-[450px] flex items-center justify-center"
       >
         <div className="absolute left-[50px] lg:left-[150px] xl:left-[200px] top-[-60px] md:top-[-90px] flex items-center justify-center z-10 pointer-events-none ">
-          <Image
-            src="/ellipse-shadow-slider.webp"
-            alt="slider-shadow"
-            width={800}
-            height={430}
-            quality={60}
-            sizes="(max-width: 1024px) 600px, 800px"
-            className="select-none pointer-events-none w-[600px] md:w-[800px]"
-          />
         </div>
 
         {servicesData.map((service, index) => (

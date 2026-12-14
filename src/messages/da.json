@@ -262,5 +262,10 @@
     "noVoice": "Stemmesøgning understøttes ikke i denne browser",
     "empty": "Intet fundet",
     "close": "Luk"
+  },
+  "Cases": {
+    "title": "Cases",
+    "subtitle": "Udvalgte projekter, vi har bygget for vores kunder",
+    "alt": "Skærmbillede af hjemmesiden"
   }
 }

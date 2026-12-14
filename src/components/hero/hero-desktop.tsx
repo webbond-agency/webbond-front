@@ -35,14 +35,6 @@ const HeroDesktop = () => {
             <h1 className="max-w-[624px] lg:max-w-[500px] xl:max-w-[624px] min-h-[154px] lg:min-h-[120px] xl:min-h-[154px] font-manrope text-[64px] lg:text-[48px] xl:text-[64px] leading-[120%] text-white uppercase font-light mb-[42px] lg:mb-[20px] xl:mb-[42px]">
               {t('title')}
             </h1>
-            <div className="flex items-center justify-center mt-auto mb-[50px] lg:mb-[25px] xl:mb-[50px] ml-[23px] rounded-[37px] w-[121px] h-fit py-[9px] px-[14px] backdrop-blur-sm bg-white/3 shadow-[inset_2px_-1px_5px_-1px_rgba(255,255,255,0.12)] safari-blur-fix">
-              <Image
-                src="/mobile-title-banner-n.png"
-                alt="mobile-title-banner badge"
-                width={93}
-                height={50}
-              />
-            </div>
           </div>
           <GooeyWhiteButton
             text={t('button')}

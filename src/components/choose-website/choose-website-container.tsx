@@ -46,15 +46,6 @@ const ChooseWebsiteContainer = () => {
         transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
         className="flex items-center mb-[22px] will-change-transform"
       >
-        <div className="flex items-center justify-center rounded-[37px] w-[121px] py-[9px] px-[14px] backdrop-blur-[32px] bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] safari-blur-fix">
-          <Image
-            src="/mobile-title-banner-n.png"
-            alt="mobile-title-banner badge"
-            width={93}
-            height={50}
-            quality={80}
-          />
-        </div>
         <div className="font-montserrat font-light text-[12px] sm:text-[14px] leading-[120%] text-white text-right max-w-[173px] sm:max-w-[250px] ml-auto">
           {t("subtitle")}
         </div>

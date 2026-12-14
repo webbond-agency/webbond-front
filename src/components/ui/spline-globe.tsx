@@ -1,5 +1,5 @@
 "use client";
-import { Suspense, useRef, useEffect, useState } from "react";
+import { Component, Suspense, useRef, useEffect, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 
@@ -7,6 +7,17 @@ const Spline = dynamic(() => import("@splinetool/react-spline"), {
   ssr: false,
   loading: () => <div className="w-full h-full bg-transparent" />,
 });
+
+// If the 3D scene can't be fetched, keep the static globe instead of crashing the page.
+class SplineBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 export default function SplineGlobe({
   isVisible = true,
@@ -236,12 +247,14 @@ export default function SplineGlobe({
             display: shouldHideAll ? "none" : "block",
           }}
         >
+          <SplineBoundary>
           <Suspense fallback={<div className="w-full h-auto bg-transparent" />}>
             <Spline
               scene="https://prod.spline.design/S6FngPEV2SNfSBPp/scene.splinecode"
               onLoad={handleOnLoad}
             />
           </Suspense>
+          </SplineBoundary>
         </div>
       )}
 

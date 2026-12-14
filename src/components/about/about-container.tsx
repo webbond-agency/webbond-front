@@ -151,15 +151,6 @@ const AboutContainer = () => {
         transition={{ duration: 1.5, delay: 0.8 }}
       >
         <Image
-          src="/about-radial-shadow.png"
-          alt="about-radial-shadow"
-          width={1158}
-          height={1131}
-          sizes="(max-width: 768px) 100vw, 1158px"
-          quality={100}
-          className="absolute top-[30%] left-[-840px] h-auto max-w-none z-20 pointer-events-none"
-        />
-        <Image
           src="/about-red-decor-right.webp"
           alt="about-red-decor-right"
           width={1300}

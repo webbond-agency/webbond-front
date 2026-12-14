@@ -15,6 +15,9 @@ const ChooseWrapper = dynamic(
 const AboutWrapper = dynamic(() => import("@/components/about/about-wrapper"), {
   ssr: true,
 });
+const CasesSection = dynamic(() => import("@/components/cases/cases-section"), {
+  ssr: true,
+});
 const Faq = dynamic(() => import("@/components/questions-and-answers/faq"), {
   ssr: true,
 });
@@ -76,6 +79,9 @@ export default async function Home({
       </div>
       <div id="prices">
         <ChooseWrapper />
+      </div>
+      <div id="cases">
+        <CasesSection />
       </div>
       <div id="about">
         <AboutWrapper />
