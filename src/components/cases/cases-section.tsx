@@ -38,7 +38,7 @@ export default function CasesSection() {
   const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
-    <section className="relative left-1/2 flex min-h-[100svh] w-screen -translate-x-1/2 flex-col justify-center overflow-hidden py-[90px] md:py-[110px]">
+    <section className="relative left-1/2 flex md:min-h-[100svh] w-screen -translate-x-1/2 flex-col justify-center overflow-hidden py-[64px] md:py-[110px]">
       <Planet className="absolute -right-[120px] top-[60px] -z-10 w-[260px] opacity-60 md:w-[380px]" />
       <div className="mb-[24px] flex items-end justify-between gap-4 px-5 md:mb-[36px] md:px-8 xl:px-[56px] 2xl:px-[80px]">
         <div>

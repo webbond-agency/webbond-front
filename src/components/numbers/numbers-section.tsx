@@ -19,7 +19,7 @@ export default function NumbersSection() {
   const fmt = (n: number) => n.toLocaleString("da-DK").replace(/\./g, " ");
 
   return (
-    <section className="relative px-[20px] sm:px-[40px] md:px-0 py-[72px] md:py-[100px]">
+    <section className="relative px-[20px] sm:px-[40px] md:px-0 pt-[40px] pb-[72px] md:py-[100px]">
       <div className="mb-[40px] grid gap-[20px] md:mb-[56px] md:grid-cols-[1fr_auto] md:items-end">
         <div>
           <p className="mb-[14px] flex items-center gap-[12px] font-montserrat text-[12px] md:text-[14px] uppercase tracking-[0.18em] text-[#ff2b1f]">
@@ -35,7 +35,7 @@ export default function NumbersSection() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-px bg-white/10 lg:grid-cols-5">
         {ITEMS.map((it, i) => (
           <m.div
             key={it.key}
@@ -43,10 +43,10 @@ export default function NumbersSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: i * 0.08 }}
-            className={`relative flex flex-col justify-between gap-[28px] bg-[#0A0704] p-[24px] md:p-[28px] xl:p-[32px] ${i === 0 ? "sm:col-span-2 lg:col-span-1" : ""}`}
+            className={`relative flex flex-col justify-between gap-[20px] md:gap-[28px] bg-[#0A0704] p-[16px] sm:p-[24px] md:p-[28px] xl:p-[32px] ${i === 0 ? "col-span-2 lg:col-span-1" : ""}`}
           >
             <div>
-              <p className="font-manrope text-[44px] md:text-[52px] xl:text-[60px] font-light leading-none text-white">
+              <p className="font-manrope text-[34px] sm:text-[44px] md:text-[52px] xl:text-[60px] font-light leading-none text-white">
                 {fmt(it.value)}
               </p>
               <p className="mt-[8px] font-montserrat text-[12px] uppercase tracking-[0.12em] text-white/50">
@@ -63,7 +63,7 @@ export default function NumbersSection() {
                   className="h-full bg-[linear-gradient(90deg,#ff2b1f,#680c0c)]"
                 />
               </div>
-              <p className="font-manrope text-[16px] md:text-[18px] font-light text-white">{it.domain}</p>
+              <p className="font-manrope text-[14px] sm:text-[16px] md:text-[18px] font-light text-white break-all">{it.domain}</p>
               <p className="mt-[4px] font-montserrat text-[13px] font-light text-white/55">{t(`items.${it.key}`)}</p>
             </div>
           </m.div>
