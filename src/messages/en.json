@@ -267,5 +267,28 @@
     "title": "Cases",
     "subtitle": "Selected projects we have built for our clients",
     "alt": "website screenshot"
+  },
+  "Cookies": {
+    "title": "We use cookies",
+    "text": "We use necessary cookies to make the site work. With your consent we also use cookies for statistics and marketing to improve the site and measure our ads. You can change your choice at any time.",
+    "policy": "Cookie policy",
+    "privacy": "Privacy policy",
+    "settings": "Settings",
+    "save": "Save choice",
+    "reject": "Necessary only",
+    "accept": "Accept all",
+    "footerSettings": "Cookie settings",
+    "necessary": {
+      "name": "Necessary",
+      "desc": "Required for the site to work. Always on."
+    },
+    "statistics": {
+      "name": "Statistics",
+      "desc": "Helps us understand how the site is used (Google Analytics)."
+    },
+    "marketing": {
+      "name": "Marketing",
+      "desc": "Measures how our ads perform (Google Ads, Meta)."
+    }
   }
 }

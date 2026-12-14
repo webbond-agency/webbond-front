@@ -2,19 +2,7 @@
 
 import { m } from "framer-motion";
 import { useTranslations } from "next-intl";
-
-const CASES = [
-  { name: "Zuhvala", url: "https://zuhvala.com/", domain: "zuhvala.com" },
-  { name: "Boulevard", url: "https://www.boulevardsalon.dk/", domain: "boulevardsalon.dk" },
-  { name: "NB Copenhagen", url: "https://xn--nbygkbenhavn-zjb.dk/", domain: "nbygkøbenhavn.dk" },
-  { name: "Dorava", url: "https://www.dorava.sk/", domain: "dorava.sk" },
-  { name: "Bezlad", url: "https://bezlad.com/", domain: "bezlad.com" },
-  { name: "Studio Photo Yuliia", url: "https://www.studiophoto-yuliia.fr/", domain: "studiophoto-yuliia.fr" },
-];
-
-// Live screenshot of the site, rendered by the WordPress mShots service.
-const shot = (url: string) =>
-  `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=1280&h=800`;
+import { CASES } from "./cases-data.mjs";
 
 export default function CasesSection() {
   const t = useTranslations("Cases");
@@ -53,9 +41,12 @@ export default function CasesSection() {
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[8px] bg-[#141010]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={shot(c.url)}
+                src={`/cases/${c.slug}.jpg`}
                 alt={`${c.name} – ${t("alt")}`}
                 loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.style.opacity = "0";
+                }}
                 className="h-full w-full object-cover object-top text-transparent transition-transform duration-700 group-hover:scale-[1.04]"
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/60 to-transparent" />

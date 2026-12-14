@@ -7,7 +7,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const currentDate = new Date();
 
   // Статичные основные разделы с якорями (на главной)
-  const mainPages = ['', 'contact'];
+  const mainPages = ['', 'contact', 'privacy', 'cookies'];
 
   // Главные страницы для каждого языка
   const urls: MetadataRoute.Sitemap = locales.flatMap((locale) =>
