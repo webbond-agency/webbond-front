@@ -1,6 +1,7 @@
 'use client';
 import LogoWord from "@/components/ui/logo-word";
 import Image from 'next/image';
+import FounderPhoto from './founder-photo';
 import GooeyWhiteButton from '../ui/gooey-white-button';
 import { useTranslations } from 'next-intl';
 import { m } from 'framer-motion';
@@ -43,8 +44,9 @@ const AboutDesktopContainer = () => {
         {/* shadow */}
       </div>
 
-      {/* radial shadow left*/}
-      <div className="max-w-[951px] ml-auto">
+      <div className="flex items-start gap-[40px] xl:gap-[72px]">
+      <FounderPhoto className="hidden md:block w-[240px] lg:w-[300px] xl:w-[400px] 2xl:w-[440px] shrink-0" />
+      <div className="flex-1 max-w-[951px] ml-auto">
         <m.h2
           initial={{ opacity: 0, x: 20 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -107,7 +109,7 @@ const AboutDesktopContainer = () => {
           }}
           className="flex flex-wrap md:flex-nowrap justify-end gap-[12px] xl:gap-[20px] relative z-30 mb-[32px] md:mb-[48px]"
         >
-          <li className="relative w-[220px] md:w-[240px] lg:w-[260px] xl:w-[304px] h-[160px] md:h-[170px] lg:h-[180px] xl:h-[213px] p-[16px] xl:p-[20px] rounded-[12px] backdrop-blur-sm bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] overflow-hidden safari-blur-fix will-change-transform transform-gpu">
+          <li className="relative w-[220px] md:w-auto md:flex-1 md:min-w-0 md:max-w-[304px] h-[160px] md:h-[170px] lg:h-[180px] xl:h-[213px] p-[16px] xl:p-[20px] rounded-[12px] backdrop-blur-sm bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] overflow-hidden safari-blur-fix will-change-transform transform-gpu">
             <m.p
               variants={{
                 hidden: { opacity: 0, x: -20 },
@@ -134,7 +136,7 @@ const AboutDesktopContainer = () => {
               1
             </m.div>
           </li>
-          <li className="flex items-end relative w-[220px] md:w-[240px] lg:w-[260px] xl:w-[304px] h-[160px] md:h-[170px] lg:h-[180px] xl:h-[213px] p-[16px] xl:p-[20px] rounded-[12px] backdrop-blur-sm bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] overflow-hidden safari-blur-fix will-change-transform transform-gpu">
+          <li className="flex items-end relative w-[220px] md:w-auto md:flex-1 md:min-w-0 md:max-w-[304px] h-[160px] md:h-[170px] lg:h-[180px] xl:h-[213px] p-[16px] xl:p-[20px] rounded-[12px] backdrop-blur-sm bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] overflow-hidden safari-blur-fix will-change-transform transform-gpu">
             <m.p
               variants={{
                 hidden: { opacity: 0, x: -20 },
@@ -161,7 +163,7 @@ const AboutDesktopContainer = () => {
               2
             </m.div>
           </li>
-          <li className="relative w-[220px] md:w-[240px] lg:w-[260px] xl:w-[304px] h-[160px] md:h-[170px] lg:h-[180px] xl:h-[213px] p-[16px] xl:p-[20px] rounded-[12px] backdrop-blur-sm bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] overflow-hidden safari-blur-fix will-change-transform transform-gpu">
+          <li className="relative w-[220px] md:w-auto md:flex-1 md:min-w-0 md:max-w-[304px] h-[160px] md:h-[170px] lg:h-[180px] xl:h-[213px] p-[16px] xl:p-[20px] rounded-[12px] backdrop-blur-sm bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] overflow-hidden safari-blur-fix will-change-transform transform-gpu">
             <m.p
               variants={{
                 hidden: { opacity: 0, x: -20 },
@@ -205,6 +207,7 @@ const AboutDesktopContainer = () => {
           />
           <div className="flex-1 h-px bg-linear-to-r from-[#FFFFFF] to-[#0A0704]"></div>
         </m.div>
+      </div>
       </div>
       <FeedbackModal isOpen={isFeedbackOpen} onOpenChange={setIsFeedbackOpen} />
     </section>

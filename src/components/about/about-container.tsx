@@ -1,6 +1,7 @@
 'use client';
 import LogoWord from "@/components/ui/logo-word";
 import Image from 'next/image';
+import FounderPhoto from './founder-photo';
 import GooeyWhiteButton from '../ui/gooey-white-button';
 import { useTranslations } from 'next-intl';
 import { m } from 'framer-motion';
@@ -26,6 +27,7 @@ const AboutContainer = () => {
       >
         {t.rich('title', { logo: () => <LogoWord /> })}
       </m.h2>
+      <FounderPhoto className="mb-[32px] w-full max-w-[420px]" />
       <div className="relative pl-[20px]">
         <m.div
           initial={{ scaleY: 0 }}
