@@ -1,4 +1,5 @@
 'use client';
+import LogoWord from "@/components/ui/logo-word";
 import { Button } from '../ui/button';
 import {
   Sheet,
@@ -153,7 +154,7 @@ const Burger = ({ isOpen, setIsOpen, onOpenFeedback }: BurgerProps) => {
                             : 'text-white hover:text-[#00dfd0]'
                         }`}
                       >
-                        {t(item.titleKey)}
+                        {t.rich(item.titleKey, { logo: () => <LogoWord /> })}
                       </Link>
                     </m.li>
                   ))}

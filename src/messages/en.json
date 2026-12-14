@@ -3,7 +3,7 @@
     "home": "HOME",
     "services": "SERVICES",
     "prices": "PRICES",
-    "about": "ABOUT WEBBOND",
+    "about": "ABOUT <logo></logo>",
     "book": "BOOK A CONSULTATION",
     "cases": "CASES",
     "products": "PLATFORMS"
@@ -132,7 +132,7 @@
   },
   "About": {
     "title": "About <logo></logo>",
-    "description": "<gray>I am Christina Bondarenko, founder of</gray> WebBond <gray>and</gray> Moment Business Forum. <gray>I build</gray> systems, automation and a steady flow of customers <gray>from search and AI</gray>",
+    "description": "<gray>I am Christina Bondarenko, founder of</gray> <logo></logo> <gray>and</gray> Moment Business Forum. <gray>I build</gray> systems, automation and a steady flow of customers <gray>from search and AI</gray>",
     "resultsTitle": "What your business gets:",
     "growthTitle": "System:",
     "growthDesc": "Website, CRM, orders, finance and analytics in one place, managed from your phone",
@@ -142,7 +142,7 @@
     "efficiencyDesc": "You see sales, costs and cost per customer, and make decisions on facts",
     "button": "Book a consultation",
     "founderName": "Christina Bondarenko",
-    "founderRole": "Founder of Webbond"
+    "founderRole": "Founder of <logo></logo>"
   },
   "Contacts": {
     "cvr": "CVR:44894181",
@@ -299,7 +299,7 @@
   "Numbers": {
     "eyebrow": "Numbers, not promises",
     "title": "Google traffic in 6 months",
-    "subtitle": "Organic sessions on WebBond client websites, without paying for ads",
+    "subtitle": "Organic sessions on <logo></logo> client websites, without paying for ads",
     "unit": "sessions",
     "items": {
       "kondorpc": "Gaming PCs, Ukraine",
@@ -311,7 +311,7 @@
   },
   "Products": {
     "title": "Platforms & projects",
-    "subtitle": "WebBond's own products and a community of entrepreneurs",
+    "subtitle": "<logo></logo>'s own products and a community of entrepreneurs",
     "saas": {
       "label": "SaaS platform",
       "name": "Business management system",

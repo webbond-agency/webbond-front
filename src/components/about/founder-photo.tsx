@@ -1,5 +1,6 @@
 "use client";
 
+import LogoWord from "@/components/ui/logo-word";
 import Image from "next/image";
 import { m } from "framer-motion";
 import { useTranslations } from "next-intl";
@@ -22,7 +23,7 @@ export default function FounderPhoto({ className }: { className?: string }) {
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[8px]">
         <Image
           src="/founder-christina.webp"
-          alt={`${t("founderName")} – ${t("founderRole")}`}
+          alt={`${t("founderName")} – WebBond`}
           fill
           sizes="(max-width: 768px) 90vw, 420px"
           quality={85}
@@ -35,7 +36,7 @@ export default function FounderPhoto({ className }: { className?: string }) {
             {t("founderName")}
           </p>
           <p className="font-montserrat text-[12px] md:text-[14px] font-light uppercase tracking-[0.06em] text-white/75">
-            {t("founderRole")}
+            {t.rich("founderRole", { logo: () => <LogoWord /> })}
           </p>
         </figcaption>
       </div>

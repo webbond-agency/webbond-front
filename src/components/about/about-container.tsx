@@ -53,6 +53,7 @@ const AboutContainer = () => {
           className="font-montserrat font-light text-[16px] sm:text-lg text-white leading-[145%] mb-[40px] sm:max-w-[500px] will-change-transform"
         >
           {t.rich('description', {
+            logo: () => <LogoWord />,
             gray: (chunks) => <span className="text-[#818181]">{chunks}</span>,
           })}
         </m.p>

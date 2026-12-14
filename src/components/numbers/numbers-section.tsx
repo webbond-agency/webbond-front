@@ -1,5 +1,6 @@
 "use client";
 
+import LogoWord from "@/components/ui/logo-word";
 import { m } from "framer-motion";
 import { useTranslations } from "next-intl";
 
@@ -31,7 +32,7 @@ export default function NumbersSection() {
           </h2>
         </div>
         <p className="max-w-[380px] font-montserrat text-[14px] md:text-[16px] font-light leading-[150%] text-white/65 md:text-right">
-          {t("subtitle")}
+          {t.rich("subtitle", { logo: () => <LogoWord /> })}
         </p>
       </div>
 

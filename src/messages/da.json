@@ -3,7 +3,7 @@
     "home": "HJEM",
     "services": "SERVICES",
     "prices": "PRISER",
-    "about": "OM WEBBOND",
+    "about": "OM <logo></logo>",
     "book": "BOOK EN KONSULTATION",
     "cases": "CASES",
     "products": "PLATFORME"
@@ -132,7 +132,7 @@
   },
   "About": {
     "title": "Om <logo></logo>",
-    "description": "<gray>Jeg er Christina Bondarenko, stifter af</gray> WebBond <gray>og</gray> Moment Business Forum. <gray>Jeg bygger</gray> systemer, automatisering og en stabil strøm af kunder <gray>fra søgning og AI</gray>",
+    "description": "<gray>Jeg er Christina Bondarenko, stifter af</gray> <logo></logo> <gray>og</gray> Moment Business Forum. <gray>Jeg bygger</gray> systemer, automatisering og en stabil strøm af kunder <gray>fra søgning og AI</gray>",
     "resultsTitle": "Det får din virksomhed:",
     "growthTitle": "System:",
     "growthDesc": "Hjemmeside, CRM, ordrer, økonomi og analyse samlet ét sted og styret fra telefonen",
@@ -142,7 +142,7 @@
     "efficiencyDesc": "Du ser salg, omkostninger og pris pr. kunde og træffer beslutninger på fakta",
     "button": "Book en konsultation",
     "founderName": "Christina Bondarenko",
-    "founderRole": "Stifter af Webbond"
+    "founderRole": "Stifter af <logo></logo>"
   },
   "Contacts": {
     "cvr": "CVR:44894181",
@@ -299,7 +299,7 @@
   "Numbers": {
     "eyebrow": "Tal, ikke løfter",
     "title": "Trafik fra Google på 6 måneder",
-    "subtitle": "Organiske sessioner på WebBonds kunders hjemmesider uden betalte annoncer",
+    "subtitle": "Organiske sessioner på hjemmesider for <logo></logo>-kunder uden betalte annoncer",
     "unit": "sessioner",
     "items": {
       "kondorpc": "Gaming-pc'er, Ukraine",
@@ -311,7 +311,7 @@
   },
   "Products": {
     "title": "Platforme og projekter",
-    "subtitle": "WebBonds egne produkter og et fællesskab af iværksættere",
+    "subtitle": "Egne produkter fra <logo></logo> og et fællesskab af iværksættere",
     "saas": {
       "label": "SaaS-platform",
       "name": "System til virksomhedsstyring",

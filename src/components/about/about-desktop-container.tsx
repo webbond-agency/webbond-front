@@ -81,6 +81,7 @@ const AboutDesktopContainer = () => {
             className="font-montserrat font-light text-[18px] xl:text-[22px] text-white leading-[140%] mb-[25px] max-w-[620px] will-change-[opacity,transform] transform-gpu"
           >
             {t.rich('description', {
+            logo: () => <LogoWord />,
               gray: (chunks) => (
                 <span className="text-[#818181]">{chunks}</span>
               ),
