@@ -6,31 +6,28 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: [
       'lucide-react',
-      '@radix-ui/react-accordion',
-      '@radix-ui/react-dialog',
-      '@radix-ui/react-dropdown-menu',
-      '@radix-ui/react-label',
-      '@radix-ui/react-slot',
-      'framer-motion',
     ],
   },
   images: {
     minimumCacheTTL: 31536000,
-    imageSizes: [
-      16, 32, 48, 64, 96, 128, 256, 330, 384, 392, 408, 470, 578, 600,
-    ],
-    qualities: [40, 60, 70, 75, 80, 90, 100],
     formats: ['image/avif', 'image/webp'],
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'nashkiev.ua',
-      },
-      {
-        protocol: 'https',
-        hostname: 'cdn.sanity.io',
-      },
-    ],
+  },
+  // The site is now a single landing page: every old page goes to it.
+  async redirects() {
+    const oldPages = [
+      '/about',
+      '/price',
+      '/blog',
+      '/blog/:path*',
+      '/business-model',
+      '/websites',
+      '/websites/:path*',
+    ];
+    return oldPages.flatMap((source) => [
+      { source, destination: '/', permanent: true },
+      { source: `/en${source}`, destination: '/en', permanent: true },
+      { source: `/da${source}`, destination: '/', permanent: true },
+    ]);
   },
   async headers() {
     return [

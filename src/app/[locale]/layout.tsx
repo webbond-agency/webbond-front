@@ -1,21 +1,14 @@
-import type { Metadata } from "next";
-import { Montserrat, Manrope } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import { routing } from "@/i18n/routing";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
-import { setRequestLocale } from "next-intl/server";
-import { FramerMotionProvider } from "@/components/ui/framer-motion-provider";
-import Header from "@/components/header/header";
-import Footer from "@/components/footer/footer";
-import ScrollProvider from "@/utils/scrollProvider";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import SiteHeader from "@/components/landing/site-header";
+import SiteFooter from "@/components/landing/site-footer";
+import Reveal from "@/components/landing/reveal";
 import DeferredGTM from "@/components/deferred-gtm";
-
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -24,70 +17,54 @@ const manrope = Manrope({
 });
 
 const GTM_ID = "GTM-54GZR7KH";
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 
-export const metadata: Metadata = {
-  metadataBase: process.env.NEXT_PUBLIC_BASE_URL
-    ? new URL(process.env.NEXT_PUBLIC_BASE_URL)
-    : undefined,
-  title: {
-    default: "WebBond — Digital Agency in Copenhagen",
-    template: "%s | WebBond",
-  },
-  description:
-    "WebBond is your partner in digital growth. We create high-performance websites, SEO strategies, and brand identities that convert visitors into customers.",
-  generator: "Next.js",
-  applicationName: "WebBond — Digital Agency",
-  referrer: "origin-when-cross-origin",
-  keywords: [
-    "web development",
-    "web bond",
-    "digital agency copenhagen",
-    "website design",
-    "SEO optimization",
-    "branding",
-    "custom software",
-    "marketing strategy",
-    "landing pages",
-    "ecommerce solutions",
-  ],
-  authors: [
-    {
-      name: "WebBond",
-      url: process.env.NEXT_PUBLIC_BASE_URL,
-    },
-  ],
-  creator: "WebBond",
-  publisher: "WebBond",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  openGraph: {
-    title: "WebBond — Digital Agency in Copenhagen",
-    description:
-      "We combine creativity, code, and strategy to make your business stronger and more successful. High-speed websites and professional SEO.",
-    images: [
-      {
-        url: process.env.NEXT_PUBLIC_BASE_URL
-          ? `${process.env.NEXT_PUBLIC_BASE_URL}/Opengraph-n.webp`
-          : "/Opengraph-n.webp",
-        width: 1200,
-        height: 630,
-        alt: "WebBond — Digital Agency",
-      },
-    ],
-    type: "website",
-    siteName: "WebBond",
-  },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
-  },
-  icons: {
-    apple: "/apple-icon",
-    icon: "/icon",
-  },
+export const viewport: Viewport = {
+  themeColor: "#07070a",
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Meta" });
+  const path = locale === routing.defaultLocale ? "/" : `/${locale}`;
+
+  return {
+    metadataBase: baseUrl ? new URL(baseUrl) : undefined,
+    title: t("title"),
+    description: t("description"),
+    applicationName: "WebBond",
+    alternates: {
+      canonical: path,
+      languages: { da: "/", en: "/en" },
+    },
+    openGraph: {
+      title: t("title"),
+      description: t("description"),
+      url: path,
+      siteName: "WebBond",
+      type: "website",
+      images: [
+        {
+          url: "/Opengraph-n.webp",
+          width: 1200,
+          height: 630,
+          alt: "WebBond",
+        },
+      ],
+    },
+    verification: {
+      google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    },
+    icons: {
+      apple: "/apple-icon",
+      icon: "/icon",
+    },
+  };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -105,28 +82,28 @@ export default async function RootLayout({
     notFound();
   }
   setRequestLocale(locale);
+
   return (
-    <html lang={locale} suppressHydrationWarning={true}>
+    <html
+      lang={locale}
+      className={manrope.variable}
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="preconnect" href="https://cdn.sanity.io" />
-        <link rel="dns-prefetch" href="https://cdn.sanity.io" />
-        <link rel="preconnect" href="https://prod.spline.design" />
-        <link rel="dns-prefetch" href="https://prod.spline.design" />
+        {/* Marks JS as available before first paint so reveal animations never flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
       </head>
-      <body
-        className={`${montserrat.variable} ${manrope.variable} antialiased`}
-      >
-        <ScrollProvider />
+      <body>
         <DeferredGTM gtmId={GTM_ID} />
         <NextIntlClientProvider>
-          <FramerMotionProvider>
-            <div className="overflow-y-hidden">
-              {" "}
-              <Header />
-              <main className="overflow-x-clip">{children}</main>
-              <Footer />
-            </div>
-          </FramerMotionProvider>
+          <Reveal />
+          <SiteHeader />
+          <main className="overflow-x-clip">{children}</main>
+          <SiteFooter />
         </NextIntlClientProvider>
       </body>
     </html>
