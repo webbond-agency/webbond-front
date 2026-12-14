@@ -251,3 +251,39 @@
     animation: none;
   }
 }
+
+/* Webbond style: hard square corners everywhere (the planet stays round via its image). */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+.keep-round,
+.keep-round::before,
+.keep-round::after {
+  border-radius: 9999px !important;
+}
+
+@keyframes planet-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.planet-spin {
+  animation: planet-spin 60s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .planet-spin {
+    animation: none;
+  }
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

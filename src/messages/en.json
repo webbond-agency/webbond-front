@@ -3,61 +3,62 @@
     "home": "HOME",
     "services": "SERVICES",
     "prices": "PRICES",
-    "about": "ABOUT",
+    "about": "ABOUT WEBBOND",
     "book": "BOOK A CONSULTATION",
-    "cases": "CASES"
+    "cases": "CASES",
+    "products": "PLATFORMS"
   },
   "Hero": {
-    "subtitle": "EVERYTHING FOR YOUR BUSINESS:",
-    "title": "WEBSITE, SEO, LOGO AND ADS",
-    "description": "We transform your websites into customer-generating machines",
-    "mainDescription": "<gray>With our complete solution in one place, you save</gray> both time and money, <gray>while</gray> we create results for your entire business",
-    "button": "Order your website",
+    "subtitle": "Business management systems",
+    "title": "Automation that delivers numbers",
+    "description": "Customers from Google and AI search without ad spend",
+    "mainDescription": "<gray>Website, CRM, orders, finance and analytics</gray> in one system. <gray>You see sales, costs and</gray> cost per customer",
+    "button": "Book a consultation",
     "verticalText": "Cases",
     "digitalAgency": "Digital agency"
   },
   "Services": {
-    "title": "SERVICES AND PRICES",
-    "subtitle": "From idea to result — creativity and code in one formula",
-    "description": "Websites on pure code, SEO, advertising and branding — everything you need for a successful online business",
-    "button": "Get a quote",
+    "title": "SERVICES & PRICES",
+    "subtitle": "Systems, automation and traffic focused on numbers",
+    "description": "Every solution is measured in numbers: leads, sales, customer acquisition cost and profit",
+    "button": "Order",
     "verticalText": "Services",
     "seeMore": "See more",
     "items": {
       "1": {
-        "title": "Website",
-        "description": "A website that makes it easy for your customers to find you and buy your products",
-        "price": "Price from approx. 37,500 DKK (5000€)"
+        "title": "Business management system",
+        "description": "CRM, orders, stock, payments, loyalty, advertising and financial reports in one SaaS platform. Works with WooCommerce, Shopify, OpenCart, Laravel or custom code.",
+        "price": "Free trial access"
       },
       "2": {
-        "title": "SEO",
-        "description": "Get found on Google so more people discover your business",
-        "price": "Price from approx. 6,000 DKK/month (800€)"
+        "title": "Process automation",
+        "description": "We remove manual work: orders, bonuses, reports, notifications and online booking run on their own. You manage everything from your phone.",
+        "price": "Price after audit"
       },
       "3": {
-        "title": "Logo",
-        "description": "A logo that makes it easy for people to recognize your business",
-        "price": "Price from approx. 3,000 DKK (400€)"
+        "title": "Traffic from Google & AI",
+        "description": "SEO and GEO: you are found on Google and recommended by ChatGPT, Gemini and Perplexity. Customers arrive without ad spend.",
+        "price": "From €800 / month"
       },
       "4": {
-        "title": "Google Ads",
-        "description": "Ads on Google so customers see you and come to your business",
-        "price": "Price from approx. 3,750 DKK/month (600€)"
+        "title": "Websites & webshops",
+        "description": "Custom code with your own admin panel and integrations: CRM, payments, delivery, analytics. Everything remains your property.",
+        "price": "From €5,000"
       },
       "5": {
-        "title": "FB & Instagram ADS",
-        "description": "Social media advertising that catches people's attention and creates new customers",
-        "price": "Price from approx. 3,750 DKK/month (600€)"
+        "title": "Online booking & CRM",
+        "description": "Your own booking system without monthly subscriptions, gift cards, product sales, email marketing and an AI assistant.",
+        "price": "Price on request"
       },
       "6": {
-        "title": "Motion Design",
-        "description": "Videos and animations that make your brand come alive and exciting for customers",
-        "price": "Price from approx. 2,000 DKK (250€)"
+        "title": "Consultation",
+        "description": "A one-to-one consultation with Christina: we go through your business, website and numbers, and you get a clear action plan.",
+        "price": "€100"
       },
       "7": {
-        "title": "Calculators",
-        "description": "Interactive tools so people can quickly see prices and options",
-        "price": "Price from approx. 4,500 DKK (600€)"
+        "title": "Business audit",
+        "description": "Audit of your website, SEO, ads, analytics and processes: where you lose customers and money, and what to automate first.",
+        "price": "Price after consultation"
       }
     }
   },
@@ -131,15 +132,15 @@
   },
   "About": {
     "title": "About <logo></logo>",
-    "description": "<gray>We combine creativity, code and strategy in one partnership</gray> to <gray>make</gray> your business stronger and more successful",
-    "resultsTitle": "Results you get in cooperation with us:",
-    "growthTitle": "Visibility:",
-    "growthDesc": "Get seen online and strengthen your brand with professional design and SEO",
-    "visibilityTitle": "Growth:",
-    "visibilityDesc": "More customers and increased sales through targeted campaigns and optimized websites",
-    "efficiencyTitle": "Efficiency:",
-    "efficiencyDesc": "Save time with automated solutions and unified digital service in one place",
-    "button": "Get a quote",
+    "description": "<gray>I am Christina Bondarenko, founder of</gray> WebBond <gray>and</gray> Moment Business Forum. <gray>I build</gray> systems, automation and a steady flow of customers <gray>from search and AI</gray>",
+    "resultsTitle": "What your business gets:",
+    "growthTitle": "System:",
+    "growthDesc": "Website, CRM, orders, finance and analytics in one place, managed from your phone",
+    "visibilityTitle": "Traffic:",
+    "visibilityDesc": "Customers from Google and AI search without monthly ad spend",
+    "efficiencyTitle": "Numbers:",
+    "efficiencyDesc": "You see sales, costs and cost per customer, and make decisions on facts",
+    "button": "Book a consultation",
     "founderName": "Christina Bondarenko",
     "founderRole": "Founder of Webbond"
   },
@@ -151,63 +152,63 @@
   },
   "Business": {
     "title": "Take your business <gray>to</gray> the next <gray>level with</gray> <logo></logo>",
-    "description": "Your ambition, our expertise — together we make your business visible, effective and profitable",
-    "button": "Start cooperation"
+    "description": "Start with a consultation or a business audit: we show where your business loses customers and what to automate first",
+    "button": "Book a consultation"
   },
   "Questions": {
     "title": "Questions and answers",
     "seeMore": "See other questions",
     "q1": {
-      "question": "How long does it take to create a website?",
-      "answer": "Small projects usually take 2–3 weeks, while larger websites can take up to 8 weeks, depending on the features and design."
+      "question": "What is a business management system?",
+      "answer": "One platform that brings together CRM and customers, orders, products and stock, payments, loyalty, advertising and financial reports. You see what a new customer costs and what the business earns, and you manage everything from your phone."
     },
     "q2": {
-      "question": "How much does a website cost per month?",
-      "answer": "A professional website starts from approx. 37,500 DKK (5000€) and upwards, depending on design, number of pages, and features. You will receive an exact price after a free consultation where we go through your project."
+      "question": "Do I have to switch platforms?",
+      "answer": "No. The system connects to websites on WooCommerce, Shopify, OpenCart, Laravel or custom code. No need for dozens of separate services."
     },
     "q3": {
-      "question": "What is best – Wix, WordPress or your solution?",
-      "answer": "None of the platforms can deliver the results we do. We build websites on pure code, without dependency on platforms, with a lifetime warranty on our system. This means maximum speed, flexibility, and security."
+      "question": "How do I get customers without ads?",
+      "answer": "Through SEO and GEO. The website is built to be found on Google and recommended by AI. For example, in 6 months Google brought 3,236 sessions to zuhvala.com and 2,666 to n-byg.dk. Unlike ads, this traffic does not stop when the budget does."
     },
     "q4": {
-      "question": "Are there extra costs for maintaining the website?",
-      "answer": "You only pay for domain and hosting, depending on the size of your site. Both free and paid solutions are available."
+      "question": "What are GEO and AI search?",
+      "answer": "Customers increasingly ask ChatGPT, Gemini and Perplexity who to choose. GEO is optimisation that makes AI know your business and recommend you."
     },
     "q5": {
-      "question": "What are the conditions for cooperation?",
-      "answer": "We start with a free consultation, then we prepare an offer. Once you approve it, we sign the contract, and after a 50% down payment, we begin the work."
+      "question": "How much is a consultation?",
+      "answer": "A one-to-one consultation costs €100. We go through your business, website and numbers, and you get a concrete action plan."
     },
     "q6": {
-      "question": "Is it possible to pay in installments?",
-      "answer": "Yes, we offer flexible payment agreements in 2–4 installments by arrangement, so you can easily plan your investment."
+      "question": "What does a business audit include?",
+      "answer": "Analysis of your website, SEO, ads, analytics and processes. You get a list of where the business loses customers and money, and a plan for what to automate first. The audit price is given after the consultation."
     },
     "q7": {
-      "question": "If I don't have texts, images or structure – do you help with that?",
-      "answer": "Yes, of course! During the free consultation, we go through your project and create texts, images, and structure for you. You just tell us about your business — we'll handle the rest."
+      "question": "How much does a website or webshop cost?",
+      "answer": "From €5,000, depending on structure, features and integrations. You get the exact price after the consultation."
     },
     "q8": {
-      "question": "Is SEO free?",
-      "answer": "No, SEO is not free – but it is an investment that quickly pays off. You pay for the work once, and the results continue to generate traffic and customers over time."
+      "question": "How long does development take?",
+      "answer": "Small websites take 2–3 weeks, larger projects up to 8 weeks. Timelines for systems and automation are planned individually."
     },
     "q9": {
-      "question": "How much does SEO cost per month?",
-      "answer": "The price varies depending on your industry and competition, but we always tailor a solution that fits your budget and goals. (approx. 800€/month and upwards)"
+      "question": "Who owns the website and the data?",
+      "answer": "You do. The code, domain, customer data and all settings remain your property."
     },
     "q10": {
-      "question": "Are Google Ads and SEO the same?",
-      "answer": "No. Google Ads are paid advertisements, while SEO is about being found organically without paying per click. Together, they provide the best effect."
+      "question": "Can I change products and prices myself?",
+      "answer": "Yes. You change products and prices, run campaigns and see sales yourself. We provide video guides, and the admin panel is clear even to a new employee."
     },
     "q11": {
-      "question": "Can I do SEO myself?",
-      "answer": "It's best to leave it to specialists. We work with professional tools like Ahrefs, Semrush, SEOAbility, and Screaming Frog, combined with years of experience. This provides a much stronger and faster result."
+      "question": "Are there monthly fees?",
+      "answer": "You pay for the domain and hosting. No subscriptions to third-party booking or CRM tools. SEO support is optional, from €800 per month."
     },
     "q12": {
-      "question": "How much does a logo cost?",
-      "answer": "A professional logo starts from approx. 3,000 DKK (400€) and upwards, but we also offer complete branding with visual identity, colors, fonts, and a design manual."
+      "question": "Can I pay in instalments?",
+      "answer": "Yes, by agreement the payment can be split into 2–4 parts."
     },
     "q13": {
-      "question": "Do you also make business cards and branding material?",
-      "answer": "Yes, we design business cards, flyers, brand books, and marketing strategies, so your business gets a unified, professional look."
+      "question": "Which countries do you work with?",
+      "answer": "Denmark, Ukraine and other countries. Financial reports in the system are set up for your country's legislation. We speak Danish, English, Ukrainian and Russian."
     }
   },
   "FeedbackModal": {
@@ -228,12 +229,13 @@
       "serviceLabel": "Select the service you are interested in",
       "servicePlaceholder": "Choose a service",
       "services": {
-        "website": "Website",
-        "seo": "SEO",
-        "logo": "Logo",
-        "googleAds": "Google ADS",
-        "fbAds": "FB ADS",
-        "other": "Other"
+        "website": "Website or webshop",
+        "other": "Other",
+        "system": "Business management system",
+        "automation": "Process automation",
+        "traffic": "Traffic from Google & AI",
+        "consultation": "Consultation (€100)",
+        "audit": "Business audit"
       },
       "submit": "Send Message",
       "loading": "Sending..."
@@ -267,8 +269,9 @@
   },
   "Cases": {
     "title": "Cases",
-    "subtitle": "Selected projects we have built for our clients",
-    "alt": "website screenshot"
+    "subtitle": "Real websites, webshops and systems that work for our clients' businesses",
+    "alt": "website screenshot",
+    "visit": "Visit site"
   },
   "Cookies": {
     "title": "We use cookies",
@@ -291,6 +294,44 @@
     "marketing": {
       "name": "Marketing",
       "desc": "Measures how our ads perform (Google Ads, Meta)."
+    }
+  },
+  "Numbers": {
+    "eyebrow": "Numbers, not promises",
+    "title": "Google traffic in 6 months",
+    "subtitle": "Organic sessions on WebBond client websites, without paying for ads",
+    "unit": "sessions",
+    "items": {
+      "kondorpc": "Gaming PCs, Ukraine",
+      "zuhvala": "Women's fashion, Ukraine",
+      "nbyg": "Carpentry firm, Bornholm",
+      "studiophoto": "Photo studio, France",
+      "lilov": "Fencing club"
+    }
+  },
+  "Products": {
+    "title": "Platforms & projects",
+    "subtitle": "WebBond's own products and a community of entrepreneurs",
+    "saas": {
+      "label": "SaaS platform",
+      "name": "Business management system",
+      "description": "Accounting, finance, sales, customers, CRM, advertising, chats, integrations and AI analytics in one place. No need to switch platforms.",
+      "status": "Free testing",
+      "cta": "Get access"
+    },
+    "momentbo": {
+      "label": "Real estate",
+      "name": "Moment.bo",
+      "description": "An international real-estate platform we are building. Launching soon.",
+      "status": "Launching soon",
+      "cta": "Instagram"
+    },
+    "forum": {
+      "label": "Community",
+      "name": "Moment Business Forum",
+      "description": "A business forum for entrepreneurs who want to scale. Founded by Christina Bondarenko.",
+      "status": "Founder",
+      "cta": "Instagram"
     }
   }
 }

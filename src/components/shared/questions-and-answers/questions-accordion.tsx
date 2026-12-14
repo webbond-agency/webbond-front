@@ -1,4 +1,5 @@
 'use client';
+import Image from "next/image";
 import { useState } from 'react';
 import {
   Accordion,
@@ -72,19 +73,13 @@ const QuestionsAccordion = ({ items, seeMoreLabel }: QuestionsAccordionProps) =>
           <span className="text-[14px] text-black font-montserrat font-light leading-[120%] uppercase">
             {seeMoreLabel}
           </span>
-          <svg
-            width="32"
-            height="32"
-            viewBox="0 0 32 32"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-[32px] h-[32px] shrink-0"
-          >
-            <path
-              d="M16 0L17.0748 14.9252L32 16L17.0748 17.0748L16 32L14.9252 17.0748L0 16L14.9252 14.9252L16 0Z"
-              fill="black"
-            />
-          </svg>
+          <Image
+            src="/webbond-planet-sm.webp"
+            alt=""
+            width={40}
+            height={40}
+            className="h-[40px] w-[40px] shrink-0 transition-transform duration-700 group-hover:rotate-180"
+          />
         </div>
       )}
     </div>

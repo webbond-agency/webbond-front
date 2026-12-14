@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import TypeCaseShot from '@/components/cases/case-shot';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -86,17 +86,10 @@ const WebsiteSelector = () => {
             transition={{ duration: 0.4, ease: 'easeInOut' }}
             className="mx-auto relative max-w-[320px] h-[333px] bg-white/6 rounded-[14px] will-change-[opacity,transform] transform-gpu"
           >
-            <p className="absolute z-10 top-[24px] right-[16px] max-w-[183px] leading-[120%] font-montserrat font-light text-[12px] text-white">
+            <p className="absolute z-30 top-[24px] right-[16px] max-w-[183px] leading-[120%] font-montserrat font-light text-[12px] text-white">
               {t(`types.${selectedData.id}.description`)}
             </p>
-            <Image
-              src={selectedData.fonImage}
-              alt="choosefon"
-              fill
-              sizes="(max-width: 768px) 100vw, 320px"
-              quality={75}
-              className="rounded-[14px]"
-            />
+            <TypeCaseShot type={selectedData.id} />
           </m.div>
         </AnimatePresence>
       </div>

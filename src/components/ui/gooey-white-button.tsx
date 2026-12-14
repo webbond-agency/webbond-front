@@ -3,7 +3,6 @@
 import { cn } from "@/lib/utils";
 import { m, Variants } from "framer-motion";
 import { Loader2 } from "lucide-react";
-import { useLayoutEffect, useRef, useState } from "react";
 
 const circleVariants: Variants = {
   initial: { x: 0 },
@@ -37,93 +36,37 @@ const GooeyWhiteButton = ({
   loadingText,
   centerText = false,
 }: GooeyWhiteButtonProps) => {
-  const containerRef = useRef<HTMLButtonElement>(null);
-
-  const [width, setWidth] = useState(initialWidth || 236);
-  const [isReady, setIsReady] = useState(false); // 👈 новий state
-
-  useLayoutEffect(() => {
-    if (!containerRef.current) return;
-
-    const observer = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.contentRect) {
-          setWidth(entry.contentRect.width);
-          setIsReady(true); // 👈 показуємо тільки після вимірювання
-        }
-      }
-    });
-
-    observer.observe(containerRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-
-  const gap = 4;
-  // Square-cornered body; the square "knob" on the right moves on hover.
-  const pathData = `M0 0 H${width - height - gap} V${height} H0 Z`;
+  const width = initialWidth;
+  const silver =
+    "bg-[linear-gradient(180deg,#ffffff_0%,#d9dadc_45%,#a7a9ad_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_6px_18px_-8px_rgba(0,0,0,0.6)]";
 
   return (
     <m.button
-      ref={containerRef}
       type={type}
       disabled={disabled || isLoading}
       onClick={onClick}
       initial="initial"
       whileHover={disabled || isLoading ? "initial" : "hover"}
       className={cn(
-        "group relative flex w-full items-center overflow-visible bg-transparent will-change-transform transition-all",
-        !disabled && !isLoading && "cursor-pointer active:scale-95",
+        "group relative flex w-full items-center bg-transparent",
+        !disabled && !isLoading && "cursor-pointer active:scale-[0.98]",
         (disabled || isLoading) &&
           "cursor-not-allowed opacity-50 grayscale-[0.5]",
-        "transition-opacity duration-700",
-        isReady ? "opacity-100" : "opacity-0",
+        "transition-transform duration-200",
         className,
       )}
-      style={{ width: initialWidth, height }}
+      style={{ width, height }}
     >
-      {/* SVG фон */}
-      <svg
-        className="pointer-events-none absolute inset-0 z-0"
-        width={width}
-        height={height}
-        style={{ overflow: "visible" }}
-      >
-        <defs>
-          <linearGradient id="silver-btn" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="45%" stopColor="#d9dadc" />
-            <stop offset="100%" stopColor="#a7a9ad" />
-          </linearGradient>
-          <filter
-            id="goo-filter-white"
-            x="-20%"
-            y="-20%"
-            width="140%"
-            height="140%"
-          >
-            <feGaussianBlur in="SourceGraphic" stdDeviation="1" result="blur" />
-            <feColorMatrix
-              in="blur"
-              mode="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 25 -12"
-            />
-          </filter>
-        </defs>
-
-        <g filter="url(#goo-filter-white)">
-          <path d={pathData} fill="url(#silver-btn)" />
-          <m.rect
-            x={width - height}
-            y={0}
-            width={height}
-            height={height}
-            fill="url(#silver-btn)"
-            variants={circleVariants}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          />
-        </g>
-      </svg>
+      {/* Square silver body + square silver knob (moves on hover) */}
+      <span aria-hidden className="pointer-events-none absolute inset-0 z-0 flex gap-[4px]">
+        <span className={cn("h-full flex-1", silver)} />
+        <m.span
+          className={cn("h-full shrink-0", silver)}
+          style={{ width: height }}
+          variants={circleVariants}
+          transition={{ type: "spring", stiffness: 300, damping: 20 }}
+        />
+      </span>
 
       {/* Контент */}
       <div className="relative z-10 flex h-full w-full items-center">

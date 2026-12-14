@@ -29,11 +29,12 @@ interface FeedbackFormContentProps {
 }
 
 const INTERESTED_SERVICE_VALUES = [
+  "system",
+  "automation",
+  "traffic",
   "website",
-  "seo",
-  "logo",
-  "google_ads",
-  "fb_ads",
+  "consultation",
+  "audit",
   "other",
 ] as const;
 
@@ -56,11 +57,12 @@ const FeedbackFormContent = ({
 
   const serviceOptions = useMemo(
     () => [
+      { value: "system", label: t("form.services.system") },
+      { value: "automation", label: t("form.services.automation") },
+      { value: "traffic", label: t("form.services.traffic") },
       { value: "website", label: t("form.services.website") },
-      { value: "seo", label: t("form.services.seo") },
-      { value: "logo", label: t("form.services.logo") },
-      { value: "google_ads", label: t("form.services.googleAds") },
-      { value: "fb_ads", label: t("form.services.fbAds") },
+      { value: "consultation", label: t("form.services.consultation") },
+      { value: "audit", label: t("form.services.audit") },
       { value: "other", label: t("form.services.other") },
     ],
     [t],
@@ -134,7 +136,7 @@ const FeedbackFormContent = ({
       phone: "",
       email: "",
       preferredLanguage: "",
-      interestedService: "website",
+      interestedService: "system",
       otherServiceNote: "",
       message: "",
     },

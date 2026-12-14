@@ -3,61 +3,62 @@
     "home": "HJEM",
     "services": "SERVICES",
     "prices": "PRISER",
-    "about": "OM OS",
+    "about": "OM WEBBOND",
     "book": "BOOK EN KONSULTATION",
-    "cases": "CASES"
+    "cases": "CASES",
+    "products": "PLATFORME"
   },
   "Hero": {
-    "subtitle": "ALT TIL DIN VIRKSOMHED:",
-    "title": "HJEMMESIDE, SEO, LOGO OG ANNONCER",
-    "description": "Vi forvandler jeres hjemmesider til kunde-genererende maskiner",
-    "mainDescription": "<gray>Med vores komplette løsning på ét sted sparer</gray> I både tid og penge, <gray>mens</gray> vi skaber resultater for hele jeres forretning",
-    "button": "Bestil din hjemmeside",
+    "subtitle": "Systemer til virksomhedsstyring",
+    "title": "Automatisering, der giver tal",
+    "description": "Kunder fra Google og AI-søgning uden annoncebudget",
+    "mainDescription": "<gray>Hjemmeside, CRM, ordrer, økonomi og analyse</gray> i ét system. <gray>Du ser salg, omkostninger og</gray> pris pr. kunde",
+    "button": "Book en konsultation",
     "verticalText": "Cases",
     "digitalAgency": "Digitalt bureau"
   },
   "Services": {
-    "title": "SERVICES OG PRISER",
-    "subtitle": "Fra idé til resultat — kreativitet og kode i én formel",
-    "description": "Hjemmesider på ren kode, SEO, reklame og branding — alt, hvad du behøver for en succesfuld online-forretning",
-    "button": "Få et tilbud",
+    "title": "YDELSER OG PRISER",
+    "subtitle": "Systemer, automatisering og trafik med fokus på tal",
+    "description": "Alle løsninger måles i tal: henvendelser, salg, pris pr. kunde og overskud",
+    "button": "Bestil",
     "verticalText": "Services",
     "seeMore": "Se mere",
     "items": {
       "1": {
-        "title": "Hjemmeside",
-        "description": "En hjemmeside, der gør det nemt for dine kunder at finde dig og købe dine produkter",
-        "price": "Pris fra 37.500 kr (5000€)"
+        "title": "System til virksomhedsstyring",
+        "description": "CRM, ordrer, lager, betalinger, loyalitet, annoncering og økonomirapporter i én SaaS-platform. Virker med WooCommerce, Shopify, OpenCart, Laravel eller ren kode.",
+        "price": "Gratis testadgang"
       },
       "2": {
-        "title": "SEO",
-        "description": "Bliv fundet på Google, så flere mennesker opdager din virksomhed",
-        "price": "Pris fra 6.000 kr/måned (800€)"
+        "title": "Automatisering af processer",
+        "description": "Vi fjerner manuelt arbejde: ordrer, bonusser, rapporter, beskeder og onlinebooking kører af sig selv. Du styrer alt fra telefonen.",
+        "price": "Pris efter audit"
       },
       "3": {
-        "title": "Logo",
-        "description": "Et logo, der gør det nemt for folk at genkende din virksomhed",
-        "price": "Pris fra 3.000 kr (400€)"
+        "title": "Trafik fra Google og AI",
+        "description": "SEO og GEO: du bliver fundet på Google og anbefalet af ChatGPT, Gemini og Perplexity. Kunderne kommer uden annoncebudget.",
+        "price": "Fra 800 € / md."
       },
       "4": {
-        "title": "Google Ads",
-        "description": "Annonce på Google, så kunder ser dig og kommer til din virksomhed",
-        "price": "Pris fra 3.750 kr/måned (600€)"
+        "title": "Hjemmesider og webshops",
+        "description": "I ren kode med eget adminpanel og integrationer: CRM, betaling, levering, analyse. Alt forbliver din ejendom.",
+        "price": "Fra 5.000 €"
       },
       "5": {
-        "title": "FB & Instagram ADS",
-        "description": "Reklame på sociale medier, der fanger folks opмærksomhed og skaber nye kunder",
-        "price": "Pris fra 3.750 kr/måned (600€)"
+        "title": "Onlinebooking og CRM",
+        "description": "Eget bookingsystem uden månedlige abonnementer, gavekort, salg af produkter, e-mailmarketing og en AI-assistent.",
+        "price": "Pris efter aftale"
       },
       "6": {
-        "title": "Motion Design",
-        "description": "Videoer og animationer, der gør dit brand levende og spændende for kunderne",
-        "price": "Pris fra 2.000 kr (250€)"
+        "title": "Konsultation",
+        "description": "En personlig konsultation med Christina: vi gennemgår din virksomhed, hjemmeside og tal, og du får en klar handlingsplan.",
+        "price": "100 €"
       },
       "7": {
-        "title": "Kalkulatorer",
-        "description": "Interaktive værktøjer, så folk hurtigt kan se priser og muligheder",
-        "price": "Pris fra 4.500 kr (600€)"
+        "title": "Virksomhedsaudit",
+        "description": "Audit af hjemmeside, SEO, annoncer, analyse og processer: hvor du mister kunder og penge, og hvad der skal automatiseres først.",
+        "price": "Pris efter konsultation"
       }
     }
   },
@@ -131,15 +132,15 @@
   },
   "About": {
     "title": "Om <logo></logo>",
-    "description": "<gray>Vi kombinerer kreativitet, kode og strategi i ét partnerskab</gray> for at <gray>gøre</gray> din virksomhed stærkere og mere succesfuld",
-    "resultsTitle": "Resultater, du får i samarbejde med os:",
-    "growthTitle": "Synlighed:",
-    "growthDesc": "Bliv set online og styrk dit brand med professionelt design og SEO",
-    "visibilityTitle": "Vækst:",
-    "visibilityDesc": "Flere kunder og øget salg gennem målrettede kampagner og optimerede websites",
-    "efficiencyTitle": "Effektivitet:",
-    "efficiencyDesc": "Spar tid med automatiserede løsninger og samlet digital service ét sted",
-    "button": "Få et tilbud",
+    "description": "<gray>Jeg er Christina Bondarenko, stifter af</gray> WebBond <gray>og</gray> Moment Business Forum. <gray>Jeg bygger</gray> systemer, automatisering og en stabil strøm af kunder <gray>fra søgning og AI</gray>",
+    "resultsTitle": "Det får din virksomhed:",
+    "growthTitle": "System:",
+    "growthDesc": "Hjemmeside, CRM, ordrer, økonomi og analyse samlet ét sted og styret fra telefonen",
+    "visibilityTitle": "Trafik:",
+    "visibilityDesc": "Kunder fra Google og AI-søgning uden månedlige annonceudgifter",
+    "efficiencyTitle": "Tal:",
+    "efficiencyDesc": "Du ser salg, omkostninger og pris pr. kunde og træffer beslutninger på fakta",
+    "button": "Book en konsultation",
     "founderName": "Christina Bondarenko",
     "founderRole": "Stifter af Webbond"
   },
@@ -151,63 +152,63 @@
   },
   "Business": {
     "title": "Tag din virksomhed <gray>til</gray> næste <gray>niveau med</gray> <logo></logo>",
-    "description": "Din ambition, vores ekspertise — sammen gør vi din virksomhed synlig, effektiv og profitabel",
-    "button": "Start samarbejdet"
+    "description": "Start med en konsultation eller en virksomhedsaudit: vi viser, hvor virksomheden mister kunder, og hvad der skal automatiseres først",
+    "button": "Book en konsultation"
   },
   "Questions": {
     "title": "Spørgsmål og svar",
     "seeMore": "Se andre spørgsmål",
     "q1": {
-      "question": "Hvor lang tid tager det at lave en hjemmeside?",
-      "answer": "Små projekter tager normalt 2–3 uger, mens større websites tager op til 8 uger, afhængigt af funktioner og design."
+      "question": "Hvad er et system til virksomhedsstyring?",
+      "answer": "Én platform, der samler CRM og kunder, ordrer, varer og lager, betalinger, loyalitet, annoncering og økonomirapporter. Du ser, hvad en ny kunde koster, og hvad virksomheden tjener, og du styrer alt fra telefonen."
     },
     "q2": {
-      "question": "Hvad koster en hjemmeside om måneden?",
-      "answer": "En professionel hjemmeside starter fra ca. 37.500 kr (5000€) og opefter, afhængigt af design, antal sider og funktioner. Den præcise pris får du efter en gratis konsultation, hvor vi gennemgår dit projekt."
+      "question": "Skal jeg skifte platform?",
+      "answer": "Nej. Systemet kobles på hjemmesider i WooCommerce, Shopify, OpenCart, Laravel eller ren kode. Du behøver ikke snesevis af separate tjenester."
     },
     "q3": {
-      "question": "Hvad er bedst – Wix, WordPress eller jeres løsning?",
-      "answer": "Ingen af platformene kan levere de resultater, vi gør. Vi bygger hjemmesider på ren kode, uden afhængighed af platforme, med livstidsgaranti på vores system. Det betyder maksimal hastighed, fleksibilitet og sikkerhed."
+      "question": "Hvordan får jeg kunder uden annoncer?",
+      "answer": "Gennem SEO og GEO. Hjemmesiden bygges til at blive fundet på Google og anbefalet af AI. På 6 måneder kom der f.eks. 3.236 sessioner fra Google til zuhvala.com og 2.666 til n-byg.dk. Modsat annoncer stopper denne trafik ikke, når budgettet slipper op."
     },
     "q4": {
-      "question": "Er der ekstra udgifter til vedligeholdelse af hjemmesiden?",
-      "answer": "Du betaler kun for domæne og hosting, afhængigt af størrelsen på dit site. Der findes både gratis og betalte løsninger."
+      "question": "Hvad er GEO og AI-søgning?",
+      "answer": "Kunder spørger oftere ChatGPT, Gemini og Perplexity, hvem de skal vælge. GEO er optimering, der får AI til at kende din virksomhed og anbefale netop dig."
     },
     "q5": {
-      "question": "Hvad er betingelserne for samarbejde?",
-      "answer": "Vi starter med en gratis konsultation, derefter laver vi et tilbud. Når du godkender det, underskriver vi kontrakten, og efter 50 % forudbetaling begynder vi arbejdet."
+      "question": "Hvad koster en konsultation?",
+      "answer": "En personlig konsultation koster 100 €. Vi gennemgår din virksomhed, hjemmeside og tal, og du får en konkret handlingsplan."
     },
     "q6": {
-      "question": "Er der mulighed for afbetaling?",
-      "answer": "Ja, vi tilbyder fleksible betalingsaftaler i 2–4 rater efter aftale, så du nemt kan planlægge din investering."
+      "question": "Hvad indeholder en virksomhedsaudit?",
+      "answer": "Analyse af hjemmeside, SEO, annoncer, analyse og processer. Du får en oversigt over, hvor virksomheden mister kunder og penge, og en plan for, hvad der skal automatiseres først. Prisen oplyses efter konsultationen."
     },
     "q7": {
-      "question": "Hvis jeg ikke har tekster, billeder eller struktur – hjælper I med det?",
-      "answer": "Ja, selvfølgelig! Under den gratis konsultation gennemgår vi dit projekt og laver tekster, billeder og struktur for dig. Du fortæller bare om din virksomhed — vi klarer resten."
+      "question": "Hvad koster en hjemmeside eller webshop?",
+      "answer": "Fra 5.000 €, afhængigt af struktur, funktioner og integrationer. Den præcise pris får du efter konsultationen."
     },
     "q8": {
-      "question": "Er SEO gratis?",
-      "answer": "Nej, SEO er ikke gratis – men det er en investering, der hurtigt betaler sig. Du betaler for arbejdet én gang, og resultaterne fortsætter med at skabe trafik og kunder over tid."
+      "question": "Hvor lang tid tager udviklingen?",
+      "answer": "Mindre hjemmesider 2–3 uger, større projekter op til 8 uger. Tidsplanen for systemer og automatisering lægges individuelt."
     },
     "q9": {
-      "question": "Hvad koster SEO om måneden?",
-      "answer": "SEO koster fra ca. 6.000 kr/måned (800€) om måneden og opefter, afhængigt af branche, konkurrence og mål. Vi tilpasser altid løsningen, så du får mest muligt ud af dit budget."
+      "question": "Hvem ejer hjemmesiden og data?",
+      "answer": "Det gør du. Kode, domæne, kundedata og alle indstillinger forbliver din ejendom."
     },
     "q10": {
-      "question": "Er Google Ads og SEO det samme?",
-      "answer": "Nej. Google Ads er betalte annoncer, mens SEO handler om at blive fundet organisk uden at betale pr. klik. Sammen giver de den bedste effekt."
+      "question": "Kan jeg selv ændre varer og priser?",
+      "answer": "Ja. Du ændrer selv varer og priser, starter kampagner og ser salget. Vi leverer videovejledninger, og adminpanelet er let at forstå selv for en ny medarbejder."
     },
     "q11": {
-      "question": "Kan jeg selv lave SEO?",
-      "answer": "Det er bedst at overlade det til specialister. Vi arbejder med professionelle værktøjer som Ahrefs, Semrush, SEOAbility og Screaming Frog, kombineret med mange års erfaring. Det giver et langt stærkere og hurtigere resultat."
+      "question": "Er der månedlige betalinger?",
+      "answer": "Du betaler for domæne og hosting. Ingen abonnementer på eksterne booking- eller CRM-tjenester. SEO-support efter ønske, fra 800 € om måneden."
     },
     "q12": {
-      "question": "Hvad koster et logo?",
-      "answer": "Et professionelt logo koster fra ca. 3.000 kr (400€) og opefter, men vi tilbyder også komplet branding med visuel identitet, farver, skrifttyper og designmanual."
+      "question": "Kan jeg betale i rater?",
+      "answer": "Ja, efter aftale kan betalingen deles op i 2–4 rater."
     },
     "q13": {
-      "question": "Laver I også visitkort og brandingmateriale?",
-      "answer": "Ja, vi designer visitkort, flyers, brandbøger og marketingstrategier, så din virksomhed får et samlet, professionelt udtryk."
+      "question": "Hvilke lande arbejder I med?",
+      "answer": "Danmark, Ukraine og andre lande. Økonomirapporterne i systemet tilpasses lovgivningen i dit land. Vi taler dansk, engelsk, ukrainsk og russisk."
     }
   },
   "FeedbackModal": {
@@ -228,12 +229,13 @@
       "serviceLabel": "Vælg den service, du er interesseret i",
       "servicePlaceholder": "Vælg service",
       "services": {
-        "website": "Hjemmeside",
-        "seo": "SEO",
-        "logo": "Logo",
-        "googleAds": "Google ADS",
-        "fbAds": "FB ADS",
-        "other": "Andet"
+        "website": "Hjemmeside eller webshop",
+        "other": "Andet",
+        "system": "System til virksomhedsstyring",
+        "automation": "Automatisering af processer",
+        "traffic": "Trafik fra Google og AI",
+        "consultation": "Konsultation (100 €)",
+        "audit": "Virksomhedsaudit"
       },
       "submit": "Send besked",
       "loading": "Sender..."
@@ -267,8 +269,9 @@
   },
   "Cases": {
     "title": "Cases",
-    "subtitle": "Udvalgte projekter, vi har bygget for vores kunder",
-    "alt": "Skærmbillede af hjemmesiden"
+    "subtitle": "Rigtige hjemmesider, webshops og systemer, der arbejder for vores kunders forretning",
+    "alt": "Skærmbillede af hjemmesiden",
+    "visit": "Besøg siden"
   },
   "Cookies": {
     "title": "Vi bruger cookies",
@@ -291,6 +294,44 @@
     "marketing": {
       "name": "Marketing",
       "desc": "Måler effekten af vores annoncer (Google Ads, Meta)."
+    }
+  },
+  "Numbers": {
+    "eyebrow": "Tal, ikke løfter",
+    "title": "Trafik fra Google på 6 måneder",
+    "subtitle": "Organiske sessioner på WebBonds kunders hjemmesider uden betalte annoncer",
+    "unit": "sessioner",
+    "items": {
+      "kondorpc": "Gaming-pc'er, Ukraine",
+      "zuhvala": "Dametøj, Ukraine",
+      "nbyg": "Tømrerfirma, Bornholm",
+      "studiophoto": "Fotostudie, Frankrig",
+      "lilov": "Fægteklub"
+    }
+  },
+  "Products": {
+    "title": "Platforme og projekter",
+    "subtitle": "WebBonds egne produkter og et fællesskab af iværksættere",
+    "saas": {
+      "label": "SaaS-platform",
+      "name": "System til virksomhedsstyring",
+      "description": "Bogføring, økonomi, salg, kunder, CRM, annoncering, chats, integrationer og AI-analyse samlet ét sted. Uden at skifte platform.",
+      "status": "Gratis test",
+      "cta": "Få adgang"
+    },
+    "momentbo": {
+      "label": "Ejendomme",
+      "name": "Moment.bo",
+      "description": "En international ejendomsplatform, som vi udvikler. Lanceres snart.",
+      "status": "Lanceres snart",
+      "cta": "Instagram"
+    },
+    "forum": {
+      "label": "Fællesskab",
+      "name": "Moment Business Forum",
+      "description": "Et erhvervsforum for iværksættere, der vil skalere. Stiftet af Christina Bondarenko.",
+      "status": "Stifter",
+      "cta": "Instagram"
     }
   }
 }

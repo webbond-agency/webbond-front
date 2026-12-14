@@ -1,72 +1,112 @@
 "use client";
 
-import { m } from "framer-motion";
+import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CASES } from "./cases-data.mjs";
+import Planet from "@/components/ui/planet";
+import PlanetArrow from "@/components/ui/planet-arrow";
 
+const silver = "bg-[linear-gradient(180deg,#ffffff_0%,#d9dadc_50%,#a7a9ad_100%)] text-black";
+
+function Arrow({ dir }: { dir: "left" | "right" }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden className={dir === "left" ? "rotate-180" : ""}>
+      <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+/** Full-screen slider: one case per screen, swipe or arrows. */
 export default function CasesSection() {
   const t = useTranslations("Cases");
+  const track = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const total = CASES.length;
+
+  const go = (i: number) => {
+    const el = track.current;
+    if (!el) return;
+    const next = (i + total) % total;
+    el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
+  };
+
+  const onScroll = () => {
+    const el = track.current;
+    if (el) setActive(Math.round(el.scrollLeft / el.clientWidth));
+  };
+
+  const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
-    <section className="py-[60px] md:py-[100px]">
-      <div className="mb-[32px] md:mb-[48px] flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <m.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="font-manrope text-[40px] sm:text-[48px] xl:text-[64px] font-light uppercase leading-[120%] text-white"
-        >
-          {t("title")}
-        </m.h2>
-        <p className="max-w-[360px] font-montserrat text-[14px] md:text-[16px] font-light leading-[120%] text-white md:text-right">
-          {t("subtitle")}
-        </p>
+    <section className="relative left-1/2 flex min-h-[100svh] w-screen -translate-x-1/2 flex-col justify-center overflow-hidden py-[90px] md:py-[110px]">
+      <Planet className="absolute -right-[120px] top-[60px] -z-10 w-[260px] opacity-60 md:w-[380px]" />
+      <div className="mb-[24px] flex items-end justify-between gap-4 px-5 md:mb-[36px] md:px-8 xl:px-[56px] 2xl:px-[80px]">
+        <div>
+          <h2 className="font-manrope text-[40px] sm:text-[48px] xl:text-[64px] font-light uppercase leading-[110%] text-white">
+            {t("title")}
+          </h2>
+          <p className="mt-[8px] max-w-[420px] font-montserrat text-[13px] md:text-[16px] font-light text-white/70">
+            {t("subtitle")}
+          </p>
+        </div>
+        <div className="flex items-center gap-[10px]">
+          <span className="mr-[8px] hidden font-manrope text-[18px] font-light text-white sm:block">
+            {pad(active + 1)} <span className="text-white/40">/ {pad(total)}</span>
+          </span>
+        </div>
       </div>
-      <div className="mb-[32px] md:mb-[48px] h-px w-full bg-linear-to-r from-white to-[#0A0704]" />
 
-      <div className="grid grid-cols-1 gap-[20px] md:grid-cols-2 xl:grid-cols-3">
+      <div className="relative">
+      <PlanetArrow dir="prev" onClick={() => go(active - 1)} className="absolute left-[4px] top-1/2 z-20 -translate-y-1/2 md:left-[14px]" />
+      <PlanetArrow dir="next" onClick={() => go(active + 1)} className="absolute right-[4px] top-1/2 z-20 -translate-y-1/2 md:right-[14px]" />
+      <div ref={track} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto">
         {CASES.map((c, i) => (
-          <m.a
-            key={c.url}
-            href={c.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.6, delay: (i % 3) * 0.1, ease: "easeOut" }}
-            className="group relative flex flex-col overflow-hidden rounded-[12px] bg-white/3 p-[12px] shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] backdrop-blur-[32px] safari-blur-fix"
-          >
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[8px] bg-[#141010]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`/cases/${c.slug}.jpg`}
-                alt={`${c.name} – ${t("alt")}`}
-                loading="lazy"
-                onError={(e) => {
-                  e.currentTarget.style.opacity = "0";
-                }}
-                className="h-full w-full object-cover object-top text-transparent transition-transform duration-700 group-hover:scale-[1.04]"
-              />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/60 to-transparent" />
-            </div>
-            <div className="flex items-center justify-between gap-3 px-[6px] pt-[16px] pb-[4px]">
-              <div>
-                <p className="font-manrope text-[20px] md:text-[24px] font-light uppercase leading-[120%] text-white">
-                  {c.name}
-                </p>
-                <p className="font-montserrat text-[12px] md:text-[14px] font-light text-[#9a9a9a]">
-                  {c.domain}
-                </p>
+          <article key={c.url} className="grid w-full shrink-0 snap-start grid-cols-1 items-center gap-[20px] px-4 md:px-[100px] lg:grid-cols-[1.7fr_1fr] lg:gap-[48px] xl:px-[110px] 2xl:px-[130px]">
+            <a href={c.url} target="_blank" rel="noopener noreferrer" className="group block bg-white/3 p-[8px] shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] md:p-[12px]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141010]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/cases/${c.slug}.jpg`}
+                  alt={`${c.name} – ${t("alt")}`}
+                  loading={i < 2 ? "eager" : "lazy"}
+                  onError={(e) => {
+                    e.currentTarget.style.opacity = "0";
+                  }}
+                  className="h-full w-full object-cover object-top text-transparent transition-transform duration-700 group-hover:scale-[1.03]"
+                />
               </div>
-              <span className="flex h-[44px] w-[44px] shrink-0 items-center justify-center bg-[linear-gradient(180deg,#ffffff_0%,#d9dadc_50%,#a7a9ad_100%)] text-black transition-transform duration-300 group-hover:-translate-y-[2px]">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
-                  <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" strokeWidth="1.4" />
-                </svg>
+            </a>
+            <div className="flex flex-col gap-[14px] md:gap-[20px]">
+              <span className="font-manrope text-[56px] md:text-[96px] font-light leading-none text-transparent bg-linear-to-b from-white/40 to-white/0 bg-clip-text">
+                {pad(i + 1)}
               </span>
+              <h3 className="font-manrope text-[28px] md:text-[44px] font-light uppercase leading-[110%] text-white">{c.name}</h3>
+              <p className="font-montserrat text-[14px] md:text-[16px] font-light text-[#9a9a9a]">{c.domain}</p>
+              <div className="h-[3px] w-[64px] bg-[linear-gradient(90deg,#ff2b1f,#680c0c)]" />
+              <a
+                href={c.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`mt-[6px] inline-flex h-[52px] w-fit items-center gap-[14px] px-[22px] font-montserrat text-[14px] font-light ${silver}`}
+              >
+                {t("visit")}
+                <Arrow dir="right" />
+              </a>
             </div>
-          </m.a>
+          </article>
+        ))}
+      </div>
+      </div>
+
+      <div className="mt-[24px] flex justify-center gap-[8px] px-5">
+        {CASES.map((c, i) => (
+          <button
+            key={c.slug}
+            type="button"
+            aria-label={c.name}
+            onClick={() => go(i)}
+            className={`h-[3px] transition-all ${i === active ? "w-[40px] bg-[#ff2b1f]" : "w-[18px] bg-white/30"}`}
+          />
         ))}
       </div>
     </section>

@@ -17,7 +17,7 @@ const AboutContainer = () => {
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
 
   return (
-    <section className="relative z-20 px-[20px] sm:px-[40px] pt-[150px] pb-[68px]">
+    <section className="relative z-20 px-[20px] sm:px-[40px] pt-[80px] pb-[64px]">
       <m.h2
         initial={{ opacity: 0, y: 15 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -34,7 +34,7 @@ const AboutContainer = () => {
           whileInView={{ scaleY: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
-          className="absolute bottom-0 left-0 w-[2px] h-[88px] origin-bottom"
+          className="absolute top-0 bottom-[40px] left-0 w-[2px] origin-bottom"
         >
           <Image
             src="/hero-mobile-description-vetical-lie.png"
@@ -50,7 +50,7 @@ const AboutContainer = () => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.4, ease: 'easeOut' }}
-          className="font-monserat text-base sm:text-lg text-white leading-[120%] mb-[66px] max-w-[275px] sm:max-w-[400px] will-change-transform"
+          className="font-montserrat font-light text-[16px] sm:text-lg text-white leading-[145%] mb-[40px] sm:max-w-[500px] will-change-transform"
         >
           {t.rich('description', {
             gray: (chunks) => <span className="text-[#818181]">{chunks}</span>,
@@ -62,7 +62,7 @@ const AboutContainer = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7, delay: 0.5 }}
-        className="relative font-manrope text-[20px] font-light uppercase text-white leading-[120%] ml-auto mb-[58px] max-w-[171px] after:content-[''] after:block after:absolute after:top-1/2 after:-translate-y-1/2 after:left-[-36px] after:w-[20px] after:h-[20px] after:bg-white after:rounded-full after:z-20 will-change-transform"
+        className="relative font-manrope text-[20px] font-light uppercase text-white leading-[120%] mb-[24px] flex items-center gap-[12px] before:content-[''] before:block before:h-[3px] before:w-[36px] before:shrink-0 before:bg-[linear-gradient(90deg,#ff2b1f,#680c0c)] will-change-transform"
       >
         {t('resultsTitle')}
       </m.p>
@@ -160,7 +160,7 @@ const AboutContainer = () => {
           height={1300}
           sizes="(max-width: 768px) 100vw, 1300px"
           quality={100}
-          className="absolute top-[150px] right-[-840px] h-auto max-w-none z-20 pointer-events-none contrast-125 saturate-150"
+          className="absolute top-[150px] right-[-840px] h-auto max-w-none -z-10 pointer-events-none contrast-125 saturate-150"
         />
       </m.div>
     </section>

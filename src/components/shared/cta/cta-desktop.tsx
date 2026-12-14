@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Planet from "@/components/ui/planet";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { m } from "framer-motion";
@@ -33,7 +34,7 @@ const CtaDesktop = ({
   const handleClick = onButtonClick ?? (() => setIsFeedbackOpen(true));
 
   return (
-    <section className={cn("relative pb-[176px]", className)}>
+    <section className={cn("relative pb-[120px] pt-[20px]", className)}>
       <Container className="relative">
         <m.div
           initial={{ opacity: 0 }}
@@ -52,13 +53,28 @@ const CtaDesktop = ({
             className="absolute top-[-500px] right-[-900px] 2xl:right-[-1000px] max-w-none pointer-events-none -z-10 contrast-110 saturate-170"
           />
         </m.div>
-        <div className="flex flex-col max-w-[841px] mx-auto">
+        <Planet className="absolute right-[2%] top-[-60px] -z-10 w-[220px] xl:w-[300px] opacity-80" />
+        <div className="grid grid-cols-[minmax(260px,380px)_1fr] items-center gap-[56px] xl:gap-[96px]">
+          <m.figure
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="relative bg-white/3 p-[10px] shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] backdrop-blur-sm safari-blur-fix"
+          >
+            <div className="relative aspect-[4/5] overflow-hidden">
+              <Image src="/founder-christina.webp" alt="Christina Bondarenko – WebBond" fill sizes="380px" quality={85} className="object-cover" />
+              <div className="absolute inset-x-0 bottom-0 h-[35%] bg-linear-to-t from-black/70 to-transparent" />
+              <div className="absolute bottom-[16px] left-[16px] h-[3px] w-[44px] bg-[linear-gradient(90deg,#ff2b1f,#680c0c)]" />
+            </div>
+          </m.figure>
+        <div className="flex flex-col">
           <m.h2
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="font-manrope text-[48px] xl:text-[64px] font-light uppercase text-white text-center leading-[120%] mb-[60px] will-change-transform transform-gpu"
+            className="font-manrope text-[48px] xl:text-[64px] font-light uppercase text-white text-left leading-[115%] mb-[48px] will-change-transform transform-gpu"
           >
             {title}
           </m.h2>
@@ -67,7 +83,7 @@ const CtaDesktop = ({
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="flex justify-between items-center will-change-opacity"
+            className="flex flex-wrap items-center justify-between gap-[32px] will-change-opacity"
           >
             <div className="relative flex">
               <m.div
@@ -96,6 +112,7 @@ const CtaDesktop = ({
               height={52}
             />
           </m.div>
+        </div>
         </div>
         {!onButtonClick && (
           <FeedbackModal

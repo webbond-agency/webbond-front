@@ -2,11 +2,11 @@
 
 import { useState, useRef } from "react";
 import Image from "next/image";
-import { useAnimate, m } from "framer-motion";
+import { useAnimate } from "framer-motion";
+import TypeCaseShot from "@/components/cases/case-shot";
 import { WEBSITE_TYPES_MOCK } from "./choose-website-mock";
 
 import { useTranslations } from "next-intl";
-import dynamic from "next/dynamic";
 import OrderButton from "@/components/order-button";
 
 const DesktopChooseWebsiteContainer = () => {
@@ -71,92 +71,54 @@ const DesktopChooseWebsiteContainer = () => {
         })}
       </ul>
 
-      <div className="relative min-h-[500px] lg:min-h-[530px] xl:min-h-[646px] mb-[44px]">
-        <div className="flex flex-col lg:flex-row gap-[15px] xl:gap-[20px]">
-          {/* Phone Card - Static Container */}
-          <div className="relative w-full lg:w-[320px] xl:w-[392px] h-[450px] bg-white/6 lg:h-[530px] xl:h-[646px] rounded-[14px] shrink-0 overflow-hidden lg:overflow-visible">
-            <div className="animate-content w-full h-full will-change-opacity will-change-transform transform-gpu">
-              <p className="absolute z-10 top-[24px] lg:top-[24px] xl:top-[32px] right-[20px] lg:right-[20px] xl:right-[27px] max-w-[150px] xl:max-w-[189px] leading-[120%] font-montserrat font-light text-[12px] xl:text-[14px] text-white">
-                {t(`types.${activeContent.id}.description`)}
-              </p>
-              {/* Dark Corner Shadow Overlay */}
-              <div className="rounded-[14px] absolute w-[490px] h-[490px] left-0 bottom-0 bg-[radial-gradient(circle_at_0%_100%,rgba(0,0,0,0.9)_0%,transparent_60%)] z-20 pointer-events-none" />
-
-              <div className="relative w-full h-full rounded-[14px]">
-                <Image
-                  src={activeContent.fonImageDesktop}
-                  alt="choosefon"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 320px, 392px"
-                  quality={80}
-                  className="object-cover rounded-[14px]"
-                />
-                <div className="absolute inset-0 pointer-events-none" />
-              </div>
-            </div>
+      <div className="mb-[44px] grid gap-[15px] xl:gap-[20px] lg:grid-cols-[1.15fr_1fr]">
+        <div className="flex flex-col bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)]">
+          <div className="animate-content relative aspect-[16/10] w-full overflow-hidden will-change-opacity will-change-transform transform-gpu">
+            <TypeCaseShot type={activeContent.id} />
           </div>
-
-          <div className="flex flex-col gap-[15px] xl:gap-[20px] w-full">
-            <div className="flex flex-col md:flex-row gap-[15px] xl:gap-[20px]">
-              {/* First Info Card - Static Container */}
-              <div className="flex-1 xl:flex-503 w-full rounded-[14px] py-[20px] px-[18px] xl:py-[28px] xl:px-[24px] bg-white/3 backdrop-blur-sm shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)]">
-                <div className="animate-content h-full flex flex-col will-change-opacity will-change-transform transform-gpu">
-                  <h2 className="mb-[20px] xl:mb-[35px] font-manrope font-light text-[22px] lg:text-[24px] xl:text-[32px] text-white uppercase leading-[120%]">
-                    {t(`types.${activeContent.id}.firstSection.title`)}
-                  </h2>
-                  <ul className="flex flex-col gap-[10px] xl:gap-[12px] mt-auto">
-                    {["0", "1", "2"].map((key) => (
-                      <li
-                        className="relative w-full min-h-[50px] xl:min-h-[61px] py-[10px] xl:py-[15px] pl-[44px] xl:pl-[60px] pr-[20px] rounded-[40px] bg-[#0a0705] flex items-center font-montserrat font-light text-[12px] xl:text-[14px] text-white leading-[120%] before:content-[''] before:absolute before:left-[16px] xl:before:left-[24px] before:w-[14px] xl:before:w-[18px] before:h-[14px] xl:before:h-[18px] before:bg-white before:rounded-full"
-                        key={`list-1-${key}`}
-                      >
-                        <span className="w-full xl:w-[290px]">
-                          {t(
-                            `types.${activeContent.id}.firstSection.items.${key}`,
-                          )}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              {/* Second Info Card - Static Container */}
-              <div className="flex-1 xl:flex-341 w-full rounded-[14px] py-[20px] px-[18px] xl:py-[28px] xl:px-[24px] bg-white/3 backdrop-blur-sm shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)]">
-                <div className="animate-content h-full flex flex-col will-change-opacity will-change-transform transform-gpu">
-                  <h2 className="mb-[20px] xl:mb-[35px] font-manrope font-light text-[22px] lg:text-[24px] xl:text-[32px] text-white uppercase leading-[120%]">
-                    {t(`types.${activeContent.id}.secondSection.title`)}
-                  </h2>
-                  <ul className="flex flex-col gap-[10px] xl:gap-[12px] mt-auto">
-                    {["0", "1", "2"].map((key) => (
-                      <li
-                        className="relative w-full min-h-[50px] xl:min-h-[61px] py-[10px] xl:py-[15px] pl-[44px] xl:pl-[60px] pr-[20px] rounded-[40px] bg-[#0a0705] flex items-center font-montserrat font-light text-[12px] xl:text-[14px] text-white leading-[120%] before:content-[''] before:absolute before:left-[16px] xl:before:left-[24px] before:w-[14px] xl:before:w-[18px] before:h-[14px] xl:before:h-[18px] before:bg-white before:rounded-full"
-                        key={`list-2-${key}`}
-                      >
-                        {t(
-                          `types.${activeContent.id}.secondSection.items.${key}`,
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            {/* Banner - Static Container */}
-            <div className="relative w-full lg:w-[480px] xl:w-[600px] h-[200px] lg:h-[240px] xl:h-[298px] rounded-[14px] overflow-hidden ml-auto">
-              <m.div className="animate-content w-full h-full relative will-change-transform transform-gpu">
-                <Image
-                  src={activeContent.bannerImage}
-                  alt="choosebanner"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 480px, 600px"
-                  quality={75}
-                  className="object-cover"
-                />
-              </m.div>
-            </div>
+          <div className="animate-content flex flex-1 items-start gap-[16px] p-[20px] xl:p-[28px]">
+            <span className="mt-[8px] h-[2px] w-[28px] shrink-0 bg-[#ff2b1f]" />
+            <p className="font-montserrat font-light text-[14px] xl:text-[16px] leading-[150%] text-white/80">
+              {t(`types.${activeContent.id}.description`)}
+            </p>
           </div>
+        </div>
+
+        <div className="flex flex-col gap-[15px] xl:gap-[20px]">
+            <div className="flex-1 w-full py-[20px] px-[18px] xl:py-[28px] xl:px-[24px] bg-white/3 backdrop-blur-sm shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] safari-blur-fix">
+              <div className="animate-content h-full flex flex-col will-change-opacity will-change-transform transform-gpu">
+                <h3 className="mb-[18px] xl:mb-[24px] font-manrope font-light text-[22px] lg:text-[24px] xl:text-[30px] text-white uppercase leading-[120%]">
+                  {t(`types.${activeContent.id}.firstSection.title`)}
+                </h3>
+                <ul className="flex flex-col gap-[8px] xl:gap-[10px] mt-auto">
+                  {["0", "1", "2"].map((key) => (
+                    <li
+                      className="relative w-full min-h-[50px] xl:min-h-[56px] py-[10px] xl:py-[14px] pl-[40px] xl:pl-[52px] pr-[20px] bg-[#0a0705] flex items-center font-montserrat font-light text-[13px] xl:text-[14px] text-white leading-[130%] before:content-[''] before:absolute before:left-[16px] xl:before:left-[22px] before:w-[8px] before:h-[8px] before:bg-[#ff2b1f]"
+                      key={`firstSection-${key}`}
+                    >
+                      {t(`types.${activeContent.id}.firstSection.items.${key}`)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="flex-1 w-full py-[20px] px-[18px] xl:py-[28px] xl:px-[24px] bg-white/3 backdrop-blur-sm shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] safari-blur-fix">
+              <div className="animate-content h-full flex flex-col will-change-opacity will-change-transform transform-gpu">
+                <h3 className="mb-[18px] xl:mb-[24px] font-manrope font-light text-[22px] lg:text-[24px] xl:text-[30px] text-white uppercase leading-[120%]">
+                  {t(`types.${activeContent.id}.secondSection.title`)}
+                </h3>
+                <ul className="flex flex-col gap-[8px] xl:gap-[10px] mt-auto">
+                  {["0", "1", "2"].map((key) => (
+                    <li
+                      className="relative w-full min-h-[50px] xl:min-h-[56px] py-[10px] xl:py-[14px] pl-[40px] xl:pl-[52px] pr-[20px] bg-[#0a0705] flex items-center font-montserrat font-light text-[13px] xl:text-[14px] text-white leading-[130%] before:content-[''] before:absolute before:left-[16px] xl:before:left-[22px] before:w-[8px] before:h-[8px] before:bg-[#ff2b1f]"
+                      key={`secondSection-${key}`}
+                    >
+                      {t(`types.${activeContent.id}.secondSection.items.${key}`)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
         </div>
       </div>
 
