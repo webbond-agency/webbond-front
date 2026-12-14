@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
+import LogoWord from "@/components/ui/logo-word";
 import CtaWrapper from "@/components/shared/cta/cta-wrapper";
 
 const BusinessWrapper = () => {
@@ -11,6 +12,7 @@ const BusinessWrapper = () => {
     <CtaWrapper
       title={t.rich("title", {
         gray: (chunks) => <span className="text-[#999]">{chunks}</span>,
+        logo: () => <LogoWord />,
       })}
       description={t("description")}
       buttonText={t("button")}

@@ -36,7 +36,8 @@ const getRecognitionCtor = (): (new () => Recognition) | null => {
     | null;
 };
 
-const strip = (s: string) => s.replace(/<\/?[a-z]+>/gi, "");
+const strip = (s: string) =>
+  s.replace(/<logo><\/logo>/g, "WEBBOND").replace(/<\/?[a-z]+>/gi, "");
 const norm = (s: string) =>
   strip(s)
     .toLowerCase()

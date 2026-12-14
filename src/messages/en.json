@@ -130,7 +130,7 @@
     }
   },
   "About": {
-    "title": "About WebBond",
+    "title": "About <logo></logo>",
     "description": "<gray>We combine creativity, code and strategy in one partnership</gray> to <gray>make</gray> your business stronger and more successful",
     "resultsTitle": "Results you get in cooperation with us:",
     "growthTitle": "Visibility:",
@@ -148,7 +148,7 @@
     "button": "Book a consultation"
   },
   "Business": {
-    "title": "Take your business <gray>to</gray> the next <gray>level with</gray> WebBond",
+    "title": "Take your business <gray>to</gray> the next <gray>level with</gray> <logo></logo>",
     "description": "Your ambition, our expertise — together we make your business visible, effective and profitable",
     "button": "Start cooperation"
   },

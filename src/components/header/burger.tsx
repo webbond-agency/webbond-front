@@ -85,16 +85,16 @@ const Burger = ({ isOpen, setIsOpen, onOpenFeedback }: BurgerProps) => {
       }}
       modal={false}
     >
-      <div className="relative lg:hidden flex items-center">
+      <div className="relative lg:hidden flex shrink-0 items-center">
         <SheetTrigger asChild>
-          <button className="outline-hidden">
+          <button className="outline-hidden shrink-0">
             {isOpen ? (
               <Image
                 src="/close.svg"
                 alt="menu"
                 width={32}
                 height={32}
-                className="cursor-pointer"
+                className="cursor-pointer h-[32px] w-[32px] min-w-[32px]"
               />
             ) : (
               <Image
@@ -102,7 +102,7 @@ const Burger = ({ isOpen, setIsOpen, onOpenFeedback }: BurgerProps) => {
                 alt="menu"
                 width={32}
                 height={32}
-                className="cursor-pointer"
+                className="cursor-pointer h-[32px] w-[32px] min-w-[32px]"
               />
             )}
           </button>

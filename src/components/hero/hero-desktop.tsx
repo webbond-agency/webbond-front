@@ -2,9 +2,7 @@
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import GooeyWhiteButton from '../ui/gooey-white-button';
-import SplineGlobe from '../ui/spline-globe';
 import { useRef } from 'react';
-import { useInView } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
 
@@ -14,17 +12,27 @@ const FeedbackModal = dynamic(() => import('@/components/feedback-modal'), {
 
 const HeroDesktop = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { amount: 0 });
   const t = useTranslations('Hero');
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
 
   return (
     <section
       ref={containerRef}
-      className="pt-[96px] lg:pt-[45px] xl:pt-[96px] pb-[93px] lg:pb-[40px] xl:pb-[93px] relative"
+      className="pt-[96px] lg:pt-[45px] xl:pt-[96px] pb-[93px] lg:pb-[40px] xl:pb-[93px] relative isolate"
     >
-      <div className="absolute top-[-140px] lg:top-[-100px] xl:top-[-150px] right-1/2 translate-x-1/2 scale-[1.2] lg:scale-[1.0] xl:scale-[1.2] w-full h-full pointer-events-none">
-        <SplineGlobe isVisible={isInView} />
+      {/* Full-bleed photo background (Copenhagen at sunset) */}
+      <div className="pointer-events-none absolute left-1/2 top-[-110px] bottom-0 -z-10 w-screen -translate-x-1/2">
+        <Image
+          src="/hero-bg-desktop.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          quality={80}
+          className="object-cover object-[50%_45%]"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,7,4,0.82)_0%,rgba(10,7,4,0.45)_45%,rgba(10,7,4,0.15)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-[45%] bg-linear-to-b from-transparent to-[#0A0704]" />
       </div>
       <div className="flex justify-between relative">
         <div className="flex flex-col">

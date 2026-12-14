@@ -23,7 +23,7 @@ const Logo = ({
         height={118}
         priority
         sizes="200px"
-        className="h-[18px] xl:h-[21px] w-auto"
+        className="h-[15px] sm:h-[18px] xl:h-[21px] w-auto"
       />
     </Link>
   );

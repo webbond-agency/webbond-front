@@ -1,4 +1,5 @@
 'use client';
+import LogoWord from "@/components/ui/logo-word";
 import Image from 'next/image';
 import GooeyWhiteButton from '../ui/gooey-white-button';
 import { useTranslations } from 'next-intl';
@@ -23,7 +24,7 @@ const AboutContainer = () => {
         transition={{ duration: 0.7, ease: 'easeOut' }}
         className="mb-[28px] text-[40px] sm:text-[48px] font-manrope font-light uppercase text-white leading-[120%] will-change-transform"
       >
-        {t('title')}
+        {t.rich('title', { logo: () => <LogoWord /> })}
       </m.h2>
       <div className="relative pl-[20px]">
         <m.div

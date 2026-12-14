@@ -20,6 +20,9 @@ interface DesktopHeaderProps {
   className?: string;
 }
 
+// Extra width (px) given to the right "book a consultation" pill.
+const RIGHT_EXTRA = 110;
+
 export default function DesktopHeader({ className }: DesktopHeaderProps) {
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const t = useTranslations();
@@ -46,28 +49,31 @@ export default function DesktopHeader({ className }: DesktopHeaderProps) {
   const getPath = (w: number) => {
     const baseW = 1216;
     const d = w - baseW;
-    return `M${887 + d} 0C${894.331 + d} 8.69412e-07 ${901.046 + d} 2.63053 ${
-      906.256 + d
-    } 6.99805C${908.101 + d} 8.54399 ${910.897 + d} 8.54393 ${
-      912.742 + d
-    } 6.998C${917.952 + d} 2.63022 ${924.669 + d} 0 ${932 + d} 0H${1186 + d}C${
+    // The junction sits further left so the right pill fits the longest CTA text.
+    const j = d - RIGHT_EXTRA;
+    return `M${887 + j} 0C${894.331 + j} 8.69412e-07 ${901.046 + j} 2.63053 ${
+      906.256 + j
+    } 6.99805C${908.101 + j} 8.54399 ${910.897 + j} 8.54393 ${
+      912.742 + j
+    } 6.998C${917.952 + j} 2.63022 ${924.669 + j} 0 ${932 + j} 0H${1186 + d}C${
       1202.57 + d
     } 0 ${1216 + d} 13.4315 ${1216 + d} 30C${1216 + d} 46.5685 ${
       1202.57 + d
-    } 60 ${1186 + d} 60H${932 + d}C${924.669 + d} 60 ${917.953 + d} 57.3692 ${
-      912.743 + d
-    } 53.0013C${910.898 + d} 51.4552 ${908.102 + d} 51.4552 ${
-      906.257 + d
-    } 53.0013C${901.047 + d} 57.3692 ${894.331 + d} 60 ${
-      887 + d
+    } 60 ${1186 + d} 60H${932 + j}C${924.669 + j} 60 ${917.953 + j} 57.3692 ${
+      912.743 + j
+    } 53.0013C${910.898 + j} 51.4552 ${908.102 + j} 51.4552 ${
+      906.257 + j
+    } 53.0013C${901.047 + j} 57.3692 ${894.331 + j} 60 ${
+      887 + j
     } 60H30C13.4315 60 0 46.5685 0 30C0 13.4315 13.4315 1.18786e-07 30 0H${
-      887 + d
+      887 + j
     }Z`;
   };
 
   const currentPath = getPath(width);
-  const circleCx = 932 + (width - 1216);
-  const leftSectionWidth = 987 + (width - 1216);
+  const circleCx = 932 + (width - 1216) - RIGHT_EXTRA;
+  // Left pill content width follows the pill shape drawn above.
+  const leftSectionWidth = 897 + (width - 1216) - RIGHT_EXTRA;
 
   return (
     <LazyMotion features={domAnimation}>
@@ -224,15 +230,15 @@ export default function DesktopHeader({ className }: DesktopHeaderProps) {
         </svg>
 
         {/* Слой контента */}
-        <Container className="relative z-10 flex h-full w-full items-center lg:px-4">
+        <Container className="relative z-10 flex h-full w-full items-center lg:px-4 xl:px-4 2xl:px-4">
           {/* Левая часть (Динамическая ширина - тянется, на XL фиксированная как раньше) */}
           <div
-            className="flex items-center justify-start lg:pr-[20px] xl:pr-[40px] lg:w-[650px] xl:w-[897px]"
-            // style={{ width: `${leftSectionWidth}px` }}
+            className="flex min-w-0 shrink-0 items-center justify-start lg:pr-[20px] xl:pr-[40px]"
+            style={{ width: `${leftSectionWidth}px` }}
           >
             <Logo />
             {/* Nav */}
-            <nav className="flex items-center ml-[30px] mr-[20px] lg:ml-auto lg:mr-0 lg:gap-4 xl:gap-8">
+            <nav className="flex items-center ml-[30px] mr-[20px] lg:ml-[40px] xl:ml-[64px] lg:mr-0 lg:gap-4 xl:gap-8">
               {navItems.map((item) => (
                 <Link
                   key={item.titleKey}
@@ -256,7 +262,7 @@ export default function DesktopHeader({ className }: DesktopHeaderProps) {
             onClick={() => setIsFeedbackOpen(true)}
             className="flex items-center hover:scale-105 transition-transform duration-300 ease-in-out cursor-pointer shrink-0 ml-auto"
           >
-            <span className="font-montserrat text-[12px] xl:text-[14px] text-white uppercase leading-[143%] mr-[45px]">
+            <span className="font-montserrat text-[12px] xl:text-[14px] text-white uppercase leading-[143%] mr-[24px] whitespace-nowrap">
               {t("Navigation.book")}
             </span>
             <m.div className="flex h-[36px] w-[36px] items-center justify-center bg-white">
