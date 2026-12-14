@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { m } from "framer-motion";
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import GooeyWhiteLink from "../ui/gooey-white-link";
+import OrderButton from "@/components/order-button";
 
 const FeedbackModal = dynamic(() => import("@/components/feedback-modal"), {
   ssr: false,
@@ -39,8 +39,7 @@ const ContactsDesktop = () => {
         transition={{ duration: 0.6 }}
         className="will-change-[opacity,transform] transform-gpu"
       >
-        <GooeyWhiteLink
-          href="/blog"
+        <OrderButton
           text={t("button")}
           width={178}
           height={52}

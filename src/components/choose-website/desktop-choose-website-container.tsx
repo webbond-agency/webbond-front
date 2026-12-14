@@ -7,7 +7,7 @@ import { WEBSITE_TYPES_MOCK } from "./choose-website-mock";
 
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import GooeyWhiteLink from "../ui/gooey-white-link";
+import OrderButton from "@/components/order-button";
 
 const DesktopChooseWebsiteContainer = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -171,8 +171,7 @@ const DesktopChooseWebsiteContainer = () => {
           />
         </div>
         <div className="flex-1 h-px bg-linear-to-r from-[#FFFFFF] to-[#0A0704]"></div>
-        <GooeyWhiteLink
-          href="/websites"
+        <OrderButton
           text={t("buttonOrder")}
           height={52}
           width={267}

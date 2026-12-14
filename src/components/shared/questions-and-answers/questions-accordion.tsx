@@ -67,7 +67,7 @@ const QuestionsAccordion = ({ items, seeMoreLabel }: QuestionsAccordionProps) =>
       {!isExpanded && hasMore && seeMoreLabel && (
         <div
           onClick={() => setIsExpanded(true)}
-          className="h-[96px] flex items-center justify-between px-[32px] py-[31px] rounded-[50px] bg-white cursor-pointer group"
+          className="h-[96px] flex items-center justify-between px-[32px] py-[31px] rounded-[50px] bg-[linear-gradient(180deg,#ffffff_0%,#d9dadc_45%,#a7a9ad_100%)] cursor-pointer group"
         >
           <span className="text-[14px] text-black font-montserrat font-light leading-[120%] uppercase">
             {seeMoreLabel}

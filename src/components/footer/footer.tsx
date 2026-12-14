@@ -1,5 +1,5 @@
 import Image from "next/image";
-import FooterLogo from "./footer-logo";
+import Logo3D from "./logo-3d";
 import ContactsDesktop from "../contacts/contacts-desktop";
 import Container from "../ui/container";
 
@@ -11,8 +11,8 @@ const Footer = () => {
         <ContactsDesktop />
 
         <div className="md:hidden relative w-full h-[143px] flex items-center">
-          {/* Логотип со встроенным градиентным фоном теперь внизу */}
-          <FooterLogo className="absolute inset-0 w-full" />
+          <div className="absolute inset-0 rounded-[12px] bg-[linear-gradient(193deg,#ff2b1f_0%,#680c0c_100%)]" />
+          <Logo3D className="relative z-20 w-full px-[18px]" />
 
           {/* Декор накладывается сверху в режиме multiply для эффекта глубоких теней */}
           <Image
@@ -33,12 +33,7 @@ const Footer = () => {
             quality={80}
             className="object-cover opacity-40 mix-blend-overlay pointer-events-none saturate-150 contrast-150 z-10 rounded-[12px]"
           />
-          <span
-            aria-hidden="true"
-            className="absolute left-[20px] bottom-[10px] mt-auto pointer-events-none z-20 font-manrope font-semibold uppercase leading-none text-white opacity-60 mix-blend-overlay tracking-[0.06em] text-[120px] lg:text-[170px] xl:text-[210px]"
-          >
-            WEBBOND
-          </span>
+          <Logo3D className="absolute inset-x-[40px] bottom-[60px] z-20 lg:inset-x-[60px]" />
         </div>
       </Container>
     </footer>

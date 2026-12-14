@@ -15,10 +15,6 @@ const ChooseWrapper = dynamic(
 const AboutWrapper = dynamic(() => import("@/components/about/about-wrapper"), {
   ssr: true,
 });
-const ReviewsContainer = dynamic(
-  () => import("@/components/reviews/reviews-container"),
-  { ssr: true },
-);
 const Faq = dynamic(() => import("@/components/questions-and-answers/faq"), {
   ssr: true,
 });
@@ -84,8 +80,9 @@ export default async function Home({
       <div id="about">
         <AboutWrapper />
       </div>
-      <ReviewsContainer />
-      <Faq />
+      <div id="faq">
+        <Faq />
+      </div>
       <BusinessWrapper />
       <ContactsContainer />
     </Container>

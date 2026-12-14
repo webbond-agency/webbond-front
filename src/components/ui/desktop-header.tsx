@@ -9,6 +9,8 @@ import { Link } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/header/lang-switch";
 import dynamic from "next/dynamic";
 import Container from "./container";
+import Logo from "@/components/header/logo";
+import SiteSearch from "@/components/header/site-search";
 
 const FeedbackModal = dynamic(() => import("@/components/feedback-modal"), {
   ssr: false,
@@ -228,13 +230,7 @@ export default function DesktopHeader({ className }: DesktopHeaderProps) {
             className="flex items-center justify-start lg:pr-[20px] xl:pr-[40px] lg:w-[650px] xl:w-[897px]"
             // style={{ width: `${leftSectionWidth}px` }}
           >
-            <Link
-              href="/#hero"
-              aria-label="WebBond"
-              className="shrink-0 font-manrope font-semibold uppercase leading-none text-white text-[18px] xl:text-[20px] tracking-[0.18em]"
-            >
-              WEBBOND
-            </Link>
+            <Logo />
             {/* Nav */}
             <nav className="flex items-center ml-[30px] mr-[20px] lg:ml-auto lg:mr-0 lg:gap-4 xl:gap-8">
               {navItems.map((item) => (
@@ -251,6 +247,7 @@ export default function DesktopHeader({ className }: DesktopHeaderProps) {
             <div className="flex items-center justify-start gap-[16px] lg:gap-[16px] xl:gap-[32px] lg:ml-[20px] xl:ml-[54px]">
               <div className="h-6 w-px bg-white/10" />
               <LocaleSwitcher triggerClassName="font-montserrat text-[16px] font-medium text-white hover:text-white gap-2 leading-[125%] uppercase" />
+              <SiteSearch />
             </div>
           </div>
 
@@ -260,9 +257,9 @@ export default function DesktopHeader({ className }: DesktopHeaderProps) {
             className="flex items-center hover:scale-105 transition-transform duration-300 ease-in-out cursor-pointer shrink-0 ml-auto"
           >
             <span className="font-montserrat text-[12px] xl:text-[14px] text-white uppercase leading-[143%] mr-[45px]">
-              BOOK EN KONSULTATION
+              {t("Navigation.book")}
             </span>
-            <m.div className="flex h-[36px] w-[36px] items-center justify-center rounded-full bg-white">
+            <m.div className="flex h-[36px] w-[36px] items-center justify-center bg-white">
               <svg width="14" height="14" viewBox="0 0 21 19" fill="none">
                 <path
                   d="M0.267909 16.9106C-0.0493966 17.1768 -0.0907846 17.6499 0.175467 17.9672C0.441718 18.2845 0.914785 18.3259 1.23209 18.0596L0.75 17.4851L0.267909 16.9106ZM20.7401 1.40374C20.7762 0.991106 20.4709 0.627332 20.0583 0.59123L13.334 0.0029296C12.9213 -0.0331722 12.5576 0.272071 12.5215 0.684708C12.4854 1.09735 12.7906 1.46112 13.2032 1.49722L19.1804 2.02016L18.6575 7.99732C18.6214 8.40996 18.9266 8.77373 19.3393 8.80984C19.7519 8.84594 20.1157 8.54069 20.1518 8.12806L20.7401 1.40374ZM0.75 17.4851L1.23209 18.0596L20.475 1.91291L19.9929 1.33838L19.5108 0.763843L0.267909 16.9106L0.75 17.4851Z"

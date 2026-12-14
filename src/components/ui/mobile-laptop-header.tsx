@@ -2,6 +2,7 @@
 import Burger from "../header/burger";
 import LocaleSwitcher from "../header/lang-switch";
 import Logo from "../header/logo";
+import SiteSearch from "../header/site-search";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import Container from "./container";
@@ -31,6 +32,7 @@ const MobileLaptopHeader = () => {
       />
       <Logo />
       <div className="flex items-center gap-[24px]">
+        <SiteSearch />
         <LocaleSwitcher />
         <div className="w-px h-[20px] bg-[#d2d2d2]"></div>
         <Burger

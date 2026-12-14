@@ -58,39 +58,10 @@ const GooeyWhiteButton = ({
     return () => observer.disconnect();
   }, []);
 
-  const radius = height / 2;
-  const bridgeWidth = height * 1.327;
-  const mainBodyRight = width - bridgeWidth;
-  const circleX = width - radius;
-  const circleY = radius;
 
-  const pathData = `
-    M${mainBodyRight} 0
-    C${mainBodyRight + 7.356} 0 ${mainBodyRight + 13.997} 3.0548 ${
-      mainBodyRight + 18.727
-    } 7.96463
-    C${mainBodyRight + 20.194} 9.48763 ${mainBodyRight + 22.806} 9.48763 ${
-      mainBodyRight + 24.273
-    } 7.96463
-    C${mainBodyRight + 29.003} 3.0548 ${mainBodyRight + 35.644} 0 ${circleX} 0
-    C${width - radius + 14.359} 0 ${width} 11.6406 ${width} ${radius}
-    C${width} ${height - 11.6406} ${
-      width - radius + 14.359
-    } ${height} ${circleX} ${height}
-    C${mainBodyRight + 35.644} ${height} ${mainBodyRight + 29.003} ${
-      height - 3.0552
-    } ${mainBodyRight + 24.274} ${height - 7.9653}
-    C${mainBodyRight + 22.807} ${height - 9.4884} ${
-      mainBodyRight + 20.193
-    } ${height - 9.4884} ${mainBodyRight + 18.726} ${height - 7.9653}
-    C${mainBodyRight + 13.997} ${height - 3.0552} ${
-      mainBodyRight + 7.356
-    } ${height} ${mainBodyRight} ${height}
-    H${radius}
-    C${radius - 14.3594} ${height} 0 ${height - 11.6406} 0 ${radius}
-    C0 11.6406 ${radius - 14.3594} 0 ${radius} 0
-    H${mainBodyRight}Z
-  `;
+  const gap = 4;
+  // Square-cornered body; the square "knob" on the right moves on hover.
+  const pathData = `M0 0 H${width - height - gap} V${height} H0 Z`;
 
   return (
     <m.button
@@ -119,6 +90,11 @@ const GooeyWhiteButton = ({
         style={{ overflow: "visible" }}
       >
         <defs>
+          <linearGradient id="silver-btn" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="45%" stopColor="#d9dadc" />
+            <stop offset="100%" stopColor="#a7a9ad" />
+          </linearGradient>
           <filter
             id="goo-filter-white"
             x="-20%"
@@ -136,12 +112,13 @@ const GooeyWhiteButton = ({
         </defs>
 
         <g filter="url(#goo-filter-white)">
-          <path d={pathData} fill="white" />
-          <m.circle
-            cx={circleX}
-            cy={circleY}
-            r={radius}
-            fill="white"
+          <path d={pathData} fill="url(#silver-btn)" />
+          <m.rect
+            x={width - height}
+            y={0}
+            width={height}
+            height={height}
+            fill="url(#silver-btn)"
             variants={circleVariants}
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
           />

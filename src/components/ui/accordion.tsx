@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import Image from 'next/image';
 import * as AccordionPrimitive from '@radix-ui/react-accordion';
 import { ChevronDownIcon } from 'lucide-react';
 
@@ -35,25 +36,20 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          'focus-visible:border-ring focus-visible:ring-ring/50 flex flex-1 items-start justify-between gap-4 rounded-md py-4 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-180',
+          'focus-visible:border-ring focus-visible:ring-ring/50 flex flex-1 items-start justify-between gap-4 rounded-md py-4 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 ',
           className,
         )}
         {...props}
       >
         {children}
-        <svg
-          width="32"
-          height="32"
-          viewBox="0 0 32 32"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200 w-[32px] h-[32px] will-change-transform"
-        >
-          <path
-            d="M16 0L17.0748 14.9252L32 16L17.0748 17.0748L16 32L14.9252 17.0748L0 16L14.9252 14.9252L16 0Z"
-            fill="white"
-          />
-        </svg>
+        <Image
+          src="/webbond-planet-sm.webp"
+          alt=""
+          width={128}
+          height={127}
+          aria-hidden
+          className="pointer-events-none size-[36px] md:size-[44px] shrink-0 transition-transform duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] [transform:perspective(200px)_rotateY(0deg)] group-data-[state=open]:[transform:perspective(200px)_rotateY(180deg)] drop-shadow-[0_0_12px_rgba(255,43,31,0.45)]"
+        />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );

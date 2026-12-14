@@ -4,7 +4,7 @@ import ShadowEllipseForIphone from "./shadow-ellipse-for-iphone";
 import WebsiteSelector from "./website-selector";
 import { useTranslations } from "next-intl";
 import { m } from "framer-motion";
-import GooeyWhiteLink from "../ui/gooey-white-link";
+import OrderButton from "@/components/order-button";
 
 const ChooseWebsiteContainer = () => {
   const t = useTranslations("ChooseWebsite");
@@ -71,9 +71,8 @@ const ChooseWebsiteContainer = () => {
       </m.div>
 
       <ShadowEllipseForIphone className="absolute bottom-[-320px] right-[-30px] w-full" />
-      <GooeyWhiteLink
-        href="/websites"
-        text={t("buttonOrder")}
+      <OrderButton
+          text={t("buttonOrder")}
         height={52}
         width={310}
         className="block mx-auto text-center w-full text-[14px] font-montserrat font-light text-black"

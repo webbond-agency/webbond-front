@@ -4,7 +4,7 @@ import TelegramIcon from "./telegram-icon";
 import InstagramIcon from "./instagram-icon";
 import { useTranslations } from "next-intl";
 import Container from "../ui/container";
-import GooeyWhiteLink from "../ui/gooey-white-link";
+import OrderButton from "@/components/order-button";
 
 export const links = [
   {
@@ -56,8 +56,7 @@ const ContactsContainer = () => {
             </li>
           ))}
         </ul>
-        <GooeyWhiteLink
-          href="/blog"
+        <OrderButton
           text={t("button")}
           height={52}
           className="mx-auto text-center w-full text-[14px] font-montserrat font-light text-black"

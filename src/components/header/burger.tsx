@@ -161,17 +161,13 @@ const Burger = ({ isOpen, setIsOpen, onOpenFeedback }: BurgerProps) => {
               </nav>
               <Button
                 onClick={() => {
-                  if (window.innerWidth >= 768 && onOpenFeedback) {
-                    onOpenFeedback();
-                    setIsOpen(false);
-                  } else {
-                    setView('feedback');
-                  }
+                  onOpenFeedback?.();
+                  setIsOpen(false);
                 }}
-                className="w-full text-[14px] uppercase text-white font-montserrat h-[60px] pl-[36px] pr-[13px] py-[13px] backdrop-blur-[32px] bg-white/3 rounded-[40px] shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] shrink-0 safari-blur-fix"
+                className="w-full text-[14px] uppercase text-white font-montserrat h-[60px] pl-[36px] pr-[13px] py-[13px] backdrop-blur-[32px] bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] shrink-0 safari-blur-fix"
               >
-                Book en konsultation
-                <div className="ml-auto w-[36px] h-[36px] flex items-center justify-center bg-white rounded-full">
+                {t('Navigation.book')}
+                <div className="ml-auto w-[36px] h-[36px] flex items-center justify-center bg-white">
                   <ArrowUpRightForBtn />
                 </div>
               </Button>
