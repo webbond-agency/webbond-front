@@ -51,7 +51,7 @@ const HeroMobile = () => {
             })}
           </p>
         </div>
-        <Planet priority silk className="mx-auto mb-[8px] w-[min(72vw,300px)]" />
+        <Planet priority className="mx-auto mb-[8px] w-[min(72vw,300px)]" />
         <p className="relative z-10 mx-auto mb-[28px] max-w-[300px] border-t border-white/15 pt-[14px] text-center font-montserrat font-light text-[14px] leading-[140%] text-white/85">
           {t('description')}
         </p>
