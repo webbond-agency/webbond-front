@@ -10,7 +10,7 @@ const ChooseWebsiteContainer = () => {
   const t = useTranslations("ChooseWebsite");
 
   return (
-    <section className="relative px-[20px] sm:px-[40px] z-20">
+    <section className="relative z-20">
       <m.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}

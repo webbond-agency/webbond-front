@@ -38,7 +38,10 @@ export default function TypeCaseShot({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         key={c.slug}
-        src={`/cases/${c.slug}.jpg?v=4`}
+        src={`/cases/${c.slug}.webp?v=5`}
+                  srcSet={`/cases/${c.slug}-720.webp?v=5 720w, /cases/${c.slug}.webp?v=5 1440w`}
+                  sizes="(max-width: 768px) 100vw, 60vw"
+                  decoding="async"
         alt={c.name}
         loading="lazy"
         className="h-full w-full object-cover object-top text-transparent transition-transform duration-700 group-hover:scale-[1.03] animate-[fadeIn_.6s_ease]"

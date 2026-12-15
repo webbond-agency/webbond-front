@@ -57,16 +57,19 @@ export default function CasesSection() {
       </div>
 
       <div className="relative">
-      <PlanetArrow dir="prev" onClick={() => go(active - 1)} className="absolute left-[4px] top-1/2 z-20 -translate-y-1/2 md:left-[14px]" />
-      <PlanetArrow dir="next" onClick={() => go(active + 1)} className="absolute right-[4px] top-1/2 z-20 -translate-y-1/2 md:right-[14px]" />
+      <PlanetArrow dir="prev" onClick={() => go(active - 1)} className="absolute left-[14px] top-1/2 z-20 hidden -translate-y-1/2 md:flex" />
+      <PlanetArrow dir="next" onClick={() => go(active + 1)} className="absolute right-[14px] top-1/2 z-20 hidden -translate-y-1/2 md:flex" />
       <div ref={track} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto">
         {CASES.map((c, i) => (
-          <article key={c.url} className="grid w-full shrink-0 snap-start grid-cols-1 items-center gap-[20px] px-4 md:px-[100px] lg:grid-cols-[1.7fr_1fr] lg:gap-[48px] xl:px-[110px] 2xl:px-[130px]">
+          <article key={c.url} className="grid w-full shrink-0 snap-start grid-cols-1 items-center gap-[20px] px-5 md:px-[100px] lg:grid-cols-[1.7fr_1fr] lg:gap-[48px] xl:px-[110px] 2xl:px-[130px]">
             <a href={c.url} target="_blank" rel="noopener noreferrer" className="group block bg-white/3 p-[8px] shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] md:p-[12px]">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141010]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={`/cases/${c.slug}.jpg?v=4`}
+                  src={`/cases/${c.slug}.webp?v=5`}
+                  srcSet={`/cases/${c.slug}-720.webp?v=5 720w, /cases/${c.slug}.webp?v=5 1440w`}
+                  sizes="(max-width: 768px) 100vw, 60vw"
+                  decoding="async"
                   alt={`${c.name} – ${t("alt")}`}
                   loading={i < 2 ? "eager" : "lazy"}
                   onError={(e) => {
@@ -77,7 +80,7 @@ export default function CasesSection() {
               </div>
             </a>
             <div className="flex flex-col gap-[14px] md:gap-[20px]">
-              <span className="font-manrope text-[56px] md:text-[96px] font-light leading-none text-transparent bg-linear-to-b from-white/40 to-white/0 bg-clip-text">
+              <span className="font-manrope text-[44px] md:text-[96px] font-light leading-none text-transparent bg-linear-to-b from-white/40 to-white/0 bg-clip-text">
                 {pad(i + 1)}
               </span>
               <h3 className="font-manrope text-[28px] md:text-[44px] font-light uppercase leading-[110%] text-white">{c.name}</h3>
@@ -98,16 +101,18 @@ export default function CasesSection() {
       </div>
       </div>
 
-      <div className="mt-[24px] flex justify-center gap-[8px] px-5">
+      <div className="mt-[24px] flex items-center justify-center gap-[8px] px-5">
+        <PlanetArrow dir="prev" onClick={() => go(active - 1)} className="mr-[10px] !h-[48px] !w-[48px] md:hidden" />
         {CASES.map((c, i) => (
           <button
             key={c.slug}
             type="button"
             aria-label={c.name}
             onClick={() => go(i)}
-            className={`h-[3px] transition-all ${i === active ? "w-[40px] bg-[#ff2b1f]" : "w-[18px] bg-white/30"}`}
+            className={`h-[3px] transition-all ${i === active ? "w-[28px] bg-[#ff2b1f] md:w-[40px]" : "w-[12px] bg-white/30 md:w-[18px]"}`}
           />
         ))}
+        <PlanetArrow dir="next" onClick={() => go(active + 1)} className="ml-[10px] !h-[48px] !w-[48px] md:hidden" />
       </div>
     </section>
   );

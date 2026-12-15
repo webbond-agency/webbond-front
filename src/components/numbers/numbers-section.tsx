@@ -21,7 +21,7 @@ export default function NumbersSection() {
   const fmt = (n: number) => n.toLocaleString("da-DK").replace(/\./g, " ");
 
   return (
-    <section className="relative isolate px-[20px] sm:px-[40px] md:px-0 pt-[40px] pb-[72px] md:py-[100px]">
+    <section className="relative isolate pt-[40px] pb-[72px] md:py-[100px]">
       <div className="pointer-events-none absolute inset-0 -z-10 hidden md:block" aria-hidden>
         <Image
           src="/about-desktop-right-decor.webp"
@@ -85,7 +85,7 @@ export default function NumbersSection() {
                   className="h-full bg-[linear-gradient(90deg,#ff2b1f,#680c0c)]"
                 />
               </div>
-              <p className="font-manrope text-[14px] sm:text-[16px] md:text-[18px] font-light text-white break-all">{it.domain}</p>
+              <p className="font-manrope text-[14px] sm:text-[16px] md:text-[18px] font-light text-white [overflow-wrap:break-word]">{it.domain}</p>
               <p className="mt-[4px] font-montserrat text-[13px] font-light text-white/55">{t(`items.${it.key}`)}</p>
             </div>
           </m.div>

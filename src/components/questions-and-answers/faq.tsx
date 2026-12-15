@@ -24,7 +24,7 @@ export default async function Faq() {
       items={questionsItems}
       seeMoreLabel={tQuestions("seeMore")}
       showBottomDecor
-      className="px-[20px] sm:px-[40px] md:px-0 pt-[40px] md:pt-[60px] mb-[90px] lg:mb-[110px]"
+      className="pt-[40px] md:pt-[60px] mb-[90px] lg:mb-[110px]"
     />
   );
 }

@@ -13,7 +13,7 @@ const ServicesContainer = () => {
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
 
   return (
-    <section className="px-[20px] sm:px-[40px] pt-[24px] pb-[72px]">
+    <section className="pt-[24px] pb-[72px]">
       <h2 className="font-light font-manrope text-[40px] sm:text-[48px] leading-[120%] text-white uppercase ">
         {t('title')}
       </h2>

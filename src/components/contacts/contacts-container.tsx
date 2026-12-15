@@ -4,7 +4,6 @@ import TelegramIcon from "./telegram-icon";
 import InstagramIcon from "./instagram-icon";
 import { useTranslations } from "next-intl";
 import Container from "../ui/container";
-import OrderButton from "@/components/order-button";
 
 export const links = [
   {
@@ -42,12 +41,12 @@ const ContactsContainer = () => {
           {t("city")}
         </div>
         <a
-          href={`mailto:${t("email")}`}
+          href="mailto:info@webbond.dk"
           className="block mt-15 max-w-[228px] font-manrope font-light text-[20px] text-white leading-[120%] underline decoration-white/20 underline-offset-4"
         >
           {t("email")}
         </a>
-        <ul className="flex items-center gap-[15px] mt-[36px] mb-[44px]">
+        <ul className="flex items-center gap-[15px] mt-[36px]">
           {links.map((link, index) => (
             <li key={index}>
               <a href={link.href} target="_blank" aria-label={link.label}>
@@ -56,11 +55,6 @@ const ContactsContainer = () => {
             </li>
           ))}
         </ul>
-        <OrderButton
-          text={t("button")}
-          height={52}
-          className="mx-auto text-center w-full text-[14px] font-montserrat font-light text-black"
-        />
       </Container>
     </section>
   );

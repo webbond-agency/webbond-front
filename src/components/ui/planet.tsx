@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import NextImage from "next/image";
 import { cn } from "@/lib/utils";
 
 const SIZE = 440; // internal canvas resolution
@@ -9,7 +10,15 @@ const SIZE = 440; // internal canvas resolution
  * The red Webbond planet: a globe that turns around its own axis.
  * Uses her own planet image and turns it to and fro around its vertical axis.
  */
-export default function Planet({ className }: { className?: string; priority?: boolean }) {
+export default function Planet({
+  className,
+  silk = false,
+}: {
+  className?: string;
+  priority?: boolean;
+  /** Wrap the planet in her red silk, like in the closing block above the footer. */
+  silk?: boolean;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -106,13 +115,23 @@ export default function Planet({ className }: { className?: string; priority?: b
   }, []);
 
   return (
-    <div className={cn("pointer-events-none relative aspect-square select-none", className)} aria-hidden>
-      <div className="keep-round absolute inset-[6%] bg-[radial-gradient(closest-side,rgba(255,43,31,0.35),transparent)] blur-2xl" />
+    <div className={cn("pointer-events-none relative isolate aspect-square select-none", className)} aria-hidden>
+      {silk && (
+        <NextImage
+          src="/busines-desktop-decor.webp"
+          alt=""
+          width={1600}
+          height={1600}
+          sizes="(max-width: 768px) 160vw, 1100px"
+          quality={90}
+          className="absolute left-1/2 top-1/2 -z-10 w-[210%] max-w-none -translate-x-[46%] -translate-y-[56%] contrast-110 saturate-170"
+        />
+      )}
       <canvas
         ref={ref}
         width={SIZE}
         height={SIZE}
-        className="relative h-full w-full drop-shadow-[0_0_40px_rgba(255,43,31,0.35)]"
+        className={cn("relative h-full w-full", silk && "opacity-[0.88]")}
       />
     </div>
   );

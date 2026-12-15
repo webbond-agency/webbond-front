@@ -31,18 +31,19 @@ export default function ServicesTrack() {
   };
 
   return (
-    <div className="relative flex items-center gap-[6px] md:gap-[16px]">
-      <PlanetArrow dir="prev" onClick={() => step(-1)} className="relative z-20 !h-[40px] !w-[40px] md:!h-[72px] md:!w-[72px]" />
+    <div>
+    <div className="relative flex items-center gap-[16px]">
+      <PlanetArrow dir="prev" onClick={() => step(-1)} className="relative z-20 hidden md:flex" />
       <div ref={track} onScroll={onScroll} className="no-scrollbar flex flex-1 snap-x snap-mandatory gap-[20px] overflow-x-auto py-[6px]">
         {servicesData.map((s, i) => (
           <article
             key={s.id}
             data-card
-            className="flex w-full shrink-0 snap-start flex-col justify-between gap-[20px] overflow-hidden bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] backdrop-blur-xl safari-blur-fix md:w-[calc(50%-10px)] md:flex-row p-[16px] sm:p-[22px] md:p-[28px]"
+            className="flex w-full shrink-0 snap-start flex-col justify-between gap-[20px] overflow-hidden bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] backdrop-blur-xl safari-blur-fix md:w-[calc(50%-10px)] md:flex-row p-[22px] md:p-[28px]"
           >
             <div className="flex min-w-0 flex-1 flex-col">
               <span className="mb-[10px] font-manrope text-[14px] font-light text-[#ff2b1f]">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mb-[12px] font-manrope text-[20px] sm:text-[24px] md:text-[30px] xl:text-[34px] hyphens-auto [overflow-wrap:anywhere] font-light uppercase leading-[115%] text-white">
+              <h3 className="mb-[12px] font-manrope text-[24px] md:text-[30px] xl:text-[34px] hyphens-auto [overflow-wrap:anywhere] font-light uppercase leading-[115%] text-white">
                 {t(`items.${s.id}.title`)}
               </h3>
               <p className="mb-[16px] font-montserrat text-[13px] md:text-[15px] font-light leading-[150%] text-[#bebebe]">
@@ -65,7 +66,12 @@ export default function ServicesTrack() {
           </article>
         ))}
       </div>
-      <PlanetArrow dir="next" onClick={() => step(1)} className="relative z-20 !h-[40px] !w-[40px] md:!h-[72px] md:!w-[72px]" />
+      <PlanetArrow dir="next" onClick={() => step(1)} className="relative z-20 hidden md:flex" />
+    </div>
+    <div className="mt-[18px] flex items-center justify-center gap-[20px] md:hidden">
+      <PlanetArrow dir="prev" onClick={() => step(-1)} className="relative z-20 !h-[52px] !w-[52px]" />
+      <PlanetArrow dir="next" onClick={() => step(1)} className="relative z-20 !h-[52px] !w-[52px]" />
+    </div>
     </div>
   );
 }

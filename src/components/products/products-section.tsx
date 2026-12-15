@@ -35,7 +35,7 @@ export default function ProductsSection() {
   const [open, setOpen] = useState(false);
 
   return (
-    <section className="relative px-[20px] sm:px-[40px] md:px-0 py-[72px] md:py-[100px]">
+    <section className="relative py-[72px] md:py-[100px]">
       <div className="mb-[40px] grid gap-[20px] md:mb-[56px] md:grid-cols-[1fr_auto] md:items-end">
         <h2 className="font-manrope text-[36px] sm:text-[48px] xl:text-[64px] font-light uppercase leading-[110%] text-white">
           {t("title")}

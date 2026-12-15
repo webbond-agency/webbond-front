@@ -20,7 +20,7 @@ const HeroMobile = () => {
   return (
     <section
       ref={containerRef}
-      className="px-[20px] sm:px-[40px] pt-[36px] sm:pt-[60px] pb-[72px] relative"
+      className="pt-[36px] sm:pt-[60px] pb-[72px] relative"
     >
       {/* Full-bleed photo background (Copenhagen at sunset) */}
       <div className="pointer-events-none absolute left-1/2 top-[-80px] bottom-0 z-0 w-screen -translate-x-1/2">
@@ -51,8 +51,8 @@ const HeroMobile = () => {
             })}
           </p>
         </div>
-        <Planet priority className="mx-auto mb-[8px] w-[min(72vw,300px)]" />
-        <p className="mx-auto mb-[28px] max-w-[300px] border-t border-white/15 pt-[14px] text-center font-montserrat font-light text-[14px] leading-[140%] text-white/85">
+        <Planet priority silk className="mx-auto mb-[8px] w-[min(72vw,300px)]" />
+        <p className="relative z-10 mx-auto mb-[28px] max-w-[300px] border-t border-white/15 pt-[14px] text-center font-montserrat font-light text-[14px] leading-[140%] text-white/85">
           {t('description')}
         </p>
         <GooeyWhiteButton

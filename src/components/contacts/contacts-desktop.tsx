@@ -68,7 +68,7 @@ const ContactsDesktop = () => {
           >
             {item.isEmail ? (
               <a
-                href={`mailto:${item.text}`}
+                href="mailto:info@webbond.dk"
                 className="underline decoration-white/20 underline-offset-4 hover:decoration-white/50 transition-colors"
               >
                 {item.text}

@@ -17,7 +17,7 @@ const AboutContainer = () => {
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
 
   return (
-    <section className="relative z-20 px-[20px] sm:px-[40px] pt-[80px] pb-[64px]">
+    <section className="relative z-20 pt-[80px] pb-[64px]">
       <m.h2
         initial={{ opacity: 0, y: 15 }}
         whileInView={{ opacity: 1, y: 0 }}

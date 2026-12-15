@@ -61,8 +61,8 @@ const HeroDesktop = () => {
           />
         </div>
         <div className="relative flex flex-col items-center">
-          <Planet priority className="w-[min(34vw,520px)]" />
-          <p className="mt-[8px] max-w-[320px] border-t border-white/15 pt-[16px] text-center font-montserrat font-light text-[15px] xl:text-[17px] leading-[140%] text-white/85">
+          <Planet priority silk className="w-[min(34vw,520px)]" />
+          <p className="relative z-10 mt-[8px] max-w-[320px] border-t border-white/15 pt-[16px] text-center font-montserrat font-light text-[15px] xl:text-[17px] leading-[140%] text-white/85">
             {t('description')}
           </p>
         </div>
