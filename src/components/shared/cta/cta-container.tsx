@@ -37,7 +37,7 @@ const CtaContainer = ({
       <Container>
         <div className="relative z-10 mx-auto mb-[32px] w-[78%] max-w-[340px] bg-white/3 p-[8px] shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)]">
           <div className="relative aspect-[4/5] overflow-hidden">
-            <Image src="/cta-forum.jpg" alt="Christina Bondarenko på Moment Business Forum" fill sizes="340px" quality={80} className="object-cover" />
+            <Image src="/cta-forum-christina.jpg" alt="Christina Bondarenko taler på Moment Business Forum" fill sizes="340px" quality={80} className="object-cover" />
             <div className="absolute bottom-[12px] left-[12px] h-[3px] w-[40px] bg-[linear-gradient(90deg,#ff2b1f,#680c0c)]" />
           </div>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import LogoWord from "@/components/ui/logo-word";
 import { m } from "framer-motion";
 import { useTranslations } from "next-intl";
@@ -20,7 +21,27 @@ export default function NumbersSection() {
   const fmt = (n: number) => n.toLocaleString("da-DK").replace(/\./g, " ");
 
   return (
-    <section className="relative px-[20px] sm:px-[40px] md:px-0 pt-[40px] pb-[72px] md:py-[100px]">
+    <section className="relative isolate px-[20px] sm:px-[40px] md:px-0 pt-[40px] pb-[72px] md:py-[100px]">
+      <div className="pointer-events-none absolute inset-0 -z-10 hidden md:block" aria-hidden>
+        <Image
+          src="/about-desktop-right-decor.webp"
+          alt=""
+          width={1700}
+          height={1700}
+          sizes="1700px"
+          quality={80}
+          className="absolute top-[-380px] md:right-[-1100px] lg:right-[-900px] h-auto max-w-none contrast-125 saturate-150"
+        />
+        <Image
+          src="/about-desktop-left-decor.webp"
+          alt=""
+          width={1500}
+          height={1500}
+          sizes="1500px"
+          quality={80}
+          className="absolute top-[-420px] md:left-[-1200px] lg:left-[-1080px] scale-[1.1] h-auto max-w-none contrast-125 saturate-150"
+        />
+      </div>
       <div className="mb-[40px] grid gap-[20px] md:mb-[56px] md:grid-cols-[1fr_auto] md:items-end">
         <div>
           <p className="mb-[14px] flex items-center gap-[12px] font-montserrat text-[12px] md:text-[14px] uppercase tracking-[0.18em] text-[#ff2b1f]">
