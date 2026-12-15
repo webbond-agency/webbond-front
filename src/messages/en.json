@@ -43,7 +43,7 @@
       "4": {
         "title": "Websites & webshops",
         "description": "Custom code with your own admin panel and integrations: CRM, payments, delivery, analytics. Everything remains your property.",
-        "price": "From €5,000"
+        "price": "From €1,500"
       },
       "5": {
         "title": "Online booking & CRM",
@@ -58,7 +58,7 @@
       "7": {
         "title": "Business audit",
         "description": "Audit of your website, SEO, ads, analytics and processes: where you lose customers and money, and what to automate first.",
-        "price": "Price after consultation"
+        "price": "From €300"
       }
     }
   },
@@ -180,11 +180,11 @@
     },
     "q6": {
       "question": "What does a business audit include?",
-      "answer": "Analysis of your website, SEO, ads, analytics and processes. You get a list of where the business loses customers and money, and a plan for what to automate first. The audit price is given after the consultation."
+      "answer": "Analysis of your website, SEO, ads, analytics and processes. You get a list of where the business loses customers and money, and a plan for what to automate first. The audit starts from €300."
     },
     "q7": {
       "question": "How much does a website or webshop cost?",
-      "answer": "From €5,000, depending on structure, features and integrations. You get the exact price after the consultation."
+      "answer": "From €1,500, depending on structure, features and integrations. You get the exact price after the consultation."
     },
     "q8": {
       "question": "How long does development take?",

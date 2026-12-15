@@ -43,7 +43,7 @@
       "4": {
         "title": "Hjemmesider og webshops",
         "description": "I ren kode med eget adminpanel og integrationer: CRM, betaling, levering, analyse. Alt forbliver din ejendom.",
-        "price": "Fra 5.000 €"
+        "price": "Fra 1.500 €"
       },
       "5": {
         "title": "Onlinebooking og CRM",
@@ -58,7 +58,7 @@
       "7": {
         "title": "Virksomhedsaudit",
         "description": "Audit af hjemmeside, SEO, annoncer, analyse og processer: hvor du mister kunder og penge, og hvad der skal automatiseres først.",
-        "price": "Pris efter konsultation"
+        "price": "Fra 300 €"
       }
     }
   },
@@ -180,11 +180,11 @@
     },
     "q6": {
       "question": "Hvad indeholder en virksomhedsaudit?",
-      "answer": "Analyse af hjemmeside, SEO, annoncer, analyse og processer. Du får en oversigt over, hvor virksomheden mister kunder og penge, og en plan for, hvad der skal automatiseres først. Prisen oplyses efter konsultationen."
+      "answer": "Analyse af hjemmeside, SEO, annoncer, analyse og processer. Du får en oversigt over, hvor virksomheden mister kunder og penge, og en plan for, hvad der skal automatiseres først. Audit fra 300 €."
     },
     "q7": {
       "question": "Hvad koster en hjemmeside eller webshop?",
-      "answer": "Fra 5.000 €, afhængigt af struktur, funktioner og integrationer. Den præcise pris får du efter konsultationen."
+      "answer": "Fra 1.500 €, afhængigt af struktur, funktioner og integrationer. Den præcise pris får du efter konsultationen."
     },
     "q8": {
       "question": "Hvor lang tid tager udviklingen?",
