@@ -66,7 +66,7 @@ export default function CasesSection() {
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141010]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={`/cases/${c.slug}.jpg?v=3`}
+                  src={`/cases/${c.slug}.jpg?v=4`}
                   alt={`${c.name} – ${t("alt")}`}
                   loading={i < 2 ? "eager" : "lazy"}
                   onError={(e) => {
