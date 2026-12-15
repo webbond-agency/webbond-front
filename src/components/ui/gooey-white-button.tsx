@@ -3,7 +3,6 @@
 import { cn } from "@/lib/utils";
 import { m, Variants } from "framer-motion";
 import { Loader2 } from "lucide-react";
-import { useLayoutEffect, useRef, useState } from "react";
 
 const circleVariants: Variants = {
   initial: { x: 0 },
@@ -37,116 +36,37 @@ const GooeyWhiteButton = ({
   loadingText,
   centerText = false,
 }: GooeyWhiteButtonProps) => {
-  const containerRef = useRef<HTMLButtonElement>(null);
-
-  const [width, setWidth] = useState(initialWidth || 236);
-  const [isReady, setIsReady] = useState(false); // 👈 новий state
-
-  useLayoutEffect(() => {
-    if (!containerRef.current) return;
-
-    const observer = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.contentRect) {
-          setWidth(entry.contentRect.width);
-          setIsReady(true); // 👈 показуємо тільки після вимірювання
-        }
-      }
-    });
-
-    observer.observe(containerRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  const radius = height / 2;
-  const bridgeWidth = height * 1.327;
-  const mainBodyRight = width - bridgeWidth;
-  const circleX = width - radius;
-  const circleY = radius;
-
-  const pathData = `
-    M${mainBodyRight} 0
-    C${mainBodyRight + 7.356} 0 ${mainBodyRight + 13.997} 3.0548 ${
-      mainBodyRight + 18.727
-    } 7.96463
-    C${mainBodyRight + 20.194} 9.48763 ${mainBodyRight + 22.806} 9.48763 ${
-      mainBodyRight + 24.273
-    } 7.96463
-    C${mainBodyRight + 29.003} 3.0548 ${mainBodyRight + 35.644} 0 ${circleX} 0
-    C${width - radius + 14.359} 0 ${width} 11.6406 ${width} ${radius}
-    C${width} ${height - 11.6406} ${
-      width - radius + 14.359
-    } ${height} ${circleX} ${height}
-    C${mainBodyRight + 35.644} ${height} ${mainBodyRight + 29.003} ${
-      height - 3.0552
-    } ${mainBodyRight + 24.274} ${height - 7.9653}
-    C${mainBodyRight + 22.807} ${height - 9.4884} ${
-      mainBodyRight + 20.193
-    } ${height - 9.4884} ${mainBodyRight + 18.726} ${height - 7.9653}
-    C${mainBodyRight + 13.997} ${height - 3.0552} ${
-      mainBodyRight + 7.356
-    } ${height} ${mainBodyRight} ${height}
-    H${radius}
-    C${radius - 14.3594} ${height} 0 ${height - 11.6406} 0 ${radius}
-    C0 11.6406 ${radius - 14.3594} 0 ${radius} 0
-    H${mainBodyRight}Z
-  `;
+  const width = initialWidth;
+  const silver =
+    "bg-[linear-gradient(180deg,#ffffff_0%,#d9dadc_45%,#a7a9ad_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_6px_18px_-8px_rgba(0,0,0,0.6)]";
 
   return (
     <m.button
-      ref={containerRef}
       type={type}
       disabled={disabled || isLoading}
       onClick={onClick}
       initial="initial"
       whileHover={disabled || isLoading ? "initial" : "hover"}
       className={cn(
-        "group relative flex w-full items-center overflow-visible bg-transparent will-change-transform transition-all",
-        !disabled && !isLoading && "cursor-pointer active:scale-95",
+        "group relative flex w-full items-center bg-transparent",
+        !disabled && !isLoading && "cursor-pointer active:scale-[0.98]",
         (disabled || isLoading) &&
           "cursor-not-allowed opacity-50 grayscale-[0.5]",
-        "transition-opacity duration-700",
-        isReady ? "opacity-100" : "opacity-0",
+        "transition-transform duration-200",
         className,
       )}
-      style={{ width: initialWidth, height }}
+      style={{ width, height }}
     >
-      {/* SVG фон */}
-      <svg
-        className="pointer-events-none absolute inset-0 z-0"
-        width={width}
-        height={height}
-        style={{ overflow: "visible" }}
-      >
-        <defs>
-          <filter
-            id="goo-filter-white"
-            x="-20%"
-            y="-20%"
-            width="140%"
-            height="140%"
-          >
-            <feGaussianBlur in="SourceGraphic" stdDeviation="1" result="blur" />
-            <feColorMatrix
-              in="blur"
-              mode="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 25 -12"
-            />
-          </filter>
-        </defs>
-
-        <g filter="url(#goo-filter-white)">
-          <path d={pathData} fill="white" />
-          <m.circle
-            cx={circleX}
-            cy={circleY}
-            r={radius}
-            fill="white"
-            variants={circleVariants}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          />
-        </g>
-      </svg>
+      {/* Square silver body + square silver knob (moves on hover) */}
+      <span aria-hidden className="pointer-events-none absolute inset-0 z-0 flex gap-[4px]">
+        <span className={cn("h-full flex-1", silver)} />
+        <m.span
+          className={cn("h-full shrink-0", silver)}
+          style={{ width: height }}
+          variants={circleVariants}
+          transition={{ type: "spring", stiffness: 300, damping: 20 }}
+        />
+      </span>
 
       {/* Контент */}
       <div className="relative z-10 flex h-full w-full items-center">

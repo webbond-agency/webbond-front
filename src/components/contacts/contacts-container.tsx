@@ -4,7 +4,6 @@ import TelegramIcon from "./telegram-icon";
 import InstagramIcon from "./instagram-icon";
 import { useTranslations } from "next-intl";
 import Container from "../ui/container";
-import GooeyWhiteLink from "../ui/gooey-white-link";
 
 export const links = [
   {
@@ -35,19 +34,19 @@ const ContactsContainer = () => {
   return (
     <section className="pb-[36px] md:hidden">
       <Container>
-        <div className="relative max-w-[130px] sm:max-w-[200px] font-manrope font-light text-[20px] sm:text-[24px] text-white leading-[120%] before:content-[''] before:block before:absolute before:bottom-[-40px] before:left-0 before:w-[16px] before:h-[16px] before:bg-white before:rounded-full">
+        <div className="relative max-w-[130px] sm:max-w-[200px] font-manrope font-light text-[20px] sm:text-[24px] text-white leading-[120%] before:content-[''] before:block before:absolute before:bottom-[-40px] before:left-0 before:w-[28px] before:h-[2px] before:bg-[#ff2b1f]">
           {t("cvr")}
         </div>
-        <div className="mt-15 relative max-w-[160px] font-manrope font-light text-[20px] text-white leading-[120%] before:content-[''] before:block before:absolute before:bottom-[-40px] before:left-0 before:w-[16px] before:h-[16px] before:bg-white before:rounded-full">
+        <div className="mt-15 relative max-w-[160px] font-manrope font-light text-[20px] text-white leading-[120%] before:content-[''] before:block before:absolute before:bottom-[-40px] before:left-0 before:w-[28px] before:h-[2px] before:bg-[#ff2b1f]">
           {t("city")}
         </div>
         <a
-          href={`mailto:${t("email")}`}
+          href="mailto:info@webbond.dk"
           className="block mt-15 max-w-[228px] font-manrope font-light text-[20px] text-white leading-[120%] underline decoration-white/20 underline-offset-4"
         >
           {t("email")}
         </a>
-        <ul className="flex items-center gap-[15px] mt-[36px] mb-[44px]">
+        <ul className="flex items-center gap-[15px] mt-[36px]">
           {links.map((link, index) => (
             <li key={index}>
               <a href={link.href} target="_blank" aria-label={link.label}>
@@ -56,12 +55,6 @@ const ContactsContainer = () => {
             </li>
           ))}
         </ul>
-        <GooeyWhiteLink
-          href="/blog"
-          text={t("button")}
-          height={52}
-          className="mx-auto text-center w-full text-[14px] font-montserrat font-light text-black"
-        />
       </Container>
     </section>
   );

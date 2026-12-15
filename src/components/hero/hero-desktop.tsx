@@ -1,10 +1,9 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
+import Planet from '../ui/planet';
 import GooeyWhiteButton from '../ui/gooey-white-button';
-import SplineGlobe from '../ui/spline-globe';
 import { useRef } from 'react';
-import { useInView } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
 
@@ -14,67 +13,57 @@ const FeedbackModal = dynamic(() => import('@/components/feedback-modal'), {
 
 const HeroDesktop = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { amount: 0 });
   const t = useTranslations('Hero');
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
 
   return (
     <section
       ref={containerRef}
-      className="pt-[96px] lg:pt-[45px] xl:pt-[96px] pb-[93px] lg:pb-[40px] xl:pb-[93px] relative"
+      className="relative isolate pt-[40px] pb-[60px]"
     >
-      <div className="absolute top-[-140px] lg:top-[-100px] xl:top-[-150px] right-1/2 translate-x-1/2 scale-[1.2] lg:scale-[1.0] xl:scale-[1.2] w-full h-full pointer-events-none">
-        <SplineGlobe isVisible={isInView} />
+      {/* Full-bleed photo background (Copenhagen at sunset) */}
+      <div className="pointer-events-none absolute left-1/2 top-[-110px] bottom-0 -z-10 w-screen -translate-x-1/2">
+        <Image
+          src="/hero-bg-desktop.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          quality={80}
+          className="object-cover object-[50%_45%]"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,7,4,0.9)_0%,rgba(10,7,4,0.7)_40%,rgba(10,7,4,0.25)_75%,rgba(10,7,4,0.15)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-[45%] bg-linear-to-b from-transparent to-[#0A0704]" />
       </div>
-      <div className="flex justify-between relative">
+      <div className="grid min-h-[calc(100svh-200px)] grid-cols-[1.25fr_1fr] items-center gap-[48px] xl:gap-[80px]">
         <div className="flex flex-col">
-          <p className="font-light font-manrope text-[16px] leading-[120%] text-white uppercase mb-[12px] lg:mb-[6px] xl:mb-[12px]">
+          <p className="mb-[20px] flex items-center gap-[14px] font-montserrat text-[13px] xl:text-[15px] uppercase tracking-[0.18em] text-white/85">
+            <span className="h-[2px] w-[44px] bg-[linear-gradient(90deg,#ff2b1f,#680c0c)]" />
             {t('subtitle')}
           </p>
-          <div className="flex">
-            <h1 className="max-w-[624px] lg:max-w-[500px] xl:max-w-[624px] min-h-[154px] lg:min-h-[120px] xl:min-h-[154px] font-manrope text-[64px] lg:text-[48px] xl:text-[64px] leading-[120%] text-white uppercase font-light mb-[42px] lg:mb-[20px] xl:mb-[42px]">
-              {t('title')}
-            </h1>
-            <div className="flex items-center justify-center mt-auto mb-[50px] lg:mb-[25px] xl:mb-[50px] ml-[23px] rounded-[37px] w-[121px] h-fit py-[9px] px-[14px] backdrop-blur-sm bg-white/3 shadow-[inset_2px_-1px_5px_-1px_rgba(255,255,255,0.12)] safari-blur-fix">
-              <Image
-                src="/mobile-title-banner-n.png"
-                alt="mobile-title-banner badge"
-                width={93}
-                height={50}
-              />
-            </div>
+          <h1 className="mb-[32px] font-manrope text-[52px] lg:text-[56px] xl:text-[76px] 2xl:text-[88px] font-light uppercase leading-[105%] text-white">
+            {t('title')}
+          </h1>
+          <div className="relative mb-[40px] max-w-[560px] pl-[22px]">
+            <span className="absolute inset-y-0 left-0 w-[2px] bg-[linear-gradient(180deg,#ff2b1f,rgba(255,255,255,0.15))]" />
+            <p className="font-montserrat font-light text-[17px] xl:text-[20px] leading-[145%] text-white">
+              {t.rich('mainDescription', {
+                gray: (chunks) => <span className="text-white/60">{chunks}</span>,
+              })}
+            </p>
           </div>
           <GooeyWhiteButton
             text={t('button')}
             onClick={() => setIsFeedbackOpen(true)}
-            className="text-center w-full text-[14px] font-montserrat font-light text-black"
-            width={313}
-            height={52}
+            className="text-[14px] font-montserrat font-light text-black"
+            width={300}
+            height={56}
           />
         </div>
-
-        <p className="mt-[35px] lg:mt-[15px] xl:mt-[35px] max-w-[235px] text-[14px] leading-[120%] font-light font-montserrat text-right text-white">
-          {t('description')}
-        </p>
-      </div>
-      <div className="relative flex">
-        <p className="absolute top-[100px] lg:top-[90px] xl:top-[100px] left-[-48px] transform max-w-[112px] -rotate-90 text-[14px] uppercase font-light font-manrope text-[#9a9a9a]">
-          {t('digitalAgency')}
-        </p>
-        <div className="relative pl-[20px] max-w-[290px] md:mr-[20px] lg:mr-0 lg:max-w-[330px] ml-0 lg:ml-[70px] xl:ml-[157px] mt-auto mb-[23px] lg:mb-[15px] xl:mb-[23px]">
-          <Image
-            src="/hero-mobile-description-vetical-lie.png"
-            alt="hero-mobile-description-vetical-lie"
-            width={2}
-            height={88}
-            className="absolute bottom-[-5px] left-0 w-[2px] h-[97px]"
-          />
-          <p className="font-montserrat font-light text-[18px] leading-[120%] text-white">
-            {t.rich('mainDescription', {
-              gray: (chunks) => (
-                <span className="text-[#818181]">{chunks}</span>
-              ),
-            })}
+        <div className="relative flex flex-col items-center">
+          <Planet priority className="w-[min(34vw,520px)]" />
+          <p className="relative z-10 mt-[8px] max-w-[320px] border-t border-white/15 pt-[16px] text-center font-montserrat font-light text-[15px] xl:text-[17px] leading-[140%] text-white/85">
+            {t('description')}
           </p>
         </div>
       </div>

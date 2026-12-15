@@ -33,9 +33,15 @@ const CtaContainer = ({
   const handleClick = onButtonClick ?? (() => setIsFeedbackOpen(true));
 
   return (
-    <section className={cn("relative pt-0 pb-[148px]", className)}>
+    <section className={cn("relative pt-0 pb-[96px]", className)}>
       <Container>
-        <div className="relative z-10 pt-[40px]">
+        <div className="relative z-10 mx-auto mb-[32px] w-[78%] max-w-[340px] bg-white/3 p-[8px] shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)]">
+          <div className="relative aspect-[4/5] overflow-hidden">
+            <Image src="/christina-stage-v3.jpg" alt="Christina Bondarenko taler på Moment Business Forum" fill sizes="340px" quality={90} className="object-cover" />
+            <div className="absolute bottom-[12px] left-[12px] h-[3px] w-[40px] bg-[linear-gradient(90deg,#ff2b1f,#680c0c)]" />
+          </div>
+        </div>
+        <div className="relative z-10">
           <m.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -45,21 +51,6 @@ const CtaContainer = ({
           >
             {title}
           </m.h2>
-          <m.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="absolute right-0 -top-15 flex items-center justify-center rounded-[37px] w-[84px] py-[6px] px-[9px] backdrop-blur-[32px] bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] safari-blur-fix"
-          >
-            <Image
-              src="/mobile-title-banner-n.png"
-              alt="mobile-title-banner badge"
-              width={64}
-              height={34}
-              quality={80}
-            />
-          </m.div>
         </div>
         <div className="relative z-10 flex mb-[44px]">
           <m.p
@@ -101,15 +92,6 @@ const CtaContainer = ({
             sizes="(max-width: 768px) 100vw, 1257px"
             quality={100}
             className="absolute top-[-30px] right-[-750px] max-w-none pointer-events-none -z-20 contrast-125 saturate-150"
-          />
-          <Image
-            src="/business-shadow.webp"
-            alt="business-shadow"
-            width={520}
-            height={1637}
-            sizes="(max-width: 768px) 100vw, 520px"
-            quality={100}
-            className="absolute w-[520px] h-[1637px] top-[150px] left-0 max-w-none pointer-events-none -z-20"
           />
         </m.div>
       </Container>

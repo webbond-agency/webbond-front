@@ -41,6 +41,8 @@ const LocaleSwitcher = ({ className, triggerClassName }: LangsProps) => {
   const languages = [
     { code: 'da', label: 'DA' },
     { code: 'en', label: 'EN' },
+    { code: 'uk', label: 'UA' },
+    { code: 'ru', label: 'RU' },
   ];
 
   const currentLanguage =

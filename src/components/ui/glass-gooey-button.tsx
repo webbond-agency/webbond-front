@@ -40,39 +40,11 @@ export default function GlassGooeyButton({
   boxShadow = 'inset 3px -1px 11px -1px rgba(255, 255, 255, 0.12)',
 }: GlassGooeyButtonProps) {
   const radius = height / 2;
-  const bridgeWidth = height * 1.357; // Пропорция из оригинала (57/42)
-  const mainBodyRight = width - bridgeWidth;
-  const circleX = width - radius;
-  const circleY = radius;
 
   // Рассчитываем путь для SVG маски
-  const pathData = `
-    M${mainBodyRight} 0
-    C${mainBodyRight + 5.8517} 0 ${mainBodyRight + 11.144} 2.3935 ${
-    mainBodyRight + 14.952
-  } 6.25484
-    C${mainBodyRight + 16.539} 7.86386 ${mainBodyRight + 19.461} 7.86386 ${
-    mainBodyRight + 21.048
-  } 6.25484
-    C${mainBodyRight + 24.856} 2.3935 ${mainBodyRight + 30.148} 0 ${circleX} 0
-    C${width - radius + 11.598} 0 ${width} 9.40202 ${width} ${radius}
-    C${width} ${height - 9.402} ${
-    width - radius + 11.598
-  } ${height} ${circleX} ${height}
-    C${mainBodyRight + 30.148} ${height} ${mainBodyRight + 24.856} ${
-    height - 2.3938
-  } ${mainBodyRight + 21.048} ${height - 6.2553}
-    C${mainBodyRight + 19.461} ${height - 7.8645} ${mainBodyRight + 16.539} ${
-    height - 7.8645
-  } ${mainBodyRight + 14.952} ${height - 6.2553}
-    C${mainBodyRight + 11.144} ${height - 2.3938} ${
-    mainBodyRight + 5.8518
-  } ${height} ${mainBodyRight} ${height}
-    H${radius}
-    C${radius - 11.59798} ${height} 0 ${height - 9.402} 0 ${radius}
-    C0 9.40202 ${radius - 11.59798} 0 ${radius} 0
-    H${mainBodyRight}Z
-  `;
+  const gap = 4;
+  // Square-cornered body; the square "knob" on the right moves on hover.
+  const pathData = `M0 0 H${width - height - gap} V${height} H0 Z`;
 
   return (
     <m.button
@@ -112,10 +84,11 @@ export default function GlassGooeyButton({
           >
             <g filter="url(#glass-goo-filter)">
               <path d={pathData} fill="white" />
-              <m.circle
-                cx={circleX}
-                cy={circleY}
-                r={radius}
+              <m.rect
+            x={width - height}
+            y={0}
+            width={height}
+            height={height}
                 fill="white"
                 variants={circleVariants}
                 transition={{ type: 'spring', stiffness: 300, damping: 20 }}

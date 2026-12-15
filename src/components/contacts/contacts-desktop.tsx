@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { m } from "framer-motion";
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import GooeyWhiteLink from "../ui/gooey-white-link";
+import OrderButton from "@/components/order-button";
 
 const FeedbackModal = dynamic(() => import("@/components/feedback-modal"), {
   ssr: false,
@@ -39,12 +39,11 @@ const ContactsDesktop = () => {
         transition={{ duration: 0.6 }}
         className="will-change-[opacity,transform] transform-gpu"
       >
-        <GooeyWhiteLink
-          href="/blog"
+        <OrderButton
           text={t("button")}
-          width={178}
+          width={250}
           height={52}
-          className="blocktext-center w-full text-[12px] font-montserrat font-light text-black"
+          className="text-center w-full text-[12px] font-montserrat font-light text-black"
         />
       </m.div>
 
@@ -63,13 +62,13 @@ const ContactsDesktop = () => {
             transition={{ duration: 0.5 }}
             className={`relative font-manrope font-light text-[20px] text-white leading-[120%] will-change-[opacity,transform] transform-gpu ${
               idx < 2
-                ? "xl:before:content-[''] xl:before:block xl:before:absolute xl:before:top-1/2 xl:before:-translate-y-1/2 xl:before:right-[-40px] xl:before:w-[16px] xl:before:h-[16px] xl:before:bg-white xl:before:rounded-full"
+                ? "xl:before:content-[''] xl:before:block xl:before:absolute xl:before:top-1/2 xl:before:-translate-y-1/2 xl:before:right-[-40px] xl:before:w-[6px] xl:before:h-[6px] xl:before:bg-[#ff2b1f]"
                 : ""
             }`}
           >
             {item.isEmail ? (
               <a
-                href={`mailto:${item.text}`}
+                href="mailto:info@webbond.dk"
                 className="underline decoration-white/20 underline-offset-4 hover:decoration-white/50 transition-colors"
               >
                 {item.text}

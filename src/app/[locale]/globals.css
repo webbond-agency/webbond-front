@@ -203,3 +203,87 @@
     }
   }
 }
+
+/* ---------- 3D logo (footer) ---------- */
+.logo3d-stage {
+  perspective: 1200px;
+}
+
+.logo3d {
+  --rx: 20deg;
+  --ry: 0deg;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 118;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+}
+
+.logo3d-layer {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: url("/webbond-logo.png") center / contain no-repeat;
+  mask: url("/webbond-logo.png") center / contain no-repeat;
+}
+
+.logo3d-face {
+  background:
+    linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.95) 45%, transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #e4e4e4 35%, #9a9a9a 70%, #ececec 100%);
+  background-size: 250% 100%, 100% 100%;
+  background-position: 120% 0, 0 0;
+  animation: logo3d-sheen 6s ease-in-out infinite;
+}
+
+@keyframes logo3d-sheen {
+  0%,
+  55% {
+    background-position: 120% 0, 0 0;
+  }
+  100% {
+    background-position: -120% 0, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo3d-face {
+    animation: none;
+  }
+}
+
+/* Webbond style: hard square corners everywhere (the planet stays round via its image). */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+.keep-round,
+.keep-round::before,
+.keep-round::after {
+  border-radius: 9999px !important;
+}
+
+@keyframes planet-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.planet-spin {
+  animation: planet-spin 60s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .planet-spin {
+    animation: none;
+  }
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

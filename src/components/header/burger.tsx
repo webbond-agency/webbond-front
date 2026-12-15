@@ -1,4 +1,5 @@
 'use client';
+import LogoWord from "@/components/ui/logo-word";
 import { Button } from '../ui/button';
 import {
   Sheet,
@@ -85,16 +86,16 @@ const Burger = ({ isOpen, setIsOpen, onOpenFeedback }: BurgerProps) => {
       }}
       modal={false}
     >
-      <div className="relative lg:hidden flex items-center">
+      <div className="relative lg:hidden flex shrink-0 items-center">
         <SheetTrigger asChild>
-          <button className="outline-hidden">
+          <button className="outline-hidden shrink-0">
             {isOpen ? (
               <Image
                 src="/close.svg"
                 alt="menu"
                 width={32}
                 height={32}
-                className="cursor-pointer"
+                className="cursor-pointer h-[32px] w-[32px] min-w-[32px]"
               />
             ) : (
               <Image
@@ -102,7 +103,7 @@ const Burger = ({ isOpen, setIsOpen, onOpenFeedback }: BurgerProps) => {
                 alt="menu"
                 width={32}
                 height={32}
-                className="cursor-pointer"
+                className="cursor-pointer h-[32px] w-[32px] min-w-[32px]"
               />
             )}
           </button>
@@ -153,7 +154,7 @@ const Burger = ({ isOpen, setIsOpen, onOpenFeedback }: BurgerProps) => {
                             : 'text-white hover:text-[#00dfd0]'
                         }`}
                       >
-                        {t(item.titleKey)}
+                        {t.rich(item.titleKey, { logo: () => <LogoWord /> })}
                       </Link>
                     </m.li>
                   ))}
@@ -161,17 +162,13 @@ const Burger = ({ isOpen, setIsOpen, onOpenFeedback }: BurgerProps) => {
               </nav>
               <Button
                 onClick={() => {
-                  if (window.innerWidth >= 768 && onOpenFeedback) {
-                    onOpenFeedback();
-                    setIsOpen(false);
-                  } else {
-                    setView('feedback');
-                  }
+                  onOpenFeedback?.();
+                  setIsOpen(false);
                 }}
-                className="w-full text-[14px] uppercase text-white font-montserrat h-[60px] pl-[36px] pr-[13px] py-[13px] backdrop-blur-[32px] bg-white/3 rounded-[40px] shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] shrink-0 safari-blur-fix"
+                className="w-full text-[14px] uppercase text-white font-montserrat h-[60px] pl-[36px] pr-[13px] py-[13px] backdrop-blur-[32px] bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] shrink-0 safari-blur-fix"
               >
-                Book en konsultation
-                <div className="ml-auto w-[36px] h-[36px] flex items-center justify-center bg-white rounded-full">
+                {t('Navigation.book')}
+                <div className="ml-auto w-[36px] h-[36px] flex items-center justify-center bg-white">
                   <ArrowUpRightForBtn />
                 </div>
               </Button>

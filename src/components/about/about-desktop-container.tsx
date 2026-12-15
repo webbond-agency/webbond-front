@@ -1,5 +1,7 @@
 'use client';
+import LogoWord from "@/components/ui/logo-word";
 import Image from 'next/image';
+import FounderPhoto from './founder-photo';
 import GooeyWhiteButton from '../ui/gooey-white-button';
 import { useTranslations } from 'next-intl';
 import { m } from 'framer-motion';
@@ -15,7 +17,7 @@ const AboutDesktopContainer = () => {
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
 
   return (
-    <section className="relative pt-[60px] lg:pt-[80px] pb-[100px] md:pb-[140px] xl:pb-[173px]">
+    <section className="relative pt-[60px] lg:pt-[80px] pb-[80px] md:pb-[100px]">
       {/* decor elements */}
 
       <div className="absolute inset-0 pointer-events-none -z-20">
@@ -40,45 +42,11 @@ const AboutDesktopContainer = () => {
           className="absolute top-[-550px] md:left-[-1190px] lg:left-[-1060px] origin-top-left scale-[1.18] h-auto max-w-none pointer-events-none contrast-125 saturate-150"
         />
         {/* shadow */}
-        <Image
-          src="/about-desktop-shadow.webp"
-          alt="about-desktop-shadow"
-          width={1000}
-          height={600}
-          sizes="33vw"
-          quality={100}
-          className="absolute top-[-140px] w-[1000px] h-[700px] right-[-270px] origin-top-right max-w-none pointer-events-none blur-3xl"
-        />
       </div>
 
-      {/* radial shadow left*/}
-      <Image
-        src="/about-desktop-radial-shadow-left.webp"
-        alt="about-desktop-radial-shadow-left"
-        width={1200}
-        height={1300}
-        sizes="(max-width: 1200px) 100vw, 1200px"
-        quality={100}
-        className="absolute bottom-[-200px] left-[-600px] origin-top-left h-auto max-w-none -z-30 pointer-events-none blur-3xl"
-      />
-
-      <m.div
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7, ease: 'easeOut' }}
-        className="mb-[29px] ml-auto flex items-center justify-center rounded-[37px] w-[100px] lg:w-[121px] py-[9px] px-[14px] backdrop-blur-sm bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] safari-blur-fix will-change-[opacity,transform] transform-gpu"
-      >
-        <Image
-          src="/mobile-title-banner-n.png"
-          alt="mobile-title-banner badge"
-          width={93}
-          height={50}
-          quality={80}
-          className="w-full h-auto"
-        />
-      </m.div>
-      <div className="max-w-[951px] ml-auto">
+      <div className="flex items-start gap-[40px] xl:gap-[72px]">
+      <FounderPhoto className="hidden md:block w-[240px] lg:w-[300px] xl:w-[400px] 2xl:w-[440px] shrink-0" />
+      <div className="flex-1 max-w-[951px] ml-auto">
         <m.h2
           initial={{ opacity: 0, x: 20 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -86,7 +54,7 @@ const AboutDesktopContainer = () => {
           transition={{ duration: 0.8, ease: 'easeOut' }}
           className="mb-[32px] md:mb-[40px] text-[42px] md:text-[52px] xl:text-[64px] font-manrope font-light uppercase text-white leading-[120%] will-change-[opacity,transform] transform-gpu"
         >
-          {t('title')}
+          {t.rich('title', { logo: () => <LogoWord /> })}
         </m.h2>
         <div className="relative pl-[20px]">
           <m.div
@@ -94,7 +62,7 @@ const AboutDesktopContainer = () => {
             whileInView={{ scaleY: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1, delay: 0.3 }}
-            className="absolute bottom-0 left-0 w-[2px] h-[88px] origin-bottom"
+            className="absolute top-0 bottom-[25px] left-0 w-[2px] origin-bottom"
           >
             <Image
               src="/hero-mobile-description-vetical-lie.png"
@@ -110,9 +78,10 @@ const AboutDesktopContainer = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="font-monserat text-[16px] xl:text-[18px] text-white leading-[120%] mb-[25px] max-w-[270px] will-change-[opacity,transform] transform-gpu"
+            className="font-montserrat font-light text-[18px] xl:text-[22px] text-white leading-[140%] mb-[25px] max-w-[620px] will-change-[opacity,transform] transform-gpu"
           >
             {t.rich('description', {
+            logo: () => <LogoWord />,
               gray: (chunks) => (
                 <span className="text-[#818181]">{chunks}</span>
               ),
@@ -124,7 +93,7 @@ const AboutDesktopContainer = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.7 }}
-          className="relative max-w-[407px] font-manrope text-[16px] lg:text-[18px] xl:text-[20px] font-light uppercase text-white leading-[120%] ml-auto mb-[32px] md:mb-[48px] after:content-[''] after:block after:absolute after:top-1/2 after:-translate-y-1/2 after:left-[-28px] md:after:left-[-36px] after:size-[14px] md:after:size-[20px] after:bg-white after:rounded-full after:z-20 will-change-[opacity,transform] transform-gpu"
+          className="relative max-w-none font-manrope text-[16px] lg:text-[18px] xl:text-[20px] font-light uppercase text-white leading-[120%] mt-[48px] mb-[24px] flex items-center gap-[14px] before:content-[''] before:block before:h-[3px] before:w-[44px] before:bg-[linear-gradient(90deg,#ff2b1f,#680c0c)] will-change-[opacity,transform] transform-gpu"
         >
           {t('resultsTitle')}
         </m.p>
@@ -139,9 +108,9 @@ const AboutDesktopContainer = () => {
               transition: { staggerChildren: 0.15, delayChildren: 0.8 },
             },
           }}
-          className="flex flex-wrap md:flex-nowrap justify-end gap-[12px] xl:gap-[20px] relative z-30 mb-[32px] md:mb-[48px]"
+          className="flex flex-wrap md:flex-nowrap justify-start gap-[12px] xl:gap-[20px] relative z-30 mb-[32px] md:mb-[48px]"
         >
-          <li className="relative w-[220px] md:w-[240px] lg:w-[260px] xl:w-[304px] h-[160px] md:h-[170px] lg:h-[180px] xl:h-[213px] p-[16px] xl:p-[20px] rounded-[12px] backdrop-blur-sm bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] overflow-hidden safari-blur-fix will-change-transform transform-gpu">
+          <li className="relative w-[220px] md:w-auto md:flex-1 md:min-w-0 md:max-w-none h-[160px] md:h-[170px] lg:h-[180px] xl:h-[213px] p-[16px] xl:p-[20px] rounded-[12px] backdrop-blur-sm bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] overflow-hidden safari-blur-fix will-change-transform transform-gpu">
             <m.p
               variants={{
                 hidden: { opacity: 0, x: -20 },
@@ -168,7 +137,7 @@ const AboutDesktopContainer = () => {
               1
             </m.div>
           </li>
-          <li className="flex items-end relative w-[220px] md:w-[240px] lg:w-[260px] xl:w-[304px] h-[160px] md:h-[170px] lg:h-[180px] xl:h-[213px] p-[16px] xl:p-[20px] rounded-[12px] backdrop-blur-sm bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] overflow-hidden safari-blur-fix will-change-transform transform-gpu">
+          <li className="flex items-end relative w-[220px] md:w-auto md:flex-1 md:min-w-0 md:max-w-none h-[160px] md:h-[170px] lg:h-[180px] xl:h-[213px] p-[16px] xl:p-[20px] rounded-[12px] backdrop-blur-sm bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] overflow-hidden safari-blur-fix will-change-transform transform-gpu">
             <m.p
               variants={{
                 hidden: { opacity: 0, x: -20 },
@@ -195,7 +164,7 @@ const AboutDesktopContainer = () => {
               2
             </m.div>
           </li>
-          <li className="relative w-[220px] md:w-[240px] lg:w-[260px] xl:w-[304px] h-[160px] md:h-[170px] lg:h-[180px] xl:h-[213px] p-[16px] xl:p-[20px] rounded-[12px] backdrop-blur-sm bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] overflow-hidden safari-blur-fix will-change-transform transform-gpu">
+          <li className="relative w-[220px] md:w-auto md:flex-1 md:min-w-0 md:max-w-none h-[160px] md:h-[170px] lg:h-[180px] xl:h-[213px] p-[16px] xl:p-[20px] rounded-[12px] backdrop-blur-sm bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] overflow-hidden safari-blur-fix will-change-transform transform-gpu">
             <m.p
               variants={{
                 hidden: { opacity: 0, x: -20 },
@@ -239,6 +208,7 @@ const AboutDesktopContainer = () => {
           />
           <div className="flex-1 h-px bg-linear-to-r from-[#FFFFFF] to-[#0A0704]"></div>
         </m.div>
+      </div>
       </div>
       <FeedbackModal isOpen={isFeedbackOpen} onOpenChange={setIsFeedbackOpen} />
     </section>

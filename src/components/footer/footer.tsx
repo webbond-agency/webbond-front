@@ -1,46 +1,21 @@
-import Image from "next/image";
-import FooterLogo from "./footer-logo";
+import Logo3D from "./logo-3d";
 import ContactsDesktop from "../contacts/contacts-desktop";
 import Container from "../ui/container";
+import FooterLegal from "./footer-legal";
 
 const Footer = () => {
   return (
-    <footer className="pb-[20px] sm:pb-[40px] md:pb-[30px] overflow-y-clip">
-      <Container className=" md:pt-0 ">
-        <div className="w-full h-px bg-linear-to-r from-white via-white to-[#686868] mb-[32px] md:mb-[41px] " />
+    <footer className="overflow-y-clip">
+      <div className="w-full h-px bg-linear-to-r from-white via-white to-[#686868] mb-[32px] md:mb-[41px]" />
+      <Container>
         <ContactsDesktop />
-
-        <div className="md:hidden relative w-full h-[143px] flex items-center">
-          {/* Логотип со встроенным градиентным фоном теперь внизу */}
-          <FooterLogo className="absolute inset-0 w-full" />
-
-          {/* Декор накладывается сверху в режиме multiply для эффекта глубоких теней */}
-          <Image
-            src="/footer-decor.png"
-            alt="Footer Decor"
-            fill
-            sizes="(max-width: 768px) 100vw, 400px"
-            quality={60}
-            className="object-cover opacity-60 mix-blend-multiply pointer-events-none z-10"
-          />
-        </div>
-        <div className="hidden md:block relative w-full h-[376px] rounded-[12px] bg-[linear-gradient(193deg,#ff2b1f_0%,#680c0c_100%)]">
-          <Image
-            src="/desktop-footer-decor.webp"
-            alt="Desktop Footer Decor"
-            fill
-            sizes="100vw"
-            quality={80}
-            className="object-cover opacity-40 mix-blend-overlay pointer-events-none saturate-150 contrast-150 z-10 rounded-[12px]"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute left-[20px] bottom-[10px] mt-auto pointer-events-none z-20 font-manrope font-semibold uppercase leading-none text-white opacity-60 mix-blend-overlay tracking-[0.06em] text-[120px] lg:text-[170px] xl:text-[210px]"
-          >
-            WEBBOND
-          </span>
-        </div>
       </Container>
+      <div className="relative w-full bg-[linear-gradient(193deg,#ff2b1f_0%,#680c0c_100%)]">
+        <Container className="flex flex-col gap-3 py-[14px] md:flex-row md:items-center md:justify-between md:py-[20px]">
+          <Logo3D className="relative z-20 w-[170px] md:w-[260px]" />
+          <FooterLegal />
+        </Container>
+      </div>
     </footer>
   );
 };

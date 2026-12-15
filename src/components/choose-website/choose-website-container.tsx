@@ -4,13 +4,13 @@ import ShadowEllipseForIphone from "./shadow-ellipse-for-iphone";
 import WebsiteSelector from "./website-selector";
 import { useTranslations } from "next-intl";
 import { m } from "framer-motion";
-import GooeyWhiteLink from "../ui/gooey-white-link";
+import OrderButton from "@/components/order-button";
 
 const ChooseWebsiteContainer = () => {
   const t = useTranslations("ChooseWebsite");
 
   return (
-    <section className="relative px-[20px] sm:px-[40px] z-20">
+    <section className="relative z-20">
       <m.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -46,15 +46,6 @@ const ChooseWebsiteContainer = () => {
         transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
         className="flex items-center mb-[22px] will-change-transform"
       >
-        <div className="flex items-center justify-center rounded-[37px] w-[121px] py-[9px] px-[14px] backdrop-blur-[32px] bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] safari-blur-fix">
-          <Image
-            src="/mobile-title-banner-n.png"
-            alt="mobile-title-banner badge"
-            width={93}
-            height={50}
-            quality={80}
-          />
-        </div>
         <div className="font-montserrat font-light text-[12px] sm:text-[14px] leading-[120%] text-white text-right max-w-[173px] sm:max-w-[250px] ml-auto">
           {t("subtitle")}
         </div>
@@ -71,9 +62,8 @@ const ChooseWebsiteContainer = () => {
       </m.div>
 
       <ShadowEllipseForIphone className="absolute bottom-[-320px] right-[-30px] w-full" />
-      <GooeyWhiteLink
-        href="/websites"
-        text={t("buttonOrder")}
+      <OrderButton
+          text={t("buttonOrder")}
         height={52}
         width={310}
         className="block mx-auto text-center w-full text-[14px] font-montserrat font-light text-black"

@@ -9,6 +9,7 @@ import { FramerMotionProvider } from "@/components/ui/framer-motion-provider";
 import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
 import ScrollProvider from "@/utils/scrollProvider";
+import CookieBanner from "@/components/cookie-banner";
 import DeferredGTM from "@/components/deferred-gtm";
 
 const montserrat = Montserrat({
@@ -125,6 +126,7 @@ export default async function RootLayout({
               <Header />
               <main className="overflow-x-clip">{children}</main>
               <Footer />
+              <CookieBanner />
             </div>
           </FramerMotionProvider>
         </NextIntlClientProvider>

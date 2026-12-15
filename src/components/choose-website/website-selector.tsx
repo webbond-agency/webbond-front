@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import TypeCaseShot from '@/components/cases/case-shot';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -76,7 +76,7 @@ const WebsiteSelector = () => {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <div className="relative mt-[32px] mb-[28px] h-[333px]">
+      <div className="relative mt-[24px] mb-[28px]">
         <AnimatePresence mode="wait">
           <m.div
             key={selectedData.id}
@@ -84,19 +84,17 @@ const WebsiteSelector = () => {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.4, ease: 'easeInOut' }}
-            className="mx-auto relative max-w-[320px] h-[333px] bg-white/6 rounded-[14px] will-change-[opacity,transform] transform-gpu"
+            className="bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] will-change-[opacity,transform] transform-gpu"
           >
-            <p className="absolute z-10 top-[24px] right-[16px] max-w-[183px] leading-[120%] font-montserrat font-light text-[12px] text-white">
-              {t(`types.${selectedData.id}.description`)}
-            </p>
-            <Image
-              src={selectedData.fonImage}
-              alt="choosefon"
-              fill
-              sizes="(max-width: 768px) 100vw, 320px"
-              quality={75}
-              className="rounded-[14px]"
-            />
+            <div className="relative aspect-[16/10] w-full overflow-hidden">
+              <TypeCaseShot type={selectedData.id} />
+            </div>
+            <div className="flex items-start gap-[12px] p-[16px]">
+              <span className="mt-[8px] h-[2px] w-[20px] shrink-0 bg-[#ff2b1f]" />
+              <p className="font-montserrat font-light text-[14px] leading-[150%] text-white/80">
+                {t(`types.${selectedData.id}.description`)}
+              </p>
+            </div>
           </m.div>
         </AnimatePresence>
       </div>

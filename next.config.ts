@@ -32,6 +32,26 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // The site is now a single landing page: every old page goes to it.
+  async redirects() {
+    const oldPages = [
+      '/about',
+      '/price',
+      '/blog',
+      '/blog/:path*',
+      '/business-model',
+      '/websites',
+      '/websites/:path*',
+    ];
+    return oldPages.flatMap((source) => [
+      { source, destination: '/', permanent: true },
+      ...['da', 'en', 'uk', 'ru'].map((l) => ({
+        source: `/${l}${source}`,
+        destination: l === 'da' ? '/' : `/${l}`,
+        permanent: true,
+      })),
+    ]);
+  },
   async headers() {
     return [
       {

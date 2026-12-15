@@ -15,10 +15,15 @@ const ChooseWrapper = dynamic(
 const AboutWrapper = dynamic(() => import("@/components/about/about-wrapper"), {
   ssr: true,
 });
-const ReviewsContainer = dynamic(
-  () => import("@/components/reviews/reviews-container"),
-  { ssr: true },
-);
+const CasesSection = dynamic(() => import("@/components/cases/cases-section"), {
+  ssr: true,
+});
+const NumbersSection = dynamic(() => import("@/components/numbers/numbers-section"), {
+  ssr: true,
+});
+const ProductsSection = dynamic(() => import("@/components/products/products-section"), {
+  ssr: true,
+});
 const Faq = dynamic(() => import("@/components/questions-and-answers/faq"), {
   ssr: true,
 });
@@ -38,9 +43,9 @@ export async function generateMetadata() {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   const canonical = `${baseUrl}/${locale}`;
   return {
-    title: "WebBond — Custom Websites and Digital Growth",
+    title: "WebBond — Business management systems, automation and traffic from Google & AI",
     description:
-      "High-performance websites on pure code, SEO, advertising, and branding. We transform your digital presence into a customer-generating machine.",
+      "Business management systems, process automation and customers from Google and AI search without ad spend. Websites and webshops on custom code. Founder: Christina Bondarenko.",
     alternates: {
       canonical,
     },
@@ -81,11 +86,21 @@ export default async function Home({
       <div id="prices">
         <ChooseWrapper />
       </div>
+      <div id="cases">
+        <CasesSection />
+      </div>
+      <div id="numbers">
+        <NumbersSection />
+      </div>
       <div id="about">
         <AboutWrapper />
       </div>
-      <ReviewsContainer />
-      <Faq />
+      <div id="products">
+        <ProductsSection />
+      </div>
+      <div id="faq">
+        <Faq />
+      </div>
       <BusinessWrapper />
       <ContactsContainer />
     </Container>
