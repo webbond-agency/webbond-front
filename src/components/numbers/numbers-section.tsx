@@ -36,7 +36,7 @@ export default function NumbersSection() {
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-px bg-white/10 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-[10px] md:gap-[16px] lg:grid-cols-5">
         {ITEMS.map((it, i) => (
           <m.div
             key={it.key}
@@ -44,7 +44,7 @@ export default function NumbersSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: i * 0.08 }}
-            className={`relative flex flex-col justify-between gap-[20px] md:gap-[28px] bg-[#0A0704] p-[16px] sm:p-[24px] md:p-[28px] xl:p-[32px] ${i === 0 ? "col-span-2 lg:col-span-1" : ""}`}
+            className={`relative flex flex-col justify-between gap-[20px] md:gap-[28px] bg-white/3 shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] backdrop-blur-sm safari-blur-fix p-[16px] sm:p-[24px] md:p-[28px] xl:p-[32px] ${i === 0 ? "col-span-2 lg:col-span-1" : ""}`}
           >
             <div>
               <p className="font-manrope text-[34px] sm:text-[44px] md:text-[52px] xl:text-[60px] font-light leading-none text-white">

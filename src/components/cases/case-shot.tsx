@@ -38,7 +38,7 @@ export default function TypeCaseShot({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         key={c.slug}
-        src={`/cases/${c.slug}.jpg`}
+        src={`/cases/${c.slug}.jpg?v=3`}
         alt={c.name}
         loading="lazy"
         className="h-full w-full object-cover object-top text-transparent transition-transform duration-700 group-hover:scale-[1.03] animate-[fadeIn_.6s_ease]"

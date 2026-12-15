@@ -17,9 +17,9 @@ type Product = {
 };
 
 const PRODUCTS: Product[] = [
-  { key: "saas", image: "/products/saas.jpg" },
-  { key: "momentbo", image: "/products/momentbo.jpg", href: "https://momentbo.com/" },
-  { key: "forum", image: "/products/forum.jpg", href: "https://www.instagram.com/bondarenko_christina/" },
+  { key: "saas", image: "/products/saas-v2.jpg" },
+  { key: "momentbo", image: "/products/momentbo-v2.jpg", href: "https://momentbo.com/" },
+  { key: "forum", image: "/products/forum-v2.jpg", href: "https://www.instagram.com/bondarenko_christina/" },
 ];
 
 function ArrowIcon() {

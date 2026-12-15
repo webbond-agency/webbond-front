@@ -93,7 +93,7 @@ const DesktopChooseWebsiteContainer = () => {
                 <ul className="flex flex-col gap-[8px] xl:gap-[10px] mt-auto">
                   {["0", "1", "2"].map((key) => (
                     <li
-                      className="relative w-full min-h-[50px] xl:min-h-[56px] py-[10px] xl:py-[14px] pl-[40px] xl:pl-[52px] pr-[20px] bg-[#0a0705] flex items-center font-montserrat font-light text-[13px] xl:text-[14px] text-white leading-[130%] before:content-[''] before:absolute before:left-[16px] xl:before:left-[22px] before:w-[8px] before:h-[8px] before:bg-[#ff2b1f]"
+                      className="relative w-full min-h-[50px] xl:min-h-[56px] py-[10px] xl:py-[14px] pl-[40px] xl:pl-[52px] pr-[20px] bg-white/4 shadow-[inset_1px_-1px_6px_-1px_rgba(255,255,255,0.10)] flex items-center font-montserrat font-light text-[13px] xl:text-[14px] text-white leading-[130%] before:content-[''] before:absolute before:left-[16px] xl:before:left-[22px] before:w-[8px] before:h-[8px] before:bg-[#ff2b1f]"
                       key={`firstSection-${key}`}
                     >
                       {t(`types.${activeContent.id}.firstSection.items.${key}`)}
@@ -110,7 +110,7 @@ const DesktopChooseWebsiteContainer = () => {
                 <ul className="flex flex-col gap-[8px] xl:gap-[10px] mt-auto">
                   {["0", "1", "2"].map((key) => (
                     <li
-                      className="relative w-full min-h-[50px] xl:min-h-[56px] py-[10px] xl:py-[14px] pl-[40px] xl:pl-[52px] pr-[20px] bg-[#0a0705] flex items-center font-montserrat font-light text-[13px] xl:text-[14px] text-white leading-[130%] before:content-[''] before:absolute before:left-[16px] xl:before:left-[22px] before:w-[8px] before:h-[8px] before:bg-[#ff2b1f]"
+                      className="relative w-full min-h-[50px] xl:min-h-[56px] py-[10px] xl:py-[14px] pl-[40px] xl:pl-[52px] pr-[20px] bg-white/4 shadow-[inset_1px_-1px_6px_-1px_rgba(255,255,255,0.10)] flex items-center font-montserrat font-light text-[13px] xl:text-[14px] text-white leading-[130%] before:content-[''] before:absolute before:left-[16px] xl:before:left-[22px] before:w-[8px] before:h-[8px] before:bg-[#ff2b1f]"
                       key={`secondSection-${key}`}
                     >
                       {t(`types.${activeContent.id}.secondSection.items.${key}`)}
