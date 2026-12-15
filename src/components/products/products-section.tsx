@@ -17,8 +17,8 @@ type Product = {
 };
 
 const PRODUCTS: Product[] = [
-  { key: "saas" },
-  { key: "momentbo", image: "/products/momentbo.jpg", href: "https://www.instagram.com/momentbo.global/" },
+  { key: "saas", image: "/products/saas.jpg" },
+  { key: "momentbo", image: "/products/momentbo.jpg", href: "https://momentbo.com/" },
   { key: "forum", image: "/products/forum.jpg", href: "https://www.instagram.com/bondarenko_christina/" },
 ];
 
@@ -65,11 +65,11 @@ export default function ProductsSection() {
                 {p.image ? (
                   <Image
                     src={p.image}
-                    alt={t(`${p.key}.name`)}
+                    alt={p.key === "saas" ? "WebBond E-commerce System" : p.key === "momentbo" ? "MomentBo" : "Moment Business Forum"}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
                     quality={80}
-                    className="object-cover transition-transform duration-[1.2s] group-hover:scale-[1.04]"
+                    className="object-cover object-top transition-transform duration-[1.2s] group-hover:scale-[1.04]"
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_50%_55%,#3a0f0b_0%,#0A0704_70%)]">
@@ -84,7 +84,7 @@ export default function ProductsSection() {
               <div className="flex flex-1 flex-col p-[24px] md:p-[28px]">
                 <div className="mb-[14px] h-[3px] w-[44px] bg-[linear-gradient(90deg,#ff2b1f,#680c0c)]" />
                 <h3 className="mb-[12px] font-manrope text-[26px] xl:text-[32px] font-light uppercase leading-[115%] text-white">
-                  {t(`${p.key}.name`)}
+                  {t.rich(`${p.key}.name`, { logo: () => <LogoWord /> })}
                 </h3>
                 <p className="mb-[24px] font-montserrat text-[14px] md:text-[15px] font-light leading-[155%] text-white/70">
                   {t(`${p.key}.description`)}

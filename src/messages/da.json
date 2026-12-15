@@ -313,18 +313,18 @@
     "title": "Platforme og projekter",
     "subtitle": "Egne produkter fra <logo></logo> og et fællesskab af iværksættere",
     "saas": {
-      "label": "SaaS-platform",
-      "name": "System til virksomhedsstyring",
-      "description": "Bogføring, økonomi, salg, kunder, CRM, annoncering, chats, integrationer og AI-analyse samlet ét sted. Uden at skifte platform.",
+      "label": "SaaS-system",
+      "name": "<logo></logo> E-commerce System",
+      "description": "Ét kontrolpanel i stedet for ti tjenester: CRM og kunder, ordrer og lager, betalinger og kvitteringer, bonus og loyalitet, marketing og annoncer, SEO og indhold, analyse og CAC, regnskabsrapporter til dit land, styring af hjemmesiden og app på telefonen.",
       "status": "Gratis test",
       "cta": "Få adgang"
     },
     "momentbo": {
-      "label": "Ejendomme",
-      "name": "Moment.bo",
-      "description": "En international ejendomsplatform, som vi udvikler. Lanceres snart.",
-      "status": "Lanceres snart",
-      "cta": "Instagram"
+      "label": "AI-native ejendomsplatform",
+      "name": "MomentBo",
+      "description": "Wake up to the sea. Anywhere on the planet. Fortæl, hvad du drømmer om, og MomentBo finder det i 10 lande, på 12 sprog og i din valuta.",
+      "status": "10 lande · 12 sprog",
+      "cta": "Åbn momentbo.com"
     },
     "forum": {
       "label": "Fællesskab",

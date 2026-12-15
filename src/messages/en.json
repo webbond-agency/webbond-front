@@ -313,18 +313,18 @@
     "title": "Platforms & projects",
     "subtitle": "<logo></logo>'s own products and a community of entrepreneurs",
     "saas": {
-      "label": "SaaS platform",
-      "name": "Business management system",
-      "description": "Accounting, finance, sales, customers, CRM, advertising, chats, integrations and AI analytics in one place. No need to switch platforms.",
+      "label": "SaaS system",
+      "name": "<logo></logo> E-commerce System",
+      "description": "One dashboard instead of ten services: CRM and customers, orders and stock, payments and receipts, bonuses and loyalty, marketing and ads, SEO and content, analytics and CAC, financial reports for your country, website management and a phone app.",
       "status": "Free testing",
       "cta": "Get access"
     },
     "momentbo": {
-      "label": "Real estate",
-      "name": "Moment.bo",
-      "description": "An international real-estate platform we are building. Launching soon.",
-      "status": "Launching soon",
-      "cta": "Instagram"
+      "label": "AI-native property platform",
+      "name": "MomentBo",
+      "description": "Wake up to the sea. Anywhere on the planet. Say what you dream of, and MomentBo finds it across 10 countries, in your language and your currency.",
+      "status": "10 countries · 12 languages",
+      "cta": "Open momentbo.com"
     },
     "forum": {
       "label": "Community",
