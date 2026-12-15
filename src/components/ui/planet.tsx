@@ -3,13 +3,11 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-const SIZE = 360; // internal canvas resolution
-const TILT = (-14 * Math.PI) / 180; // axis tilt
-const GRID = (15 * Math.PI) / 180;
+const SIZE = 440; // internal canvas resolution
 
 /**
  * The red Webbond planet: a globe that turns around its own axis.
- * Left half shows the earth texture, right half the red grid, as in the brand image.
+ * Uses her own planet image and turns it to and fro around its vertical axis.
  */
 export default function Planet({ className }: { className?: string; priority?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -23,108 +21,65 @@ export default function Planet({ className }: { className?: string; priority?: b
     let visible = true;
     let stopped = false;
     const img = new Image();
-    img.src = "/globe-map.jpg";
+    img.src = "/webbond-planet.webp";
 
     img.onload = () => {
       if (stopped) return;
-      const tw = img.naturalWidth;
-      const th = img.naturalHeight;
-      const tc = document.createElement("canvas");
-      tc.width = tw;
-      tc.height = th;
-      const tctx = tc.getContext("2d")!;
-      tctx.drawImage(img, 0, 0);
-      const tex = tctx.getImageData(0, 0, tw, th).data;
+      // Her planet image, drawn at canvas size. The sphere sits at (308.5, 307) r=303 in the 620x613 source.
+      const sc = SIZE / 620;
+      const sctx = document.createElement("canvas").getContext("2d")!;
+      sctx.canvas.width = SIZE;
+      sctx.canvas.height = SIZE;
+      sctx.drawImage(img, 0, 0, SIZE, (613 * SIZE) / 620);
+      const src = sctx.getImageData(0, 0, SIZE, SIZE).data;
+      const cx = 308.5 * sc;
+      const cy = 307 * sc;
+      const r = 301 * sc;
+      const SWING = 0.42; // radians each way
 
-      const r = SIZE / 2 - 2;
       const out = ctx.createImageData(SIZE, SIZE);
       const px = out.data;
+      px.set(src); // pixels outside the sphere stay exactly as in her image
 
-      // Precompute sphere geometry per pixel.
       const idx: number[] = [];
       const lat: number[] = [];
-      const lon0: number[] = [];
-      const shade: number[] = [];
-      const rim: number[] = [];
-      const right: number[] = [];
-      const edge: number[] = [];
-      const cosT = Math.cos(TILT);
-      const sinT = Math.sin(TILT);
+      const lon: number[] = [];
+      const keep: number[] = [];
       for (let y = 0; y < SIZE; y++) {
         for (let x = 0; x < SIZE; x++) {
-          const dx = (x + 0.5 - SIZE / 2) / r;
-          const dy = (y + 0.5 - SIZE / 2) / r;
+          const dx = (x + 0.5 - cx) / r;
+          const dy = (y + 0.5 - cy) / r;
           const d2 = dx * dx + dy * dy;
-          if (d2 > 1) continue;
+          if (d2 >= 1) continue;
           const z = Math.sqrt(1 - d2);
-          // rotate screen point by the axis tilt
-          const rx = dx * cosT - dy * sinT;
-          const ry = dx * sinT + dy * cosT;
+          const la = Math.asin(-dy);
           idx.push((y * SIZE + x) * 4);
-          lat.push(Math.asin(-ry));
-          lon0.push(Math.atan2(rx, z));
-          shade.push(0.22 + 0.78 * Math.pow(z, 0.55));
-          rim.push(Math.pow(1 - z, 2.4));
-          right.push(dx > 0 ? 1 : 0);
-          edge.push(Math.max(0, 1 - Math.abs(dx) / 0.012)); // bright seam between the halves
+          lat.push(la);
+          lon.push(Math.atan2(dx, z));
+          // near the rim keep her original pixels (glow and outline stay put)
+          const t = Math.min(1, Math.max(0, (0.42 - z) / 0.3));
+          keep.push(t * t * (3 - 2 * t));
         }
       }
       const n = idx.length;
 
-      let offset = 0;
-      let last = performance.now();
+      const t0 = performance.now();
       const draw = (now: number) => {
-        const dt = Math.min(64, now - last);
-        last = now;
-        offset += dt * 0.00018; // radians per ms
+        const angle = SWING * Math.sin(((now - t0) / 9000) * 2 * Math.PI);
         for (let i = 0; i < n; i++) {
+          const a = lon[i] + angle;
+          const sl = Math.max(-1.53, Math.min(1.53, a));
           const la = lat[i];
-          const lo = lon0[i] + offset;
-          let u = (lo / (2 * Math.PI)) % 1;
-          if (u < 0) u += 1;
-          const tx = Math.min(tw - 1, (u * tw) | 0);
-          const ty = Math.min(th - 1, ((0.5 - la / Math.PI) * th) | 0);
-          const t = (ty * tw + tx) * 4;
-          const s = shade[i];
-          let R = Math.min(255, tex[t] * s * 1.3);
-          let G = Math.min(255, tex[t + 1] * s * 1.3);
-          let B = Math.min(255, tex[t + 2] * s * 1.3);
-          if (right[i]) {
-            // red grid half
-            R = 70 * s + R * 0.25;
-            G = 8 * s + G * 0.15;
-            B = 8 * s + B * 0.15;
-            const gm = Math.abs(((lo % GRID) + GRID) % GRID - GRID / 2) - GRID / 2;
-            const gp = Math.abs(((la % GRID) + GRID) % GRID - GRID / 2) - GRID / 2;
-            const wm = 0.035 / Math.max(0.25, Math.cos(la));
-            const line = Math.max(
-              Math.max(0, 1 - Math.abs(gm) / wm),
-              Math.max(0, 1 - Math.abs(gp) / 0.035),
-            );
-            if (line > 0) {
-              const k = line * (0.55 + 0.45 * s);
-              R += (255 - R) * k;
-              G += (95 - G) * k;
-              B += (85 - B) * k;
-            }
-          }
-          const e = edge[i];
-          if (e > 0) {
-            R += (255 - R) * e;
-            G += (120 - G) * e;
-            B += (110 - B) * e;
-          }
-          const q = rim[i];
-          R += (255 - R) * q * 0.85;
-          G = G * (1 - q * 0.5) + 30 * q;
-          B = B * (1 - q * 0.5) + 25 * q;
+          const sx = (cx + r * Math.cos(la) * Math.sin(sl)) | 0;
+          const sy = (cy - r * Math.sin(la)) | 0;
+          const s = (Math.min(SIZE - 1, Math.max(0, sy)) * SIZE + Math.min(SIZE - 1, Math.max(0, sx))) * 4;
           const o = idx[i];
-          px[o] = R;
-          px[o + 1] = G;
-          px[o + 2] = B;
+          const w = keep[i];
+          px[o] = src[s] * (1 - w) + src[o] * w;
+          px[o + 1] = src[s + 1] * (1 - w) + src[o + 1] * w;
+          px[o + 2] = src[s + 2] * (1 - w) + src[o + 2] * w;
           px[o + 3] = 255;
         }
-        // soft antialiased edge
         ctx.putImageData(out, 0, 0);
         if (visible && !stopped && !reduce) raf = requestAnimationFrame(draw);
       };
@@ -134,7 +89,6 @@ export default function Planet({ className }: { className?: string; priority?: b
         visible = entry.isIntersecting;
         cancelAnimationFrame(raf);
         if (visible && !stopped) {
-          last = performance.now();
           raf = requestAnimationFrame(draw);
         }
       });
@@ -158,7 +112,7 @@ export default function Planet({ className }: { className?: string; priority?: b
         ref={ref}
         width={SIZE}
         height={SIZE}
-        className="keep-round relative h-full w-full rounded-full drop-shadow-[0_0_40px_rgba(255,43,31,0.35)]"
+        className="relative h-full w-full drop-shadow-[0_0_40px_rgba(255,43,31,0.35)]"
       />
     </div>
   );
