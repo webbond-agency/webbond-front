@@ -333,5 +333,17 @@
       "status": "Founder",
       "cta": "Instagram"
     }
+  },
+  "ContactPage": {
+    "eyebrow": "Contact",
+    "title": "Let's build your system",
+    "description": "Tell us briefly about your business. We reply within one working day and suggest the first step.",
+    "stepsTitle": "What happens next",
+    "steps": {
+      "s1": "We read your message and prepare",
+      "s2": "A short call or meeting in your language",
+      "s3": "A concrete plan with price and timeline"
+    },
+    "founder": "You talk directly to the founder"
   }
 }

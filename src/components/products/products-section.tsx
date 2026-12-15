@@ -19,7 +19,7 @@ type Product = {
 const PRODUCTS: Product[] = [
   { key: "saas", image: "/products/saas-v2.jpg" },
   { key: "momentbo", image: "/products/momentbo-v2.jpg", href: "https://momentbo.com/" },
-  { key: "forum", image: "/products/forum-v2.jpg", href: "https://www.instagram.com/bondarenko_christina/" },
+  { key: "forum", image: "/products/forum-v3.jpg", href: "https://www.instagram.com/bondarenko_christina/" },
 ];
 
 function ArrowIcon() {
@@ -68,7 +68,7 @@ export default function ProductsSection() {
                     alt={p.key === "saas" ? "WebBond E-commerce System" : p.key === "momentbo" ? "MomentBo" : "Moment Business Forum"}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    quality={80}
+                    quality={90}
                     className="object-cover object-top transition-transform duration-[1.2s] group-hover:scale-[1.04]"
                   />
                 ) : (

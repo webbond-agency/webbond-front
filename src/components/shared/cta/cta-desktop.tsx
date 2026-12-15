@@ -63,7 +63,7 @@ const CtaDesktop = ({
             className="relative bg-white/3 p-[10px] shadow-[inset_3px_-1px_9px_-1px_rgba(255,255,255,0.12)] backdrop-blur-sm safari-blur-fix"
           >
             <div className="relative aspect-[4/5] overflow-hidden">
-              <Image src="/cta-forum-christina.jpg" alt="Christina Bondarenko taler på Moment Business Forum" fill sizes="380px" quality={85} className="object-cover" />
+              <Image src="/christina-stage-v3.jpg" alt="Christina Bondarenko taler på Moment Business Forum" fill sizes="380px" quality={90} className="object-cover" />
               <div className="absolute inset-x-0 bottom-0 h-[35%] bg-linear-to-t from-black/70 to-transparent" />
               <div className="absolute bottom-[16px] left-[16px] h-[3px] w-[44px] bg-[linear-gradient(90deg,#ff2b1f,#680c0c)]" />
             </div>

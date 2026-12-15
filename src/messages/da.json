@@ -333,5 +333,17 @@
       "status": "Stifter",
       "cta": "Instagram"
     }
+  },
+  "ContactPage": {
+    "eyebrow": "Kontakt",
+    "title": "Lad os bygge dit system",
+    "description": "Fortæl kort om din virksomhed. Vi svarer inden for én arbejdsdag og foreslår det første skridt.",
+    "stepsTitle": "Hvad sker der nu",
+    "steps": {
+      "s1": "Vi læser din besked og forbereder os",
+      "s2": "Kort opkald eller møde på dit sprog",
+      "s3": "Konkret plan med pris og tidslinje"
+    },
+    "founder": "Du taler direkte med stifteren"
   }
 }
