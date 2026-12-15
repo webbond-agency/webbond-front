@@ -38,8 +38,8 @@ export default function TypeCaseShot({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         key={c.slug}
-        src={`/cases/${c.slug}.webp?v=5`}
-                  srcSet={`/cases/${c.slug}-720.webp?v=5 720w, /cases/${c.slug}.webp?v=5 1440w`}
+        src={`/cases/${c.slug}.webp?v=6`}
+                  srcSet={`/cases/${c.slug}-720.webp?v=6 720w, /cases/${c.slug}.webp?v=6 1440w`}
                   sizes="(max-width: 768px) 100vw, 60vw"
                   decoding="async"
         alt={c.name}

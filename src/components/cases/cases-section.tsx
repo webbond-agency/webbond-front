@@ -66,8 +66,8 @@ export default function CasesSection() {
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141010]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={`/cases/${c.slug}.webp?v=5`}
-                  srcSet={`/cases/${c.slug}-720.webp?v=5 720w, /cases/${c.slug}.webp?v=5 1440w`}
+                  src={`/cases/${c.slug}.webp?v=6`}
+                  srcSet={`/cases/${c.slug}-720.webp?v=6 720w, /cases/${c.slug}.webp?v=6 1440w`}
                   sizes="(max-width: 768px) 100vw, 60vw"
                   decoding="async"
                   alt={`${c.name} – ${t("alt")}`}
