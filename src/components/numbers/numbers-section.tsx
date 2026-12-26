@@ -91,6 +91,9 @@ export default function NumbersSection() {
           </m.div>
         ))}
       </div>
+      <p className="mt-[20px] md:mt-[28px] font-montserrat text-[14px] md:text-[16px] font-light leading-[150%] text-white/65">
+        {t("zuhvalaNote")}
+      </p>
     </section>
   );
 }

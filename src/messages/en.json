@@ -299,7 +299,8 @@
   "Numbers": {
     "eyebrow": "Numbers, not promises",
     "title": "Google traffic in 6 months",
-    "subtitle": "Organic sessions on <logo></logo> client websites, without paying for ads",
+    "subtitle": "Organic sessions on <logo></logo> client websites. Ad clicks are not counted",
+    "zuhvalaNote": "Zuhvala: the ads work, and now it is clear which ones bring orders.",
     "unit": "sessions",
     "items": {
       "kondorpc": "Gaming PCs, Ukraine",

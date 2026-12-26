@@ -299,7 +299,8 @@
   "Numbers": {
     "eyebrow": "Tal, ikke løfter",
     "title": "Trafik fra Google på 6 måneder",
-    "subtitle": "Organiske sessioner på hjemmesider for <logo></logo>-kunder uden betalte annoncer",
+    "subtitle": "Organiske sessioner på hjemmesider for <logo></logo>-kunder. Klik på annoncer er ikke talt med",
+    "zuhvalaNote": "Zuhvala: annoncerne virker, og nu kan man se, hvilke der giver ordrer.",
     "unit": "sessioner",
     "items": {
       "kondorpc": "Gaming-pc'er, Ukraine",
