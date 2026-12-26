@@ -28,7 +28,7 @@
       "1": {
         "title": "System til virksomhedsstyring",
         "description": "CRM, ordrer, lager, betalinger, loyalitet, annoncering og økonomirapporter i én SaaS-platform. Virker med WooCommerce, Shopify, OpenCart, Laravel eller ren kode.",
-        "price": "Gratis testadgang"
+        "price": "Prøv det på forummet 10. april 2027"
       },
       "2": {
         "title": "Automatisering af processer",
@@ -317,8 +317,8 @@
       "label": "SaaS-system",
       "name": "<logo></logo> E-commerce System",
       "description": "Ét kontrolpanel i stedet for ti tjenester: CRM og kunder, ordrer og lager, betalinger og kvitteringer, bonus og loyalitet, marketing og annoncer, SEO og indhold, analyse og CAC, regnskabsrapporter til dit land, styring af hjemmesiden og app på telefonen.",
-      "status": "Gratis test",
-      "cta": "Få adgang"
+      "status": "Prøv det på forummet 10. april 2027",
+      "cta": "Tilmeld dig"
     },
     "momentbo": {
       "label": "AI-native ejendomsplatform",
@@ -346,5 +346,48 @@
       "s3": "Konkret plan med pris og tidslinje"
     },
     "founder": "Du taler direkte med stifteren"
+  },
+  "Results": {
+    "eyebrow": "Før og efter",
+    "title": "Det ændrede sig for vores kunder",
+    "subtitle": "Vi ser på, hvor mange der besøgte siden, og hvor mange af dem der bestilte",
+    "rows": {
+      "ads": "Fra annoncer",
+      "google": "Fra Google-søgning",
+      "googleClicks": "Besøg fra Google på 6 måneder",
+      "allVisits": "Studiets hjemmeside på 28 dage",
+      "googlePlace": "Gennemsnitlig placering på Google"
+    },
+    "labels": {
+      "before": "før",
+      "after": "efter",
+      "visits": "besøg",
+      "orders": "ordrer",
+      "people": "besøgte siden",
+      "toBooking": "gik videre til booking"
+    },
+    "items": {
+      "zuhvala": {
+        "field": "Dametøj, Ukraine",
+        "outcome": "Folk fra Google bestiller 4,5 gange så ofte som folk fra annoncer. Nu kan man se, hvor pengene skal bruges",
+        "source": "Butikkens egen database, 3.–20. december 2026"
+      },
+      "nbyg": {
+        "field": "Tømrerfirma, Bornholm",
+        "outcome": "75% flere besøg fra Google-søgning",
+        "source": "Google Search Console, sammenlignet med de 6 måneder før"
+      },
+      "yuliia": {
+        "field": "Fotostudie, Paris",
+        "outcome": "Næsten hver tredje går fra siden videre til at booke en fotografering",
+        "source": "Google Analytics, 28. november – 25. december 2026"
+      }
+    },
+    "forum": {
+      "title": "Og hvor meget kan det blive hos dig?",
+      "text": "På Moment Business Forum 2 i Horsens den 10. april 2027 tester du systemet på dine egne tal og ser, hvor du skal investere",
+      "cta": "Kom til forummet",
+      "note": "Tallene er disse kunders egne. Din virksomhed får sine egne tal."
+    }
   }
 }

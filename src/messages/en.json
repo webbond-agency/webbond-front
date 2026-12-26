@@ -28,7 +28,7 @@
       "1": {
         "title": "Business management system",
         "description": "CRM, orders, stock, payments, loyalty, advertising and financial reports in one SaaS platform. Works with WooCommerce, Shopify, OpenCart, Laravel or custom code.",
-        "price": "Free trial access"
+        "price": "Try it at the forum, 10 April 2027"
       },
       "2": {
         "title": "Process automation",
@@ -317,8 +317,8 @@
       "label": "SaaS system",
       "name": "<logo></logo> E-commerce System",
       "description": "One dashboard instead of ten services: CRM and customers, orders and stock, payments and receipts, bonuses and loyalty, marketing and ads, SEO and content, analytics and CAC, financial reports for your country, website management and a phone app.",
-      "status": "Free testing",
-      "cta": "Get access"
+      "status": "Try it at the forum, 10 April 2027",
+      "cta": "Sign up"
     },
     "momentbo": {
       "label": "AI-native property platform",
@@ -346,5 +346,48 @@
       "s3": "A concrete plan with price and timeline"
     },
     "founder": "You talk directly to the founder"
+  },
+  "Results": {
+    "eyebrow": "Before and after",
+    "title": "What changed for our clients",
+    "subtitle": "We look at how many people visited, and at how many of them ordered",
+    "rows": {
+      "ads": "From ads",
+      "google": "From Google search",
+      "googleClicks": "Visits from Google in 6 months",
+      "allVisits": "The studio's website in 28 days",
+      "googlePlace": "Average place in Google"
+    },
+    "labels": {
+      "before": "before",
+      "after": "after",
+      "visits": "visits",
+      "orders": "orders",
+      "people": "people visited the website",
+      "toBooking": "people went on to book"
+    },
+    "items": {
+      "zuhvala": {
+        "field": "Women's fashion, Ukraine",
+        "outcome": "People from Google order 4.5 times as often as people from ads. Now it is clear where to invest",
+        "source": "The shop's own database, 3–20 December 2026"
+      },
+      "nbyg": {
+        "field": "Carpentry firm, Bornholm",
+        "outcome": "75% more visits from Google search",
+        "source": "Google Search Console, compared with the 6 months before"
+      },
+      "yuliia": {
+        "field": "Photo studio, Paris",
+        "outcome": "Almost one in three visitors goes on to book a shoot",
+        "source": "Google Analytics, 28 November – 25 December 2026"
+      }
+    },
+    "forum": {
+      "title": "And how much could it be for you?",
+      "text": "At Moment Business Forum 2 in Horsens on 10 April 2027 you test the system on your own numbers and see where to invest",
+      "cta": "Come to the forum",
+      "note": "These are these clients' figures. Your business will have its own."
+    }
   }
 }

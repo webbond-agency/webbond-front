@@ -18,6 +18,9 @@ const AboutWrapper = dynamic(() => import("@/components/about/about-wrapper"), {
 const CasesSection = dynamic(() => import("@/components/cases/cases-section"), {
   ssr: true,
 });
+const ResultsSection = dynamic(() => import("@/components/results/results-section"), {
+  ssr: true,
+});
 const NumbersSection = dynamic(() => import("@/components/numbers/numbers-section"), {
   ssr: true,
 });
@@ -88,6 +91,9 @@ export default async function Home({
       </div>
       <div id="cases">
         <CasesSection />
+      </div>
+      <div id="results">
+        <ResultsSection />
       </div>
       <div id="numbers">
         <NumbersSection />
