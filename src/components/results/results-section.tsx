@@ -2,6 +2,7 @@
 
 import { m } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
+import GooeyWhiteLink from "@/components/ui/gooey-white-link";
 import Planet from "@/components/ui/planet";
 import { FORUM_URL, RESULTS, type ResultRow } from "./results-data";
 
@@ -102,29 +103,37 @@ export default function ResultsSection() {
         ))}
       </div>
 
-      <div className={`relative mt-[12px] overflow-hidden p-[24px] sm:p-[36px] md:mt-[16px] xl:p-[48px] ${glass}`}>
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_85%_50%,rgba(255,43,31,0.28)_0%,rgba(104,12,12,0.14)_35%,transparent_65%)]" aria-hidden />
-        <Planet className="absolute -right-[70px] -top-[70px] -z-10 w-[220px] opacity-50 md:-right-[60px] md:top-1/2 md:w-[380px] md:-translate-y-1/2" />
-        <div className="max-w-[760px]">
-          <h3 className="max-w-[78%] font-manrope text-[30px] font-light uppercase leading-[112%] text-white sm:max-w-none sm:text-[40px] xl:text-[52px]">
-            {t("forum.title")}
-          </h3>
-          <p className="mt-[18px] max-w-[560px] font-montserrat text-[15px] font-light leading-[155%] text-white/85 md:text-[18px]">
-            {t("forum.text")}
-          </p>
-          <a
-            href={FORUM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-[26px] inline-flex min-h-[52px] items-center gap-[14px] bg-[linear-gradient(180deg,#ffffff_0%,#d9dadc_50%,#a7a9ad_100%)] px-[22px] py-[12px] font-montserrat text-[14px] text-black"
+      {/* Open on the black page like the closing block: heading, line, button, the whole planet. */}
+      <div className="relative mt-[72px] grid items-center gap-[48px] md:mt-[110px] md:grid-cols-[1fr_auto] md:gap-[40px] xl:gap-[80px]">
+        <div>
+          <m.h3
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="font-manrope text-[36px] font-light uppercase leading-[115%] text-white sm:text-[48px] xl:text-[64px]"
           >
-            {t("forum.cta")}
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
-              <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
-          </a>
-          <p className="mt-[20px] max-w-[560px] font-montserrat text-[12px] font-light leading-[150%] text-white/60">{t("forum.note")}</p>
+            {t.rich("forum.title", { gray: (chunks) => <span className="text-[#999]">{chunks}</span> })}
+          </m.h3>
+          <div className="mt-[28px] flex md:mt-[40px]">
+            <span className="w-[2px] shrink-0 bg-[linear-gradient(0deg,#ffffff_0%,#0a0704_100%)] opacity-32" aria-hidden />
+            <p className="max-w-[460px] pl-[20px] font-montserrat text-[15px] font-light leading-[145%] text-white xl:text-[18px]">
+              {t("forum.text")}
+            </p>
+          </div>
+          <div className="mt-[32px] md:mt-[44px]">
+            <GooeyWhiteLink
+              text={t("forum.cta")}
+              href={FORUM_URL}
+              linkType="external"
+              width={256}
+              height={52}
+              className="font-montserrat text-[14px] font-light text-black"
+            />
+          </div>
+          <p className="mt-[24px] max-w-[460px] font-montserrat text-[12px] font-light leading-[150%] text-white/60">{t("forum.note")}</p>
         </div>
+        <Planet className="mx-auto w-[240px] md:mr-[2%] md:w-[300px] xl:w-[420px]" />
       </div>
     </section>
   );
