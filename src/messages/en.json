@@ -1,4 +1,8 @@
 {
+  "Meta": {
+    "title": "Business management system, CRM and SEO | WebBond",
+    "description": "One system for CRM, booking, orders and finance, built around your business. Automation, SEO, GEO and AI search, branding and marketing. WebBond, Copenhagen."
+  },
   "Navigation": {
     "home": "HOME",
     "services": "SERVICES",
@@ -148,6 +152,7 @@
     "cvr": "CVR:44894181",
     "city": "Copenhagen",
     "email": "Email: info@webbond.dk",
+    "phone": "Phone: +45 55 21 23 53",
     "button": "Book a consultation"
   },
   "Business": {

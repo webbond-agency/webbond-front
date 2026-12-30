@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { pageMetadata } from "@/lib/site";
 import LegalPage from "@/components/legal/legal-page";
 import { privacy } from "@/lib/legal-content";
 
@@ -8,7 +9,12 @@ const pick = (l: string) => privacy[(l in privacy ? l : "da") as L];
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const doc = pick(locale);
-  return { title: `${doc.title} – Webbond`, description: doc.intro.slice(0, 155) };
+  return pageMetadata({
+    locale,
+    page: "privacy",
+    title: `${doc.title} | WebBond`,
+    description: doc.intro.slice(0, 155),
+  });
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {

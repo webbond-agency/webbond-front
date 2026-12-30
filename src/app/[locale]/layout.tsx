@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Montserrat, Manrope } from "next/font/google";
 import "./globals.css";
 import { routing } from "@/i18n/routing";
+import { COMPANY, SITE_URL } from "@/lib/site";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
@@ -26,57 +27,19 @@ const manrope = Manrope({
 
 const GTM_ID = "GTM-54GZR7KH";
 
+// Shared by every page. Titles, texts and share texts: pageMetadata in lib/site.
 export const metadata: Metadata = {
-  metadataBase: process.env.NEXT_PUBLIC_BASE_URL
-    ? new URL(process.env.NEXT_PUBLIC_BASE_URL)
-    : undefined,
-  title: {
-    default: "WebBond — Digital Agency in Copenhagen",
-    template: "%s | WebBond",
-  },
-  description:
-    "WebBond is your partner in digital growth. We create high-performance websites, SEO strategies, and brand identities that convert visitors into customers.",
-  generator: "Next.js",
-  applicationName: "WebBond — Digital Agency",
+  metadataBase: new URL(SITE_URL),
+  title: { default: COMPANY.name, template: "%s | WebBond" },
+  applicationName: COMPANY.name,
   referrer: "origin-when-cross-origin",
-  keywords: [
-    "web development",
-    "web bond",
-    "digital agency copenhagen",
-    "website design",
-    "SEO optimization",
-    "branding",
-    "custom software",
-    "marketing strategy",
-    "landing pages",
-    "ecommerce solutions",
-  ],
-  authors: [
-    {
-      name: "WebBond",
-      url: process.env.NEXT_PUBLIC_BASE_URL,
-    },
-  ],
-  creator: "WebBond",
-  publisher: "WebBond",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  openGraph: {
-    title: "WebBond — Digital Agency in Copenhagen",
-    description:
-      "We combine creativity, code, and strategy to make your business stronger and more successful. High-speed websites and professional SEO.",
-    type: "website",
-    siteName: "WebBond",
-  },
+  authors: [{ name: COMPANY.name, url: SITE_URL }],
+  creator: COMPANY.name,
+  publisher: COMPANY.name,
+  formatDetection: { email: false, address: false, telephone: false },
+  icons: { apple: "/apple-icon", icon: "/icon" },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
-  },
-  icons: {
-    apple: "/apple-icon",
-    icon: "/icon",
   },
 };
 
