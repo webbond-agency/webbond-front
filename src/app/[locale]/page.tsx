@@ -1,7 +1,9 @@
 import dynamic from "next/dynamic";
 import HeroContainer from "@/components/hero/hero-container";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import Container from "@/components/ui/container";
+import CompanySchema from "@/components/company-schema";
+import { COMPANY, SITE_URL, languageAlternates, localeUrl } from "@/lib/site";
 
 // Heavy containers/sections loaded dynamically
 const ServicesWrapper = dynamic(
@@ -39,27 +41,31 @@ const ContactsContainer = dynamic(
   { ssr: true },
 );
 
-import { getLocale } from "next-intl/server";
-
-export async function generateMetadata() {
-  const locale = await getLocale();
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
-  const canonical = `${baseUrl}/${locale}`;
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Meta" });
+  const title = t("title");
+  const description = t("description");
   return {
-    title: "WebBond — Business management systems, automation and traffic from Google & AI",
-    description:
-      "Business management systems, process automation and customers from Google and AI search without ad spend. Websites and webshops on custom code. Founder: Christina Bondarenko.",
+    title,
+    description,
     alternates: {
-      canonical,
+      canonical: localeUrl(locale),
+      languages: languageAlternates(),
     },
     openGraph: {
-      title: "WebBond — High-Performance Digital Solutions",
-      description:
-        "Custom web development, SEO, and professional branding for businesses that want to grow. See our cases and start your journey.",
-      url: baseUrl,
+      title,
+      description,
+      url: localeUrl(locale),
+      locale,
+      siteName: COMPANY.name,
       images: [
         {
-          url: `${baseUrl}/Opengraph-n.webp`,
+          url: `${SITE_URL}/Opengraph-n.webp`,
           width: 1200,
           height: 630,
           alt: "WebBond — Digital Agency",
@@ -77,9 +83,11 @@ export default async function Home({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "Meta" });
 
   return (
     <Container className="pt-[60px] sm:pt-[80px] md:pt-[110px] overflow-y-clip">
+      <CompanySchema locale={locale} description={t("description")} />
       <div id="hero">
         <HeroContainer />
       </div>

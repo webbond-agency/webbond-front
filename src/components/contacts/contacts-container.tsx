@@ -4,6 +4,7 @@ import TelegramIcon from "./telegram-icon";
 import InstagramIcon from "./instagram-icon";
 import { useTranslations } from "next-intl";
 import Container from "../ui/container";
+import { COMPANY } from "@/lib/site";
 
 export const links = [
   {
@@ -45,6 +46,12 @@ const ContactsContainer = () => {
           className="block mt-15 max-w-[228px] font-manrope font-light text-[20px] text-white leading-[120%] underline decoration-white/20 underline-offset-4"
         >
           {t("email")}
+        </a>
+        <a
+          href={`tel:${COMPANY.phone}`}
+          className="block mt-[14px] font-manrope font-light text-[20px] text-white leading-[120%] underline decoration-white/20 underline-offset-4"
+        >
+          {t("phone")}
         </a>
         <ul className="flex items-center gap-[15px] mt-[36px]">
           {links.map((link, index) => (

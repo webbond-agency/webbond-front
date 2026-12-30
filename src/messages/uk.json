@@ -1,4 +1,8 @@
 {
+  "Meta": {
+    "title": "Сайти, інтернет-магазини і CRM-системи | WebBond",
+    "description": "Digital-агенція в Копенгагені. Сайти й магазини на власному коді, CRM-системи, автоматизація, SEO і видимість в AI-пошуку. Засновниця Christina Bondarenko."
+  },
   "Navigation": {
     "home": "ГОЛОВНА",
     "services": "ПОСЛУГИ",
@@ -148,6 +152,7 @@
     "cvr": "CVR:44894181",
     "city": "Копенгаген",
     "email": "Email: info@webbond.dk",
+    "phone": "Телефон: +45 55 21 23 53",
     "button": "Записатися на консультацію"
   },
   "Business": {

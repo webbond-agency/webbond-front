@@ -1,4 +1,8 @@
 {
+  "Meta": {
+    "title": "Websites, webshops and CRM systems | WebBond Copenhagen",
+    "description": "Digital agency in Copenhagen. Websites and webshops on custom code, CRM systems, automation, SEO and visibility in AI search. Founded by Christina Bondarenko."
+  },
   "Navigation": {
     "home": "HOME",
     "services": "SERVICES",
@@ -148,6 +152,7 @@
     "cvr": "CVR:44894181",
     "city": "Copenhagen",
     "email": "Email: info@webbond.dk",
+    "phone": "Phone: +45 55 21 23 53",
     "button": "Book a consultation"
   },
   "Business": {
