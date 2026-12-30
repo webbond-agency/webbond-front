@@ -30,9 +30,7 @@ export default function CompanySchema({
         },
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Hammerensgade 1, 2. th",
-          postalCode: "1267",
-          addressLocality: "København K",
+          addressLocality: "København",
           addressCountry: "DK",
         },
         founder: {
