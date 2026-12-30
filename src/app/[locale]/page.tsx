@@ -52,7 +52,6 @@ export async function generateMetadata({
     locale,
     title: t("title"),
     description: t("description"),
-    imageAlt: t("imageAlt"),
   });
 }
 

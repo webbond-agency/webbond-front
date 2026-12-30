@@ -10,13 +10,11 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "ContactPage" });
-  const tMeta = await getTranslations({ locale, namespace: "Meta" });
   return pageMetadata({
     locale,
     page: "contact",
     title: `${t("eyebrow")} | WebBond`,
     description: t("description"),
-    imageAlt: tMeta("imageAlt"),
   });
 }
 

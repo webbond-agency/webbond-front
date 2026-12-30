@@ -27,27 +27,17 @@ export const languageAlternates = (page = "") => ({
   "x-default": localeUrl(routing.defaultLocale, page),
 });
 
-// A new file name makes Google and social networks fetch a new picture.
-const SHARE_IMAGE = {
-  url: `${SITE_URL}/webbond-system-2027.jpg`,
-  width: 1200,
-  height: 630,
-};
-export const SHARE_IMAGE_URL = SHARE_IMAGE.url;
-
-/** Title, description, addresses and share card of one page in one language. */
+/** Title, description, addresses and share text of one page in one language. */
 export const pageMetadata = ({
   locale,
   page = "",
   title,
   description,
-  imageAlt,
 }: {
   locale: string;
   page?: string;
   title: string;
   description: string;
-  imageAlt: string;
 }): Metadata => ({
   title: { absolute: title },
   description,
@@ -62,12 +52,10 @@ export const pageMetadata = ({
     locale,
     siteName: COMPANY.name,
     type: "website",
-    images: [{ ...SHARE_IMAGE, alt: imageAlt }],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title,
     description,
-    images: [{ url: SHARE_IMAGE.url, alt: imageAlt }],
   },
 });

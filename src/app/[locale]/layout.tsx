@@ -27,7 +27,7 @@ const manrope = Manrope({
 
 const GTM_ID = "GTM-54GZR7KH";
 
-// Shared by every page. Titles, texts and share cards: pageMetadata in lib/site.
+// Shared by every page. Titles, texts and share texts: pageMetadata in lib/site.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: COMPANY.name, template: "%s | WebBond" },
@@ -37,6 +37,7 @@ export const metadata: Metadata = {
   creator: COMPANY.name,
   publisher: COMPANY.name,
   formatDetection: { email: false, address: false, telephone: false },
+  icons: { apple: "/apple-icon", icon: "/icon" },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   },

@@ -4,19 +4,19 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'WebBond',
     short_name: 'WebBond',
-    description: 'WebBond',
+    description: 'IT Agency WebBond',
     start_url: '/',
     display: 'standalone',
     background_color: '#000000',
-    theme_color: '#0a0a0a',
+    theme_color: '#254f43',
     icons: [
       {
-        src: '/icon.png',
-        sizes: '192x192',
+        src: '/icon', // будет рендериться через app/icon.tsx
+        sizes: '64x64',
         type: 'image/png',
       },
       {
-        src: '/apple-icon.png',
+        src: '/apple-icon', // рендерится через app/apple-icon.tsx
         sizes: '180x180',
         type: 'image/png',
       },
