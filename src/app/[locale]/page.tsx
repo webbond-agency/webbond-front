@@ -3,7 +3,7 @@ import HeroContainer from "@/components/hero/hero-container";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Container from "@/components/ui/container";
 import CompanySchema from "@/components/company-schema";
-import { COMPANY, SITE_URL, languageAlternates, localeUrl } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 
 // Heavy containers/sections loaded dynamically
 const ServicesWrapper = dynamic(
@@ -48,32 +48,12 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Meta" });
-  const title = t("title");
-  const description = t("description");
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: localeUrl(locale),
-      languages: languageAlternates(),
-    },
-    openGraph: {
-      title,
-      description,
-      url: localeUrl(locale),
-      locale,
-      siteName: COMPANY.name,
-      images: [
-        {
-          url: `${SITE_URL}/Opengraph-n.webp`,
-          width: 1200,
-          height: 630,
-          alt: "WebBond — Digital Agency",
-        },
-      ],
-      type: "website",
-    },
-  };
+  return pageMetadata({
+    locale,
+    title: t("title"),
+    description: t("description"),
+    imageAlt: t("imageAlt"),
+  });
 }
 
 export default async function Home({

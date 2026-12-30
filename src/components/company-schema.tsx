@@ -1,4 +1,4 @@
-import { COMPANY, SITE_URL, localeUrl } from "@/lib/site";
+import { COMPANY, SHARE_IMAGE_URL, SITE_URL, localeUrl } from "@/lib/site";
 
 // Company facts for Google, Bing and AI search. Only what is true and public.
 export default function CompanySchema({
@@ -18,8 +18,8 @@ export default function CompanySchema({
         name: COMPANY.name,
         legalName: COMPANY.legalName,
         url: localeUrl("da"),
-        logo: `${SITE_URL}/apple-icon`,
-        image: `${SITE_URL}/Opengraph-n.webp`,
+        logo: `${SITE_URL}/icon.png`,
+        image: SHARE_IMAGE_URL,
         description,
         email: COMPANY.email,
         telephone: COMPANY.phone,
