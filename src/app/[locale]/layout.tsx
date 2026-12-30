@@ -68,16 +68,6 @@ export const metadata: Metadata = {
     title: "WebBond — Digital Agency in Copenhagen",
     description:
       "We combine creativity, code, and strategy to make your business stronger and more successful. High-speed websites and professional SEO.",
-    images: [
-      {
-        url: process.env.NEXT_PUBLIC_BASE_URL
-          ? `${process.env.NEXT_PUBLIC_BASE_URL}/Opengraph-n.webp`
-          : "/Opengraph-n.webp",
-        width: 1200,
-        height: 630,
-        alt: "WebBond — Digital Agency",
-      },
-    ],
     type: "website",
     siteName: "WebBond",
   },

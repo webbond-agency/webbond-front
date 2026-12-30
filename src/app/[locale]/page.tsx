@@ -57,14 +57,6 @@ export async function generateMetadata() {
       description:
         "Custom web development, SEO, and professional branding for businesses that want to grow. See our cases and start your journey.",
       url: baseUrl,
-      images: [
-        {
-          url: `${baseUrl}/Opengraph-n.webp`,
-          width: 1200,
-          height: 630,
-          alt: "WebBond — Digital Agency",
-        },
-      ],
       type: "website",
     },
   };
