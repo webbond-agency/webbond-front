@@ -13,6 +13,22 @@ export const COMPANY = {
   phoneLabel: "+45 55 21 23 53",
 };
 
+// Shown when a link to the site is shared. A new picture needs a new file name:
+// Google and social networks keep the old one by its address.
+const SHARE_IMAGE_ALT: Record<string, string> = {
+  da: "N-byg, tømrerfirma på Bornholm: 75 % flere besøg fra Google-søgning",
+  en: "N-byg, carpentry firm on Bornholm: 75% more visits from Google Search",
+  uk: "N-byg, теслярська фірма, Борнхольм: на 75% більше відвідувань із пошуку Google",
+  ru: "N-byg, плотницкая фирма, Борнхольм: на 75% больше посещений из поиска Google",
+};
+
+const shareImage = (locale: string) => ({
+  url: `${SITE_URL}/webbond-n-byg-bornholm.jpg`,
+  width: 1200,
+  height: 630,
+  alt: SHARE_IMAGE_ALT[locale] ?? SHARE_IMAGE_ALT[routing.defaultLocale],
+});
+
 // Danish is served without a prefix: /da redirects to /.
 export const localeUrl = (locale: string, page = "") => {
   const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
@@ -52,10 +68,12 @@ export const pageMetadata = ({
     locale,
     siteName: COMPANY.name,
     type: "website",
+    images: [shareImage(locale)],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title,
     description,
+    images: [shareImage(locale)],
   },
 });
